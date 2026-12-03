@@ -1,0 +1,39 @@
+name: presence
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: presence
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 采集在线心跳
+        run: node tools/collect.js
+
+      - name: 提交数据
+        run: |
+          git config user.name "presence-bot"
+          git config user.email "presence-bot@users.noreply.github.com"
+          git add data/presence.json data/presence-ids.json 2>/dev/null || git add data/presence.json
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "chore(data): 在线采样 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
