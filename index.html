@@ -183,6 +183,26 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
   .hero{padding:40px 0 32px}
   .actions .btn{flex:1 1 100%}
 }
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.45fr;gap:14px}
+.live-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:5px}
+.live-label{font-size:12.5px;color:var(--fg2);letter-spacing:.04em;display:flex;align-items:center;gap:7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#39412f;display:inline-block;flex:none}
+.live-dot.on{background:var(--ac);box-shadow:0 0 0 3px rgba(143,191,74,.16);animation:livePulse 2.2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.45}}
+.live-num{font-size:34px;font-weight:800;line-height:1.08;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.live-sub{font-size:12px;color:var(--fg3);line-height:1.5}
+.live-chart{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;display:flex;flex-direction:column}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--fg2);margin-bottom:2px}
+.chart-note{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.06em}
+#liveSpark{width:100%;height:auto;display:block;margin-top:auto}
+.spark-line{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.spark-area{fill:rgba(143,191,74,.12)}
+.spark-dot{fill:var(--ac)}
+.spark-val{fill:var(--fg);font-size:9px;font-weight:700}
+.spark-day{fill:var(--fg3);font-size:8.5px;font-family:var(--mono)}
+.spark-empty{fill:var(--fg3);font-size:10px}
+@media (max-width:980px){.live-grid{grid-template-columns:1fr 1fr}.live-chart{grid-column:1/-1}}
+@media (max-width:620px){.live-grid{grid-template-columns:1fr}.live-num{font-size:30px}}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{animation:none !important;transition:none !important}
@@ -298,10 +318,41 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
     </div>
   </section>
 
+  <section class="blk" id="live">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / 在线数据</span>
+        <h2>现在有多少人在用小地图</h2>
+        <p class="sec-sub">客户端每 30 秒报一次心跳，这里直接读同一份数据——没有后台编，也没有乘系数。</p>
+      </div>
+      <div class="live-grid">
+        <div class="live-card">
+          <span class="live-label"><i class="live-dot" id="liveDot"></i>当前在线</span>
+          <b class="live-num" data-live="now">—</b>
+          <span class="live-sub">正在运行小地图的设备</span>
+        </div>
+        <div class="live-card">
+          <span class="live-label">今日峰值</span>
+          <b class="live-num" data-live="peak">—</b>
+          <span class="live-sub">今天同时在线最多的时候</span>
+        </div>
+        <div class="live-card">
+          <span class="live-label">累计设备</span>
+          <b class="live-num" data-live="devices">—</b>
+          <span class="live-sub">用过小地图的设备数</span>
+        </div>
+        <div class="live-chart">
+          <div class="chart-head"><span>近 7 天在线峰值</span><span class="chart-note">每 15 分钟采样</span></div>
+          <svg id="liveSpark" viewBox="0 0 300 92" role="img" aria-label="近七天在线峰值曲线"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="blk">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">02 / 最近更新</span>
+        <span class="sec-no">03 / 最近更新</span>
         <h2>最近在动什么</h2>
       </div>
       <div class="news">
@@ -342,5 +393,6 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
     <p class="fine">本站是玩家社区站点，与 SCUM 官方无关。小地图与 MOD 均为免费分享，MOD 版权归原作者所有；使用第三方工具和 MOD 前请自行评估风险，官服与带反作弊的服务器可能不允许使用。</p>
   </div>
 </footer>
+<script src="/assets/presence.js?v=1" defer></script>
 </body>
 </html>
