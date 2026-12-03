@@ -1,0 +1,173 @@
+/* 小地图在线数据：/assets/presence.js
+ * 数据：/data/presence.json（GitHub Actions 每 15 分钟采样）
+ * 实时：直连公共 MQTT 订阅心跳主题，40 秒后以实时数为准
+ * 用法：页面上放 [data-live="now|peak|devices"]，曲线容器 id="liveSpark"
+ */
+(function () {
+  'use strict';
+  var HOST = 'scumhan.github.io';
+  var DATA = location.hostname === HOST ? '/data/presence.json' : 'https://' + HOST + '/data/presence.json';
+  var WS = 'wss://broker.emqx.io:8084/mqtt';
+  var TOPIC = 'smm2/presence/v1';
+  var TTL = 95000;      // 心跳 30 秒一次，95 秒没声算离线
+  var READY = 40000;    // 连上 40 秒后才敢用实时数（覆盖一个完整心跳周期）
+
+  function setAll(key, val) {
+    var n = document.querySelectorAll('[data-live="' + key + '"]');
+    for (var i = 0; i < n.length; i++) n[i].textContent = val;
+  }
+
+  /* ---------- 曲线 ---------- */
+  function draw(days) {
+    var box = document.getElementById('liveSpark');
+    if (!box) return;
+    var keys = Object.keys(days || {}).sort().slice(-7);
+    if (keys.length < 2) {
+      box.innerHTML = '<text x="150" y="46" text-anchor="middle" class="spark-empty">数据积累中，明天开始有曲线</text>';
+      return;
+    }
+    var vals = keys.map(function (k) { return (days[k] && days[k].peak) || 0; });
+    var max = Math.max.apply(null, vals.concat([1]));
+    var W = 300, H = 92, PX = 10, PT = 16, PB = 20;
+    var step = (W - PX * 2) / (keys.length - 1);
+    var pts = vals.map(function (v, i) {
+      var x = PX + step * i;
+      var y = H - PB - (v / max) * (H - PB - PT);
+      return [x, y, v, keys[i]];
+    });
+    var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var area = line + ' ' + (W - PX) + ',' + (H - PB) + ' ' + PX + ',' + (H - PB);
+    var marks = pts.map(function (p) {
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" class="spark-dot"/>' +
+        '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle" class="spark-val">' + p[2] + '</text>' +
+        '<text x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" class="spark-day">' + p[3].slice(5).replace('-', '/') + '</text>';
+    }).join('');
+    box.innerHTML = '<polygon points="' + area + '" class="spark-area"/>' +
+      '<polyline points="' + line + '" class="spark-line"/>' + marks;
+  }
+
+  function apply(d) {
+    if (!d) return;
+    var keys = Object.keys(d.days || {}).sort();
+    var today = keys[keys.length - 1];
+    setAll('now', d.now || 0);
+    setAll('peak', today && d.days[today] ? d.days[today].peak : 0);
+    setAll('devices', d.devices || 0);
+    draw(d.days);
+    window.__smmBase = d.now || 0;
+  }
+
+  try {
+    fetch(DATA, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(apply)
+      .catch(function () {});
+  } catch (e) {}
+
+  /* ---------- 实时心跳 ---------- */
+  var seen = {};
+  var liveReady = false;
+  var t0 = Date.now();
+
+  function lenBytes(n) {
+    var out = [];
+    do { var b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 0x80; out.push(b); } while (n > 0);
+    return new Uint8Array(out);
+  }
+  function encStr(s) {
+    var b = new TextEncoder().encode(s);
+    var out = new Uint8Array(2 + b.length);
+    out[0] = b.length >> 8; out[1] = b.length & 0xff; out.set(b, 2);
+    return out;
+  }
+  function cat(arrs) {
+    var len = 0, i;
+    for (i = 0; i < arrs.length; i++) len += arrs[i].length;
+    var out = new Uint8Array(len), off = 0;
+    for (i = 0; i < arrs.length; i++) { out.set(arrs[i], off); off += arrs[i].length; }
+    return out;
+  }
+  function pkt(head, body) { return cat([new Uint8Array([head]), lenBytes(body.length), body]); }
+  function connectPkt(cid) {
+    return pkt(0x10, cat([encStr('MQTT'), new Uint8Array([4, 0x02, 0x00, 0x3c]), encStr(cid)]));
+  }
+  function subPkt(pid, topic) {
+    return pkt(0x82, cat([new Uint8Array([pid >> 8, pid & 0xff]), encStr(topic), new Uint8Array([0])]));
+  }
+  function varint(b, i) {
+    var mult = 1, val = 0, byte;
+    do { byte = b[i++]; val += (byte & 127) * mult; mult *= 128; } while (byte & 128);
+    return [val, i];
+  }
+
+  function count() {
+    var now = Date.now(), n = 0;
+    for (var k in seen) {
+      if (now - seen[k] > TTL) delete seen[k];
+      else n++;
+    }
+    return n;
+  }
+
+  function push() {
+    var n = count();
+    if (liveReady) setAll('now', n);
+    var dot = document.getElementById('liveDot');
+    if (dot) dot.className = n > 0 ? 'live-dot on' : 'live-dot';
+  }
+
+  function connect() {
+    var ws;
+    try { ws = new WebSocket(WS, ['mqtt']); } catch (e) { return; }
+    ws.binaryType = 'arraybuffer';
+    var buf = new Uint8Array(0);
+    var ping = null;
+
+    ws.onopen = function () {
+      ws.send(connectPkt('smmweb' + Math.random().toString(16).slice(2, 8)));
+      setTimeout(function () { try { ws.send(subPkt(1, TOPIC)); } catch (e) {} }, 700);
+      setTimeout(function () { liveReady = true; push(); }, READY);
+      ping = setInterval(function () {
+        try { ws.send(new Uint8Array([0xc0, 0x00])); } catch (e) {}
+      }, 45000);
+    };
+
+    ws.onmessage = function (ev) {
+      var chunk = new Uint8Array(ev.data);
+      var merged = new Uint8Array(buf.length + chunk.length);
+      merged.set(buf, 0); merged.set(chunk, buf.length);
+      buf = merged;
+      while (buf.length > 1) {
+        var type = buf[0] >> 4;
+        var r = varint(buf, 1);
+        var len = r[0], i = r[1];
+        if (buf.length < i + len) break;
+        var body = buf.subarray(i, i + len);
+        buf = buf.subarray(i + len);
+        if (type !== 3) continue;
+        var tl = (body[0] << 8) | body[1];
+        var topic = new TextDecoder().decode(body.subarray(2, 2 + tl));
+        if (topic !== TOPIC) continue;
+        try {
+          var m = JSON.parse(new TextDecoder().decode(body.subarray(2 + tl)));
+          if (m && typeof m.id === 'string' && /^[a-z0-9]{4,24}$/i.test(m.id)) {
+            seen[m.id] = Date.now();
+          }
+        } catch (e) {}
+      }
+      push();
+    };
+
+    ws.onclose = function () {
+      if (ping) clearInterval(ping);
+      setTimeout(connect, 15000);
+    };
+    ws.onerror = function () {};
+  }
+
+  if (document.visibilityState !== 'hidden') connect();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && Date.now() - t0 > 120000) t0 = Date.now();
+  });
+  setInterval(push, 5000);
+})();
