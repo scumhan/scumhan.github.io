@@ -22,8 +22,17 @@
     var box = document.getElementById('liveSpark');
     if (!box) return;
     var keys = Object.keys(days || {}).sort().slice(-7);
-    if (keys.length < 2) {
-      box.innerHTML = '<text x="150" y="46" text-anchor="middle" class="spark-empty">数据积累中，明天开始有曲线</text>';
+    if (!keys.length) {
+      box.innerHTML = '<text x="150" y="50" text-anchor="middle" class="spark-empty">还没有采样数据</text>';
+      return;
+    }
+    if (keys.length === 1) {
+      var v1 = (days[keys[0]] && days[keys[0]].peak) || 0;
+      var y1 = 56;
+      box.innerHTML = '<line x1="14" y1="' + y1 + '" x2="286" y2="' + y1 + '" class="spark-flat"/>' +
+        '<circle cx="150" cy="' + y1 + '" r="3.4" class="spark-dot"/>' +
+        '<text x="150" y="' + (y1 - 10) + '" text-anchor="middle" class="spark-val">' + v1 + '</text>' +
+        '<text x="150" y="86" text-anchor="middle" class="spark-day">今天开始记录，明天出曲线</text>';
       return;
     }
     var vals = keys.map(function (k) { return (days[k] && days[k].peak) || 0; });
