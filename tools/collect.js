@@ -99,7 +99,19 @@ function readJson(f, fallback) {
 
 (async () => {
   const ids = await sample();
-  if (!ids) process.exit(0);
+
+  // 连不上 broker 时别装作没事：给 workflow 一条 warning，并在数据里留个 staleAt，
+  // 站点那边看到超过 2 小时没更新会标灰提示「采样可能中断」
+  if (!ids) {
+    const stale = readJson(FILE, null);
+    if (stale && typeof stale === 'object') {
+      stale.staleAt = new Date().toISOString();
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.writeFileSync(FILE, JSON.stringify(stale, null, 0) + '\n', 'utf8');
+    }
+    console.log('::warning::采集失败：连不上 broker，本轮在线数没有更新');
+    process.exit(0);
+  }
 
   const now = ids.length;
   const nowDate = new Date();
@@ -111,12 +123,14 @@ function readJson(f, fallback) {
 
   // 设备去重（存 sha1 前 12 位，不存原始 id）
   const known = new Set(idStore.ids || []);
+  // n 是累计总数：ids 列表超过上限后只留最新一批，总数靠 n 记住，不会因为裁剪而倒退
+  const baseTotal = Math.max(Number(idStore.n) || 0, known.size);
   let added = 0;
   for (const id of ids) {
     const fp = crypto.createHash('sha1').update(id).digest('hex').slice(0, 12);
     if (!known.has(fp)) { known.add(fp); added++; }
   }
-  const devices = known.size;
+  const devices = Math.max(baseTotal + added, known.size);
 
   store.v = 1;
   store.updated = nowDate.toISOString();
@@ -136,9 +150,13 @@ function readJson(f, fallback) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(FILE, JSON.stringify(store, null, 0) + '\n', 'utf8');
 
-  if (known.size <= MAX_IDS) {
-    fs.writeFileSync(IDS_FILE, JSON.stringify({ v: 1, ids: [...known] }), 'utf8');
+  // ids 列表按上限裁剪，只留最新的一批；总数已经记在 n 里，devices 不会卡死
+  let outIds = [...known];
+  if (outIds.length > MAX_IDS) {
+    outIds = outIds.slice(-MAX_IDS);
+    console.log('::warning::设备指纹超过 %d 条，只保留最新一批（累计总数仍按 n 计）', MAX_IDS);
   }
+  fs.writeFileSync(IDS_FILE, JSON.stringify({ v: 1, n: devices, ids: outIds }), 'utf8');
 
   console.log('[ok] now=%d devices=%d(+%d) day=%s hour=%d peak=%d', now, devices, added, key, h, day.peak);
   process.exit(0);

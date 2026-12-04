@@ -10,21 +10,35 @@ permissions:
   pages: write
   id-token: write
 
+# 和 presence.yml 共用同一个并发组，避免两边同时往 Pages 发布
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # 只把站点要用的文件打进 artifact：tools/、.github/、push.py 这些不该公开
+      - name: 准备站点文件
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude .git --exclude .github --exclude tools \
+            --exclude _site --exclude _probe.html --exclude push.py \
+            ./ _site/
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
       - id: deployment
         uses: actions/deploy-pages@v4

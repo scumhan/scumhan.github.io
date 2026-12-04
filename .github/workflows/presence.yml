@@ -10,21 +10,21 @@ permissions:
   pages: write
   id-token: write
 
+# 和 pages.yml 用同一个并发组：两边都是往 GitHub Pages 发布，
+# 分两个组会互相插队（一边正在发布，另一边又提一个部署），排队更安全。
 concurrency:
-  group: presence
+  group: pages
   cancel-in-progress: false
 
 jobs:
+  # 采集 + 提交 + 打包 artifact。这一段失败就是真失败，不重试。
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
 
@@ -40,16 +40,48 @@ jobs:
             echo "没有变化，跳过提交"
           else
             git commit -m "chore(data): 在线采样 $(date -u +%Y-%m-%dT%H:%MZ)"
+            # 重跑同一次运行时会沿用老 commit，先 rebase 一下再推，避免 non-fast-forward
+            git pull --rebase --autostash
             git push
           fi
 
-      # GITHUB_TOKEN 推送不会触发 pages.yml，所以这里自己部署一次
+      # 只把站点要用的文件打进 artifact：tools/、.github/、push.py 这些不该公开
+      - name: 准备站点文件
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude .git --exclude .github --exclude tools \
+            --exclude _site --exclude _probe.html --exclude push.py \
+            ./ _site/
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
+  # 部署单独一个 job：GitHub 那边偶发抽风时，只重跑这一段就行，
+  # 不会把上面的 git push 再放一遍（重跑会踩 non-fast-forward）。
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
 
       - name: 部署到 Pages
-        id: deployment
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: 等 20 秒再试
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 20
+
+      - name: 重试部署
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4

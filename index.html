@@ -197,6 +197,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
 .live-chart{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;display:flex;flex-direction:column}
 .chart-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--fg2);margin-bottom:2px}
 .chart-note{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.06em}
+.chart-note.stale{color:#ff8b8b}
 #liveSpark{width:100%;height:auto;display:block;margin-top:auto}
 .spark-line{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .spark-area{fill:rgba(143,191,74,.12)}
@@ -346,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
           <span class="live-sub">用过小地图的设备数</span>
         </div>
         <div class="live-chart">
-          <div class="chart-head"><span>近 7 天在线峰值</span><span class="chart-note">每 15 分钟采样</span></div>
+          <div class="chart-head"><span>近 7 天在线峰值</span><span class="chart-note" data-live="updated">约每小时采样</span></div>
           <svg id="liveSpark" viewBox="0 0 300 92" role="img" aria-label="近七天在线峰值曲线"></svg>
         </div>
       </div>
@@ -397,6 +398,6 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;position:relative;z-
     <p class="fine">本站是玩家社区站点，与 SCUM 官方无关。小地图与 MOD 均为免费分享，MOD 版权归原作者所有；使用第三方工具和 MOD 前请自行评估风险，官服与带反作弊的服务器可能不允许使用。</p>
   </div>
 </footer>
-<script src="/assets/presence.js?v=2" defer></script>
+<script src="/assets/presence.js?v=3" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* 小地图在线数据：/assets/presence.js
- * 数据：/data/presence.json（GitHub Actions 每 15 分钟采样）
+ * 数据：/data/presence.json（GitHub Actions 采样，实际约每小时一次，GitHub 定时任务会限流）
  * 实时：直连公共 MQTT 订阅心跳主题，40 秒后以实时数为准
- * 用法：页面上放 [data-live="now|peak|devices"]，曲线容器 id="liveSpark"
+ * 用法：页面上放 [data-live="now|peak|devices|updated"]，曲线容器 id="liveSpark"
  */
 (function () {
   'use strict';
@@ -11,6 +11,8 @@
   var TOPIC = 'smm2/presence/v1';
   var TTL = 95000;      // 心跳 30 秒一次，95 秒没声算离线
   var READY = 40000;    // 连上 40 秒后才敢用实时数（覆盖一个完整心跳周期）
+  var RELOAD = 300000;  // 5 分钟静默重拉一次 JSON，页面挂久了峰值和曲线也不会僵住
+  var STALE = 120;      // 超过 120 分钟没更新就当采样断了，标灰提示
 
   function setAll(key, val) {
     var n = document.querySelectorAll('[data-live="' + key + '"]');
@@ -64,14 +66,44 @@
     setAll('devices', d.devices || 0);
     draw(d.days);
     window.__smmBase = d.now || 0;
+    lastUpdated = d.updated || '';
+    stamp();
   }
 
-  try {
-    fetch(DATA, { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(apply)
-      .catch(function () {});
-  } catch (e) {}
+  /* ---------- 数据新鲜度 ---------- */
+  var lastUpdated = '';
+
+  // 页面上 [data-live="updated"] 那个位置显示「数据更新于 X 分钟前」，
+  // 超过 STALE 分钟就标灰——采集挂了也能一眼看出来
+  function stamp() {
+    var els = document.querySelectorAll('[data-live="updated"]');
+    if (!els.length || !lastUpdated) return;
+    var t = Date.parse(lastUpdated);
+    if (!t) return;
+    var mins = Math.round((Date.now() - t) / 60000);
+    var txt;
+    if (mins < 1) txt = '数据刚刚更新';
+    else if (mins < STALE) txt = '数据更新于 ' + mins + ' 分钟前';
+    else txt = '数据 ' + Math.round(mins / 60) + ' 小时前更新，采样可能中断';
+    var stale = mins >= STALE;
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = txt;
+      if (els[i].classList) els[i].classList.toggle('stale', stale);
+    }
+  }
+
+  function load() {
+    try {
+      fetch(DATA, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(apply)
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  load();
+  setInterval(load, RELOAD);
+  setInterval(stamp, 60000);
 
   /* ---------- 实时心跳 ---------- */
   var seen = {};
