@@ -11,9 +11,7 @@
     { id: 's2', name: '2 服' },
     { id: 's3', name: '3 服' },
     { id: 's4', name: '4 服' },
-    { id: 's5', name: '5 服' },
-    { id: 's6', name: '6 服' },
-    { id: 's7', name: '7 服' }
+    { id: 's5', name: '5 服' }
   ];
 
   var best = null;
