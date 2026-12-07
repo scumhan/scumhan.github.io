@@ -75,7 +75,7 @@ jobs:
       - name: 部署到 Pages
         id: deploy1
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: 等 20 秒再试
         if: steps.deploy1.outcome == 'failure'
@@ -84,4 +84,4 @@ jobs:
       - name: 重试部署
         id: deploy2
         if: steps.deploy1.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
