@@ -10,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 
-# 和 presence.yml 共用同一个并发组，避免两边同时往 Pages 发布
+# 跟 presence.yml 共用同一个并发组，避免两边同时跑 Pages 部署
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -18,14 +18,14 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
-      # 只把站点要用的文件打进 artifact：tools/、.github/、push.py 这些不该公开
+      # 只发布站点要用的文件
       - name: 准备站点文件
         run: |
           mkdir -p _site
@@ -40,5 +40,26 @@ jobs:
         with:
           path: _site
 
-      - id: deployment
+      - name: 部署 Pages
+        id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: 等 20 秒
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 20
+
+      - name: 重试部署
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: 失败通知
+        if: failure()
+        run: |
+          curl -s -m 10 \
+            -H "Title: Pages deploy failed: scumhan.github.io" \
+            -H "Tags: rotating_light" \
+            -H "Priority: high" \
+            -d "部署失败 ${{ github.sha }} https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            https://ntfy.sh/scum5789live7k2p || true
