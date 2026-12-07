@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       # 只发布站点要用的文件
       - name: 准备站点文件
@@ -33,6 +35,9 @@ jobs:
             --exclude .git --exclude .github --exclude tools \
             --exclude _site --exclude _probe.html --exclude push.py \
             ./ _site/
+
+      - name: 生成 sitemap（lastmod 取文件最后提交日）
+        run: python3 tools/gen_sitemap.py
 
       - uses: actions/configure-pages@v5
 
