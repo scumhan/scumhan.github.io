@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>SCUM 更新日志</title>
+  <link>https://scumhan.github.io/scum-updates/</link>
+  <description>SCUM 官方大版本、热修、活动更新中文整理，附原文对照</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <item>
+    <title>SCUM - 圣诞更新 | 1.3.6.4.182282</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-6-4.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-6-4.html</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0800</pubDate>
+    <description>圣诞活动回来了！该竖起圣诞树、上岛找装饰品，然后祈祷那个不请自来的家伙心情够好。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.6.3.180352</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-6-3.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-6-3.html</guid>
+    <pubDate>Mon, 23 Nov 2026 00:00:00 +0800</pubDate>
+    <description>上次热修后又冒出几个小 bug，这次一并处理。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.6.2.179673</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-6-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-6-2.html</guid>
+    <pubDate>Thu, 19 Nov 2026 00:00:00 +0800</pubDate>
+    <description>这次热修不大但影响明显：大幅改善载具碰撞表现，修掉几个比较恶劣的漏洞，另外还有若干其他修复。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.6.1.177547</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-6-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-6-1.html</guid>
+    <pubDate>Thu, 12 Nov 2026 00:00:00 +0800</pubDate>
+    <description>我们部署了一次热修，回滚昨天十一月更新中引入的一项载具网络改动，以解决新出现的载具移动与物理问题。</description>
+  </item>
+  <item>
+    <title>SCUM - 十一月更新 | 1.3.6.0.177121</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-6-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-6-0.html</guid>
+    <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
+    <description>十一月更新上线！纹身回来了，手柄支持来了，拍照模式向所有囚犯开放。对 Linux、Steam Deck 和 Steam Machine 玩家也是好消息：现在可以通过 Proton 加入多人服务器。</description>
+  </item>
+  <item>
+    <title>SCUM | 十一月更新预告</title>
+    <link>https://scumhan.github.io/scum-updates/v/g43345878.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g43345878.html</guid>
+    <pubDate>Fri, 06 Nov 2026 00:00:00 +0800</pubDate>
+    <description>更新 | 11 月 09 日 —— 原定今天（11 月 9 日）发布的十一月更新，已改期到 2026 年 11 月 11 日。我们要确保这次更新达到应有的质量标准、带来最好的体验。多花这一天，能让我们在上线前把它打磨到位。感谢你的耐心与理解。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.5.2.172724+172352</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-5-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-5-2.html</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:00 +0800</pubDate>
+    <description>用一个小热修收尾这一周，把最新更新后冒出来的一些小问题处理掉。</description>
+  </item>
+  <item>
+    <title>SCUM - 万圣节更新 | 1.3.5.0.172191</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-5-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-5-0.html</guid>
+    <pubDate>Wed, 28 Oct 2026 00:00:00 +0800</pubDate>
+    <description>地下墓穴里的午夜仪式？总得有人去查一查。我们提名你去。</description>
+  </item>
+  <item>
+    <title>SCUM | 万圣节更新预告 - 官方服务器合并与部分清档</title>
+    <link>https://scumhan.github.io/scum-updates/v/g14032847.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g14032847.html</guid>
+    <pubDate>Thu, 22 Oct 2026 00:00:00 +0800</pubDate>
+    <description>更新 | 10 月 28 日：官方服务器合并维护已开始，涉及的源服务器与目标服务器现已离线。其他官方服务器仍可游玩，直到 15:00 GMT / 16:00 CET 部分清档与万圣节更新开始。进度会在此帖评论中通报，服务器恢复时会确认。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.4.2.161892</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-4-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-4-2.html</guid>
+    <pubDate>Thu, 08 Oct 2026 00:00:00 +0800</pubDate>
+    <description>有些人在辐射区夜钓赚得很爽。一个 bug 让加工放射性鲤鱼产出过量贫铀，玩家因此能赚到远超设计意图的钱。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.4.1.161318</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-4-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-4-1.html</guid>
+    <pubDate>Wed, 07 Oct 2026 00:00:00 +0800</pubDate>
+    <description>继十月更新之后，本次热修处理了你在岛上遇到的若干问题，包括瞄准时视野变化引起的卡顿。专家钓手涉水裤被错误配成绿色而非礼包图里的黄色，现已对调：礼包改为黄色款，绿色款对所有玩家开放。</description>
+  </item>
+  <item>
+    <title>SCUM: 走进荒野 - 十月更新 | 1.3.4.0.160241</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-4-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-4-0.html</guid>
+    <pubDate>Mon, 05 Oct 2026 00:00:00 +0800</pubDate>
+    <description>十月更新上线，「走进荒野」收官。大鱼挣扎更凶，钓鱼任务分三档上线，新排行榜记录最大渔获。乌鸦和海鸥回到岛上，变异动物材料可制作变异衣物，Apex 猎场竞技场开放死斗。</description>
+  </item>
+  <item>
+    <title>SCUM | 十月更新预告与后续计划</title>
+    <link>https://scumhan.github.io/scum-updates/v/g56377519.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g56377519.html</guid>
+    <pubDate>Wed, 30 Sep 2026 00:00:00 +0800</pubDate>
+    <description>「走进荒野」最后一次更新 10 月 5 日到来。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.3.4.149664</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-3-4.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-3-4.html</guid>
+    <pubDate>Fri, 11 Sep 2026 00:00:00 +0800</pubDate>
+    <description>上次热修本想修复任务进度无法正确加载的问题，但对部分在问题期间继续推进任务的玩家没有正确生效。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.3.3.148720</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-3-3.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-3-3.html</guid>
+    <pubDate>Wed, 09 Sep 2026 00:00:00 +0800</pubDate>
+    <description>昨天的热修引入了一个问题，导致部分玩家的任务进度无法正确加载和显示。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.3.2.148381</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-3-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-3-2.html</guid>
+    <pubDate>Tue, 08 Sep 2026 00:00:00 +0800</pubDate>
+    <description>八月更新的第二次热修，处理社区反馈的更多问题：崩溃、服务器加入错误，以及 TEC1 研究设施的掉落问题。同时提高了所有食物的营养吸收率。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.3.1.145413</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-3-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-3-1.html</guid>
+    <pubDate>Thu, 27 Aug 2026 00:00:00 +0800</pubDate>
+    <description>继八月更新之后，针对野外最紧迫的问题发布热修。</description>
+  </item>
+  <item>
+    <title>SCUM: 走进荒野 - 八月更新 | 1.3.3.0.144566</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-3-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-3-0.html</guid>
+    <pubDate>Tue, 25 Aug 2026 00:00:00 +0800</pubDate>
+    <description>进入地下 TEC1 研究设施，通过新的猎人大师任务对抗变异熊并领取独占奖励。烹饪扩展：无火配方、更快的烹饪时间，以及让饮食在生存中更重要的食物效果重做。反复重生现在还会带来「克隆病」，在恢复前再次死亡会加重。</description>
+  </item>
+  <item>
+    <title>SCUM | 八月更新预告：进入 TEC1 研究设施、猎杀变异熊</title>
+    <link>https://scumhan.github.io/scum-updates/v/g28665787.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g28665787.html</guid>
+    <pubDate>Thu, 20 Aug 2026 00:00:00 +0800</pubDate>
+    <description>八月「走进荒野」更新改到 8 月 25 日（周二）上线，多一天完成最后几项修复。完整更新日志将在更新上线时发布。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.2.2.137892</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-2-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-2-2.html</guid>
+    <pubDate>Thu, 30 Jul 2026 00:00:00 +0800</pubDate>
+    <description>紧随七月更新，第二次热修处理野外最紧迫的问题。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.2.1.135487</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-2-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-2-1.html</guid>
+    <pubDate>Wed, 22 Jul 2026 00:00:00 +0800</pubDate>
+    <description>紧随七月更新，针对野外最紧迫的问题发布热修。</description>
+  </item>
+  <item>
+    <title>SCUM: 走进荒野 - 七月更新 | 1.3.2.0.134527</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-2-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-2-0.html</guid>
+    <pubDate>Mon, 20 Jul 2026 00:00:00 +0800</pubDate>
+    <description>七月「走进荒野」更新上线！本月带来 TEC1 训练设施内的全新教程、变异鹿/野猪/狼，以及猎人大师和他的更高难度任务与独占奖励。还包括重做的岛屿教程、动物行为改进、官方服务器支持 80 人，以及多项体验优化。</description>
+  </item>
+  <item>
+    <title>SCUM | 七月更新预告：新教程、猎人大师任务与变异动物</title>
+    <link>https://scumhan.github.io/scum-updates/v/g29254187.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g29254187.html</guid>
+    <pubDate>Wed, 15 Jul 2026 00:00:00 +0800</pubDate>
+    <description>七月「走进荒野」更新 7 月 20 日（周一）到来，先看看有什么。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.1.1.128880</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-1-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-1-1.html</guid>
+    <pubDate>Wed, 08 Jul 2026 00:00:00 +0800</pubDate>
+    <description>紧随六月更新，针对野外最紧迫的问题发布热修。</description>
+  </item>
+  <item>
+    <title>SCUM: 走进荒野 - 六月更新 | 1.3.1.0.125621</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-1-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-1-0.html</guid>
+    <pubDate>Tue, 30 Jun 2026 00:00:00 +0800</pubDate>
+    <description>自由漫游的陆地动物回来了：生成按生物群系分布、会随时间变化、超出视野仍持续存在，捕食者共享猎场，尸体能吸引掠食者，诱饵喂食器接入野生动物种群。另新增奖杯鱼墙挂、简易烹饪配方、墓碑，以及猎人和斥候礼包。</description>
+  </item>
+  <item>
+    <title>SCUM | 公开测试更新：自由漫游野生动物构建现已上线</title>
+    <link>https://scumhan.github.io/scum-updates/v/g99304330.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g99304330.html</guid>
+    <pubDate>Thu, 18 Jun 2026 00:00:00 +0800</pubDate>
+    <description>自由漫游动物的公开测试版本已上线，附参与方式、服务器列表与反馈渠道。</description>
+  </item>
+  <item>
+    <title>SCUM | 六月更新预告：自由漫游动物回归</title>
+    <link>https://scumhan.github.io/scum-updates/v/g83563414.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/g83563414.html</guid>
+    <pubDate>Fri, 12 Jun 2026 00:00:00 +0800</pubDate>
+    <description>六月更新将包含官方服务器部分清档。岛上的野生动物即将放归。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.0.2.119181</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-0-2.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-0-2.html</guid>
+    <pubDate>Mon, 08 Jun 2026 00:00:00 +0800</pubDate>
+    <description>又一次热修，带来一些很受欢迎的体验优化和 bug 修复。</description>
+  </item>
+  <item>
+    <title>热修 - 1.3.0.1.118271</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-0-1.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-0-1.html</guid>
+    <pubDate>Thu, 28 May 2026 00:00:00 +0800</pubDate>
+    <description>紧随最新更新，针对过去一周最紧迫的问题发布热修。</description>
+  </item>
+  <item>
+    <title>SCUM: 走进荒野 - 五月更新 | 1.3.0.0.117753</title>
+    <link>https://scumhan.github.io/scum-updates/v/v1-3-0-0.html</link>
+    <guid isPermaLink="true">https://scumhan.github.io/scum-updates/v/v1-3-0-0.html</guid>
+    <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+    <description>「走进荒野」首个专题更新上线：猎人石窟、动物足迹生成、诱饵喂食器、熏制器，以及林地猎人和林地家具礼包。</description>
+  </item>
+</channel></rss>

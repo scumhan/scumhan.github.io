@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热修 - 1.3.6.2.179673 · SCUM 更新日志</title>
+<meta name="description" content="这次热修不大但影响明显：大幅改善载具碰撞表现，修掉几个比较恶劣的漏洞，另外还有若干其他修复。">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/assets/logo-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://scumhan.github.io/scum-updates/v/v1-3-6-2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="憨憨猫 · SCUM 更新日志">
+<meta property="og:title" content="热修 - 1.3.6.2.179673 · SCUM 更新日志">
+<meta property="og:description" content="这次热修不大但影响明显：大幅改善载具碰撞表现，修掉几个比较恶劣的漏洞，另外还有若干其他修复。">
+<meta property="og:url" content="https://scumhan.github.io/scum-updates/v/v1-3-6-2.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="gnav"><div class="gin">
+  <a class="gbrand" href="/"><img class="mk" src="/assets/logo-32.png" alt="" width="30" height="30"><span class="bt"><b>憨憨猫</b><i>SCUM 工具站</i></span></a>
+  <nav class="gsite" aria-label="站点导航"><a href="/">首页</a><a href="/scum-minimap/">小地图</a><a href="/scum-minimap/mods/">MOD 专区</a><a href="/scum-5789/">5789 服务器</a><a href="/scum-updates/" class="on" aria-current="page">更新日志</a></nav>
+  <span class="gsep" aria-hidden="true"></span>
+  <a class="gcta" href="/scum-minimap/">下载小地图</a>
+</div></header>
+<main id="main"><div class="wrap detail">
+<a class="back" href="../index.html">← 返回更新列表</a>
+<header class="d-head">
+  <div class="d-meta"><span class="badge k-fix">热修</span><span class="vtag">1.3.6.2</span><span class="d-sub">2026-11-19</span></div>
+  <h1 class="d-title">热修 - 1.3.6.2.179673</h1>
+  <div class="d-sub">Hotfix - 1.3.6.2.179673</div>
+  <p class="d-sum">这次热修不大但影响明显：大幅改善载具碰撞表现，修掉几个比较恶劣的漏洞，另外还有若干其他修复。</p>
+  <div class="d-cover"><img src="https://clan.cloudflare.steamstatic.com/images/27012442/4c449c745c8041198e69be01257ca1f1f1699a72.png" alt="" loading="lazy"></div>
+  <nav class="secnav"><a href="#s0">车辆<span>3</span></a><a href="#s1">基地建造<span>1</span></a><a href="#s2">漏洞修复<span>3</span></a><a href="#s3">用户界面<span>2</span></a><a href="#s4">关卡设计<span>1</span></a></nav>
+</header>
+<section class="sec" id="s0">
+  <div class="sec-h"><h2>车辆</h2><span class="cnt">3</span></div>
+  <ul class="items"><li>修复载具碰撞伤害判定不一致的 bug——有些撞击伤害过高，有些几乎不造成伤害，甚至直接穿过保险杠等部件。<details><summary>原文</summary><div class="en">Fixed a bug where vehicle collision damage was applied inconsistently, causing some impacts to deal excessive damage while others caused little to no damage or bypassed parts such as bumpers entirely.</div></details></li><li>修复放置大型木筏蓝图时，靠近或远离角色会让蓝图穿到水面以下的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where the Large Raft blueprint could clip below the water surface when moved closer to or farther from the character during placement.</div></details></li><li>修复驾驶飞机时打开聊天或 ESC 菜单会导致油门输入归零、发动机功率下降、飞机失速的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where opening the chat or ESC menu while flying an airplane caused the throttle input to drop to zero, reducing engine power and causing the aircraft to lose airspeed.</div></details></li></ul>
+</section><section class="sec" id="s1">
+  <div class="sec-h"><h2>基地建造</h2><span class="cnt">1</span></div>
+  <ul class="items"><li>修复被基地建造部件清除的植被，在玩家离开基地再回来后部分重新出现的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where foliage removed by base building elements could partially reappear after players traveled away from their base and returned.</div></details></li></ul>
+</section><section class="sec" id="s2">
+  <div class="sec-h"><h2>漏洞修复</h2><span class="cnt">3</span></div>
+  <ul class="items"><li>修复把存放在枪套里的完整钓竿上的卷线器转移到另一根钓竿，可以复制钓竿配件的 bug。<details><summary>原文</summary><div class="en">Fixed a bug that allowed fishing rod attachments to be duplicated by transferring the Fishing Reel from a fully assembled rod stored in a holster to another fishing rod.</div></details></li><li>修复玩家在动画和重登过程中可以隐藏背包、绕过正常携带限制并让多个背包挂在角色身上的 bug。<details><summary>原文</summary><div class="en">Fixed a bug that allowed players to hide backpacks during animations and relogging, bypassing normal carrying limitations and allowing multiple backpacks to remain associated with their character.</div></details></li><li>修复玩家可以用重新布置的尖桩坑反复伤害哨兵、刷哨兵战利品的 bug。<details><summary>原文</summary><div class="en">Fixed a bug that allowed players to repeatedly damage sentries with rearmed Stake Pits, enabling sentry loot farming.</div></details></li></ul>
+</section><section class="sec" id="s3">
+  <div class="sec-h"><h2>用户界面</h2><span class="cnt">2</span></div>
+  <ul class="items"><li>修复交互提示可能出现在实际交互范围之外的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where interaction prompts could appear outside the actual interaction range.</div></details></li><li>修复专家弓箭手的箭制作时间明显长于石尖木箭的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where the Specialist Archer Arrow took significantly longer to craft than the Stone Tip Wooden Arrow.</div></details></li></ul>
+</section><section class="sec" id="s4">
+  <div class="sec-h"><h2>关卡设计</h2><span class="cnt">1</span></div>
+  <ul class="items"><li>修复 B0 区地堡入口使用了错误地表材质的 bug。<details><summary>原文</summary><div class="en">Fixed a bug where the wrong surface material was used at the bunker entrance in sector B0.</div></details></li></ul>
+</section>
+<div class="d-foot">
+  <p>这个版本遇到 bug？去官方反馈，附上单机/多人、服务器名和具体现象，处理最快。</p>
+  <a class="btn primary" href="https://steamcommunity.com/app/513710/discussions/" target="_blank" rel="noopener">Steam 讨论区 ↗</a>
+  <a class="btn" href="https://scum.help.jagex.com/hc/en-gb/articles/21986088900369-Reporting-a-bug" target="_blank" rel="noopener">官方报 bug ↗</a>
+  <a class="btn" href="https://store.steampowered.com/news/app/513710/view/1849827110429170" target="_blank" rel="noopener">看官方原文</a>
+</div>
+<div class="pager"><a href="v1-3-6-1.html">← 上一版 1.3.6.1</a><a href="v1-3-6-3.html" style="text-align:right">下一版 1.3.6.3 →</a></div>
+</div></main>
+<footer class="foot"><div class="wrap">
+  <p>数据来源：<a href="https://store.steampowered.com/news/app/513710" target="_blank" rel="noopener">SCUM 官方 Steam 公告</a>，本站只做中文整理，内容以官方原文为准。</p>
+  <p class="foot-links"><a href="/">憨憨猫首页</a><span>·</span><a href="/scum-minimap/">SCUM 小地图</a><span>·</span><a href="/scum-minimap/mods/">MOD 专区</a><span>·</span><a href="/scum-5789/">5789 服务器</a><span>·</span><a href="/scum-updates/feed.xml">RSS 订阅</a></p>
+</div></footer>
+</body>
+</html>

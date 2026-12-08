@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCUM | 公开测试更新：自由漫游野生动物构建现已上线 · SCUM 更新日志</title>
+<meta name="description" content="自由漫游动物的公开测试版本已上线，附参与方式、服务器列表与反馈渠道。">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/assets/logo-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://scumhan.github.io/scum-updates/v/g99304330.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="憨憨猫 · SCUM 更新日志">
+<meta property="og:title" content="SCUM | 公开测试更新：自由漫游野生动物构建现已上线 · SCUM 更新日志">
+<meta property="og:description" content="自由漫游动物的公开测试版本已上线，附参与方式、服务器列表与反馈渠道。">
+<meta property="og:url" content="https://scumhan.github.io/scum-updates/v/g99304330.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="gnav"><div class="gin">
+  <a class="gbrand" href="/"><img class="mk" src="/assets/logo-32.png" alt="" width="30" height="30"><span class="bt"><b>憨憨猫</b><i>SCUM 工具站</i></span></a>
+  <nav class="gsite" aria-label="站点导航"><a href="/">首页</a><a href="/scum-minimap/">小地图</a><a href="/scum-minimap/mods/">MOD 专区</a><a href="/scum-5789/">5789 服务器</a><a href="/scum-updates/" class="on" aria-current="page">更新日志</a></nav>
+  <span class="gsep" aria-hidden="true"></span>
+  <a class="gcta" href="/scum-minimap/">下载小地图</a>
+</div></header>
+<main id="main"><div class="wrap detail">
+<a class="back" href="../index.html">← 返回更新列表</a>
+<header class="d-head">
+  <div class="d-meta"><span class="badge k-upd">大版本</span><span class="vtag">—</span><span class="d-sub">2026-06-18</span></div>
+  <h1 class="d-title">SCUM | 公开测试更新：自由漫游野生动物构建现已上线</h1>
+  <div class="d-sub">SCUM | Public Alpha Update: New Free-Roaming Wildlife Build Now Live</div>
+  <p class="d-sum">自由漫游动物的公开测试版本已上线，附参与方式、服务器列表与反馈渠道。</p>
+  <div class="d-cover"><img src="https://clan.cloudflare.steamstatic.com/images/27012442/1cc182dd2ff965fd8aa9bba8ffe504d5d18142f1.png" alt="" loading="lazy"></div>
+  <nav class="secnav"><a href="#s0">更新<span>6</span></a><a href="#s1">CHANGES IN THE LATEST PUBLIC ALPHA \<span>37</span></a><a href="#s2">CHANGES IN PREVIOUS PUBLIC ALPHA \<span>9</span></a><a href="#s3">自由漫游动物：公开测试现已上线<span>1</span></a><a href="#s4">如何参与公开测试<span>2</span></a><a href="#s5">公开测试服务器列表<span>8</span></a><a href="#s6">重要说明<span>1</span></a><a href="#s7">反馈<span>2</span></a></nav>
+</header>
+<section class="sec" id="s0">
+  <div class="sec-h"><h2>更新</h2><span class="cnt">6</span></div>
+  <ul class="items"><li>The June Into the Wild update is now scheduled for Tuesday, June 30.</li><li>We&#x27;re moving the update by one day so the team can take extra time for final checks and fixes before release.</li><li>Thanks for your patience. We&#x27;ll share the full patch notes when the update is live. ___</li><li>We&#x27;ve released a new Alpha Playtest build for free-roaming animals.</li><li>If you&#x27;re able to spend some time in the Alpha Playtest, this latest build gives the team more to learn from. Free-roaming animals behave differently across servers, locations, times of day, player counts, and playstyles, so continued testing helps us validate fixes and spot edge cases before the system moves closer to release.</li><li>This build focuses on improving animal behaviour, population updates, death states, performance, and some of the issues reported during recent tests.</li></ul>
+</section><section class="sec" id="s1">
+  <div class="sec-h"><h2>CHANGES IN THE LATEST PUBLIC ALPHA \</h2><span class="cnt">37</span></div>
+  <ul class="items"><li>Added a new animal perception system that takes animal type and player camouflage into account</li><li>Added animal reactions to nearby projectile impacts, affecting alert, investigation, flee, and hostile behaviors</li><li>Improved how distant animals activate as players approach, reducing cases where animals appear too late when traveling at higher speeds</li><li>Improved line-of-sight checks for animal behavior</li><li>Updated underlying hunting system logic to support more consistent animal population and bait feeder behavior</li><li>Improved bait feeder spawning behavior</li><li>Improved spawning balance around bait feeders</li><li>Animals should no longer spawn behind players when using bait feeders</li><li>Animals should now move closer to bait feeders more reliably</li><li>Fixed an issue where bait feeders could stop working correctly after a failed animal spawn attempt</li><li>Fixed bait feeder food not expiring correctly</li><li>Fixed a bait feeder crash that could occur when placing unsupported food during specific food requirements</li><li>Improved how animals observe and respond to points of interest</li><li>Fixed cases where predators could fail to notice prey</li><li>Refactored animal charge and close-attack behavior</li><li>Bears should now perform close attacks correctly</li><li>Improved attack checks for wolves, bears, boars and goats</li><li>Improved animal behavior pacing to reduce overly frequent resting actions</li><li>Animals should no longer flee by turning toward threats</li><li>Fixed cases where goats and boars could get stuck in attack aggro</li><li>Fixed cases where animals could continue targeting dead players or animals</li><li>Fixed an issue that could prevent animals from reacting to players</li><li>Fixed cases where animals could be frightened by other animals that should not be seen as threats</li><li>Fixed cases where animals could fail to detect players or other animals after their perception was reactivated</li><li>Fixed cases where animals could get stuck after fleeing</li><li>Fixed cases where animals could enter safe zones</li><li>Fixed cases where animals could move toward invalid locations</li><li>Fixed cases where inactive or distant animals could fail to find a valid ground location</li><li>Improved animal movement speed setup</li><li>Added new movement logic to help animals move closer to targets</li><li>Fixed goat footprint trails not appearing</li><li>Fixed cases where animals could collide with the player camera</li><li>Fixed cases where inactive or distant animals could still trigger sounds</li><li>Added additional safeguards for animal sounds, including footsteps, to help prevent audio-related performance issues</li><li>Added a flesh-cutting sound effect</li><li>Fixed various animal animation issues</li><li>Continued performance optimization work, including improvements to animal population performance</li></ul>
+</section><section class="sec" id="s2">
+  <div class="sec-h"><h2>CHANGES IN PREVIOUS PUBLIC ALPHA \</h2><span class="cnt">9</span></div>
+  <ul class="items"><li>Animal population now updates throughout the in-game day, rather than only updating when day / night changes</li><li>Bait feeders have been updated to work with the new population system, attracting existing animals or spawning a new animal if there are none around to ensure the player is rewarded for using them</li><li>Further iteration on flee behaviour, which should reduce some stuck-animal cases</li><li>Animals can now die correctly while moving between different behaviour states</li><li>Fixed several animal death-flow issues, including cases where animals could appear dead but remain standing</li><li>Dead prey animals now attract predators in a similar way to bait feeders, but they won&#x27;t spawn new animals</li><li>Fixed cases where animals could spawn in water</li><li>Fixed cases where animals would run into water</li><li>Continued performance optimization work</li></ul>
+</section><section class="sec" id="s3">
+  <div class="sec-h"><h2>自由漫游动物：公开测试现已上线</h2><span class="cnt">1</span></div>
+  <ul class="items"><li>Free-roaming land animals need to feel right across the whole island, not just in controlled internal tests. That includes animal density, hunting flow, predator and prey encounters, server performance, and the kind of issues that only show up when more players are out there together. That&#x27;s why we&#x27;re opening this build early. You can try the feature before the June update goes live, and your feedback will help us tune how free-roaming wildlife feels before release.</li></ul>
+</section><section class="sec" id="s4">
+  <div class="sec-h"><h2>如何参与公开测试</h2><span class="cnt">2</span></div>
+  <ul class="items"><li>You can access the Public Alpha through Steam:</li><li>Select the Public Alpha branch Once you are on the Public Alpha branch, join one of the available Public Alpha servers listed below.</li></ul>
+</section><section class="sec" id="s5">
+  <div class="sec-h"><h2>公开测试服务器列表</h2><span class="cnt">8</span></div>
+  <ul class="items"><li>SCUM Server Official Public Alpha 1 Canada</li><li>SCUM Server Official Public Alpha 1 US Central</li><li>SCUM Server Official Public Alpha 1 US East</li><li>SCUM Server Official Public Alpha 2 US East</li><li>SCUM Server Official Public Alpha 1 Europe</li><li>SCUM Server Official Public Alpha 2 Europe</li><li>SCUM Server Official Public Alpha 1 Asia</li><li>SCUM Server Official Public Alpha 1 Australia</li></ul>
+</section><section class="sec" id="s6">
+  <div class="sec-h"><h2>重要说明</h2><span class="cnt">1</span></div>
+  <ul class="items"><li>This is a Public Alpha build, so you may run into bugs, performance issues, balance issues, crashes, or odd animal behaviour. If you play single-player, please back up your save files before switching branches. Public Alpha server files will not be available for private server owners. This test is focused on Official Public Alpha servers so the team can collect the logs, crash dumps, and live data before release.</li></ul>
+</section><section class="sec" id="s7">
+  <div class="sec-h"><h2>反馈</h2><span class="cnt">2</span></div>
+  <ul class="items"><li>We&#x27;ve opened up dedicated Discord channels for discussion and reports . We&#x27;ve also pinned a structured feedback survey , so you can tell us how the new wildlife feels after spending time with it. Please keep reporting issues, odd behaviour, performance problems, and anything that feels off while testing.</li><li>Free-roaming animals arrive in the full Into The Wild June Update on Monday, June 29th .</li></ul>
+</section>
+<div class="d-foot">
+  <p>这个版本遇到 bug？去官方反馈，附上单机/多人、服务器名和具体现象，处理最快。</p>
+  <a class="btn primary" href="https://steamcommunity.com/app/513710/discussions/" target="_blank" rel="noopener">Steam 讨论区 ↗</a>
+  <a class="btn" href="https://scum.help.jagex.com/hc/en-gb/articles/21986088900369-Reporting-a-bug" target="_blank" rel="noopener">官方报 bug ↗</a>
+  <a class="btn" href="https://store.steampowered.com/news/app/513710/view/1835871199304330" target="_blank" rel="noopener">看官方原文</a>
+</div>
+<div class="pager"><a href="g83563414.html">← 上一版 2026-06-12</a><a href="v1-3-1-0.html" style="text-align:right">下一版 1.3.1.0 →</a></div>
+</div></main>
+<footer class="foot"><div class="wrap">
+  <p>数据来源：<a href="https://store.steampowered.com/news/app/513710" target="_blank" rel="noopener">SCUM 官方 Steam 公告</a>，本站只做中文整理，内容以官方原文为准。</p>
+  <p class="foot-links"><a href="/">憨憨猫首页</a><span>·</span><a href="/scum-minimap/">SCUM 小地图</a><span>·</span><a href="/scum-minimap/mods/">MOD 专区</a><span>·</span><a href="/scum-5789/">5789 服务器</a><span>·</span><a href="/scum-updates/feed.xml">RSS 订阅</a></p>
+</div></footer>
+</body>
+</html>

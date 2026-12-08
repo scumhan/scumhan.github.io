@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热修 - 1.3.0.2.119181 · SCUM 更新日志</title>
+<meta name="description" content="又一次热修，带来一些很受欢迎的体验优化和 bug 修复。">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/assets/logo-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://scumhan.github.io/scum-updates/v/v1-3-0-2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="憨憨猫 · SCUM 更新日志">
+<meta property="og:title" content="热修 - 1.3.0.2.119181 · SCUM 更新日志">
+<meta property="og:description" content="又一次热修，带来一些很受欢迎的体验优化和 bug 修复。">
+<meta property="og:url" content="https://scumhan.github.io/scum-updates/v/v1-3-0-2.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="gnav"><div class="gin">
+  <a class="gbrand" href="/"><img class="mk" src="/assets/logo-32.png" alt="" width="30" height="30"><span class="bt"><b>憨憨猫</b><i>SCUM 工具站</i></span></a>
+  <nav class="gsite" aria-label="站点导航"><a href="/">首页</a><a href="/scum-minimap/">小地图</a><a href="/scum-minimap/mods/">MOD 专区</a><a href="/scum-5789/">5789 服务器</a><a href="/scum-updates/" class="on" aria-current="page">更新日志</a></nav>
+  <span class="gsep" aria-hidden="true"></span>
+  <a class="gcta" href="/scum-minimap/">下载小地图</a>
+</div></header>
+<main id="main"><div class="wrap detail">
+<a class="back" href="../index.html">← 返回更新列表</a>
+<header class="d-head">
+  <div class="d-meta"><span class="badge k-fix">热修</span><span class="vtag">1.3.0.2</span><span class="d-sub">2026-06-08</span></div>
+  <h1 class="d-title">热修 - 1.3.0.2.119181</h1>
+  <div class="d-sub">Hotfix - 1.3.0.2.119181</div>
+  <p class="d-sum">又一次热修，带来一些很受欢迎的体验优化和 bug 修复。</p>
+  <div class="d-cover"><img src="https://clan.cloudflare.steamstatic.com/images/27012442/baeea3d2d67fd5e6e4628afe0f6f059b2b46dc20.png" alt="" loading="lazy"></div>
+  <nav class="secnav"><a href="#s0">性能与 bug 修复<span>11</span></a><a href="#s1">体验优化<span>6</span></a><a href="#s2">已知问题<span>2</span></a></nav>
+</header>
+<section class="sec" id="s0">
+  <div class="sec-h"><h2>性能与 bug 修复</h2><span class="cnt">11</span></div>
+  <ul class="items"><li>Fixed an issue where performance would drop and disconnects could occur when opening chest full of guns with attachments</li><li>We also made sure to fix an issue where logging in while you have certain quests active would result in your character loading in naked and subsequent disconnects. Yikes. In any case, you should see significantly fewer disconnects from the game that were caused by quests.</li><li>Fixed an issue where the player&#x27;s corpse would disappear after respawning in Sandbox mode.</li><li>Takedown and Recurve bows had an offset animation when firing an arrow. It is fixed now!</li><li>We fixed an issue where the idle SFX for the deer would play even when the animal is dead if it was killed while the SFX was playing.</li><li>We removed the option for the Hunter&#x27;s blind to be picked up. The interaction was visible even though it was never intended to be added, so we removed it completely.</li><li>While on the topic of interactions, there was an issue where the &#x27;&#x27;Remove Current Skin&#x27;&#x27; interaction did not work on the Woodland Chandelier. It is fixed now!</li><li>There was a bug where players could pick up an active animal bait feeder. It is now fixed.</li><li>The Hippie Shirt 02 had a wrong icon attached to it at the General goods trader. Also fixed.</li><li>Trader prices for certain items (such as the Laika and WW vehicles, as well as other vehicle-related items) were way too low. The prices are right now!</li><li>Sometimes the character would ragdoll and fall through the terrain when teleporting. No more!</li></ul>
+</section><section class="sec" id="s1">
+  <div class="sec-h"><h2>体验优化</h2><span class="cnt">6</span></div>
+  <ul class="items"><li>There was an issue with the sorting inventory option where selecting the &quot;sort by type&quot; option, items would indeed be sorted by their type, but if the player had a lot of different items from the same type, they would all be jumbled. Now, same items of the same type get neatly placed next to one another when you opt to sort them!</li><li>Base Building Expansion Kits are now have an unlimited stock at the General goods trader!</li><li>We made a change to filling placeable crafting recipes! To explain this, we&#x27;ll use the Improvised fireplace as an example. Before, when you wanted to craft a fireplace, rags would be offered to be added to the recipe, and there would be no other way to select i.e. tinder even though it could be sitting right next to it. Now, filling the crafting recipe adheres to the following logic:</li><li>Items that are selected in the inventory/vicinity</li><li>The Woodland DLC items can now be both bought at the trader and crafted using their parent items as base + other items depending what is being crafted. The crafted item inherits durability from the base crafting recipe item at a 1:1 ratio. Trader prices of the Woodland DLC items have been adjusted to their crafting recipe base item for preventing the exploits of crafting and selling them for big profit. Their crafting recipes can be found in the Crafting → Cosmetics → DLC section with their appropriate icons. Also, their buy and sell prices have been fixed.</li><li>We also created a crafting recipe for the DLC Poncho, meaning that it can now be easily obtained through the crafting menu.</li></ul>
+</section><section class="sec" id="s2">
+  <div class="sec-h"><h2>已知问题</h2><span class="cnt">2</span></div>
+  <ul class="items"><li>Also, just wanted to let everyone know that we&#x27;re very much aware of the issue where player corpses would disappear when the killed player is waiting in the respawn screen, and that this will be fixed with the upcoming update that we&#x27;ll be releasing later this month!</li><li>Also, we&#x27;re aware that the hunting task is not working properly, so we decided to remove it altogether and return it with the upcoming update when we get it up and running properly!</li></ul>
+</section>
+<div class="d-foot">
+  <p>这个版本遇到 bug？去官方反馈，附上单机/多人、服务器名和具体现象，处理最快。</p>
+  <a class="btn primary" href="https://steamcommunity.com/app/513710/discussions/" target="_blank" rel="noopener">Steam 讨论区 ↗</a>
+  <a class="btn" href="https://scum.help.jagex.com/hc/en-gb/articles/21986088900369-Reporting-a-bug" target="_blank" rel="noopener">官方报 bug ↗</a>
+  <a class="btn" href="https://store.steampowered.com/news/app/513710/view/1834602721199153" target="_blank" rel="noopener">看官方原文</a>
+</div>
+<div class="pager"><a href="v1-3-0-1.html">← 上一版 1.3.0.1</a><a href="g83563414.html" style="text-align:right">下一版 2026-06-12 →</a></div>
+</div></main>
+<footer class="foot"><div class="wrap">
+  <p>数据来源：<a href="https://store.steampowered.com/news/app/513710" target="_blank" rel="noopener">SCUM 官方 Steam 公告</a>，本站只做中文整理，内容以官方原文为准。</p>
+  <p class="foot-links"><a href="/">憨憨猫首页</a><span>·</span><a href="/scum-minimap/">SCUM 小地图</a><span>·</span><a href="/scum-minimap/mods/">MOD 专区</a><span>·</span><a href="/scum-5789/">5789 服务器</a><span>·</span><a href="/scum-updates/feed.xml">RSS 订阅</a></p>
+</div></footer>
+</body>
+</html>
