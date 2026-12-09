@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云储回收 | 老魔 SCUM 商城</title>
+<meta name="description" content="老魔 SCUM 网页内置商城，RCON 高速队列发货、支付自动到账、完整日志与运营后台。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html"><span class="dot"></span>老魔<small>SCUM 商城</small></a>
+  <button class="menu-btn" id="mbtn">☰</button>
+  <nav class="nav" id="nav"><a href="../index.html">首页</a><a href="../price.html">价格</a><a href="../features.html">功能</a><a href="../services.html">服务</a><a href="../code.html">代码大全</a><a href="../doc/0.html" class="on">使用文档</a><a class="cta" href="../index.html#contact">联系站长</a></nav>
+</div></header>
+<div class="wrap"><div class="side-mask" id="mask"></div><aside class="side" id="side"><a class="l1" href="../price.html">业务价格体系</a><a class="l1" href="../features.html">商城功能介绍</a><details class="grp" open><summary>开始使用</summary><a href="../doc/0.html">00 快速开始</a><a href="../doc/31.html">服务器对接与换绑</a><a href="../doc/32.html">商城访问域名</a></details><details class="grp" open><summary>商城后台</summary><a href="../doc/28.html">服务端管理</a><a href="../doc/1.html">数据面板</a><a href="../doc/11.html">程序设置</a><a href="../doc/33.html">在线玩家</a><a href="../doc/34.html">风控管理</a><a href="../doc/35.html">玩家信息</a><a href="../doc/36.html">会员特权</a><a href="../doc/37.html">通行证管理</a><a href="../doc/38.html">称号系统</a><a href="../doc/39.html">商品管理</a><a href="../doc/40.html">礼包管理</a><a href="../doc/41.html">抽奖管理</a><a href="../doc/42.html">支付设置</a><a href="../doc/60.html">微信 PC 监控收款</a><a href="../doc/43.html">云储仓库</a><a href="../doc/44.html">任务系统</a><a href="../doc/45.html">传送设置</a><a href="../doc/46.html">新手村</a><a href="../doc/47.html">共荣保险</a><a href="../doc/48.html">挑战设置</a><a href="../doc/49.html">轨迹追踪</a><a href="../doc/50.html">区域规则</a><a href="../doc/51.html">建家权限</a><a href="../doc/52.html">定时内容</a><a href="../doc/53.html">对接配置</a><a href="../doc/54.html">网页展示</a><a href="../doc/55.html">抖音插件</a><a href="../doc/56.html">内置功能</a><a href="../doc/57.html">日志同步</a><a href="../doc/58.html">日志工作台</a><a href="../doc/59.html">快捷登录</a></details><details class="grp" open><summary>高阶特殊用法</summary><a href="../doc/61.html">商城专用命令 IE#</a></details><details class="grp" open><summary>旧版功能文档（逐步修订）</summary><a href="../doc/999.html">⏺ 文档菜单</a><a href="../doc/2.html">0️⃣2️⃣ 玩家信息</a><a href="../doc/3.html">0️⃣3️⃣ 会员特权</a><a href="../doc/6.html">0️⃣6️⃣ 传送设置</a><a href="../doc/7.html">0️⃣7️⃣ 抽奖管理</a><a href="../doc/8.html">0️⃣8️⃣ 定时任务</a><a href="../doc/9.html">0️⃣9️⃣ 支付设置</a><a href="../doc/10.html">1️⃣0️⃣ 日志内置</a><a href="../doc/12.html">1️⃣2️⃣ 网页展示</a><a href="../doc/13.html">1️⃣3️⃣ 卡密系统</a><a href="../doc/14.html">1️⃣4️⃣ 抖音直播</a><a href="../doc/15.html">1️⃣5️⃣ 共荣保险</a><a href="../doc/16.html">1️⃣6️⃣ 新手村</a><a href="../doc/17.html">1️⃣7️⃣ Q群问答</a><a href="../doc/18.html">1️⃣8️⃣ 彩票设置</a><a href="../doc/19.html">1️⃣9️⃣ 副本挑战</a><a href="../doc/20.html">2️⃣0️⃣ 特殊教程</a><a href="../doc/21.html">2️⃣1️⃣ 开放接口</a><a href="../doc/23.html">2️⃣3️⃣ 公告/通行证</a><a href="../doc/24.html">2️⃣4️⃣ 区域规则</a><a href="../doc/25.html">2️⃣5️⃣ 辅助发货</a><a href="../doc/26.html" class="on">2️⃣6️⃣ 云储回收</a><a href="../doc/29.html">2️⃣9️⃣ 快捷登录</a><a href="../doc/30.html">3️⃣0️⃣ RCON对接与安装</a><a href="../doc/commands.html">🎮 游戏内命令</a><a href="../doc/cloud.html">📦 云储仓库</a></details><details class="grp" open><summary>开服设置教程(公益)</summary><a href="../doc/555.html">🤔 了解SCUM服务器</a><a href="../doc/666.html">😅 开服面板部署教程</a></details></aside><main class="doc"><div class="crumb">使用文档 / 云储回收</div><div><h1 id="云储回收">云储回收 </h1><ul><li>体系介绍：服主指定物品-玩家参与回收-收到商城仓库-玩家可取出或销售</li><li>作用可用于防玩家被一波流抄家，大版本更新留住玩家，建立玩家交易频率，服务器道具炒作</li></ul><h2 id="回收物品管理">回收物品管理 </h2><ul><li><p>位于网页后台，云储回收项，这里只讲解一些重要参数</p></li><li><p>物品名 就是定义一个名字，支持多个一样的名字 然后其他参数设置不一样</p></li><li><p>代码使用SCUM的物品代码，例如我们平时刷东西的代码是这样的#spawnitem Mine_01 1 但是我们这里要填写的只填写【Mine_01】，也就是掐头去尾只填这个物品的名称代码。同通行证回收也是一样的</p></li><li><p>保管天数 玩家回收后给他保存多少天，超时取出商城会删除数据</p></li><li><p>手续费率 如果允许交易的情况下，这个交易费率是多少，例如交易价格为100商城币，假设手续费费率为5这里代表5%，A玩家购买时需要支付105商城币，B玩家销售他获得95商城币。总结就是两头抽成。</p></li><li><p>后置参数 有随机耐久 次数 脏度 等三个维度，请自行根据你要回收的物品不同来看你是否要选择，如果不选则刷的是满耐久 次数 干净的道具。假如你要回收小螺丝刀，此处要选的话应该选随机次数。如果是衣服就应该选脏度。如果是武器就选随机耐久。【如果选了随机耐久 次数 脏度的话前端会有小标签提示的】</p></li><li><p>最小值 最大值 即根据后置参数类型在回收时给该项回收进行一个随机的数值定义。例如 回收武士刀 你选了随机耐久 然后现在这个最小值和最大值你选的1-50 ，那么如果回收成功后会对该笔回收订单进行一个定义， 随机耐久 38，在玩家取出时实际取出的道具是一把38耐久的武士刀。</p></li><li><p>允许交易 是否允许玩家上架该商品，已经回收成功了的再修改这儿没用，只影响之后的回收</p></li><li><p>回收开关 是否还回收这个物品 ，不回收可以关闭，不影响之前已经回收的数据</p></li><li><p>PS:因部分小白服主可能不熟悉，建议每项回收和整个流程您都自己测试一遍，有任何问题和建议请找老魔反馈</p></li></ul></div></main></div>
+<footer class="foot"><div class="in">
+  <div>© 2026 老魔 · SCUM 网页商城授权经销</div>
+  <div class="r"><span>微信 scumhan</span><span>QQ 3182380548</span></div>
+</div></footer>
+<script>
+(function(){
+  var mb=document.getElementById('mbtn'),nv=document.getElementById('nav'),sd=document.getElementById('side'),mk=document.getElementById('mask');
+  if(mb)mb.onclick=function(){nv.classList.toggle('open')};
+  if(sd&&mk){mk.onclick=function(){sd.classList.remove('open');mk.classList.remove('on')};
+    document.addEventListener('click',function(e){if(e.target.closest('.menu-doc')){sd.classList.add('open');mk.classList.add('on')}});}
+  var doc=document.querySelector('.doc');
+  if(doc){
+    var ins=[].slice.call(doc.querySelectorAll('input[id^=tab]'));
+    if(ins.length){
+      var head=ins[0].parentElement,labels=[].slice.call(head.querySelectorAll('label')),body=head.nextElementSibling,panes=body?[].slice.call(body.children):[];
+      function show(i){labels.forEach(function(l,j){l.classList.toggle('on',j===i)});panes.forEach(function(p,j){p.style.display=j===i?'':'none'})}
+      labels.forEach(function(l,i){l.addEventListener('click',function(){show(i)})});
+      show(0);
+    }
+  }
+})();
+</script>
+</body>
+</html>

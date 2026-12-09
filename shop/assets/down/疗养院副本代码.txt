@@ -1,0 +1,70 @@
+4,#Announce 内测-副本已开启请做好准备，拿起武器开始战斗吧 活下来才能带走更多装备于奖励,否
+4,#Announce 请勿离开疗养院否则您将失去挑战资格,否
+4,#spawnitem Weapon_M249 2 Location,是
+4,#spawnitem Magazine_M249 4 AmmoCount 999 Location,是
+4,#spawnitem Military_Backpack_02_02 1 Location,是
+4,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=377285.125 Y=296733.188 Z=19690.627【引号】,否
+4,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=376076.031 Y=300104.781 Z=19690.627【引号】,否
+4,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=379633.125 Y=299298.500 Z=19658.436【引号】,否
+4,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=367413.594 Y=297168.938 Z=19228.498【引号】,否
+4,#spawnzombie BP_Zombie_Civilian_Normal_Male 5 Location,是
+5,#spawnzombie BP_Zombie_Civilian_Normal_Male 1 Location,是
+5,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=373486.281 Y=293228.344 Z=19694.951【引号】,否
+5,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=375440.656 Y=295793.562 Z=19655.068【引号】,否
+6,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=372400.969 Y=294547.844 Z=19665.924【引号】,否
+6,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=377132.500 Y=299127.031 Z=20140.629【引号】,否
+6,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=372400.969 Y=294547.844 Z=19665.924【引号】,否
+7,副本补给弹夹开始发放,否
+7,#spawnitem Magazine_M249 3 AmmoCount 999 Location,是
+7,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=371348.500 Y=296040.969 Z=19616.143【引号】,否
+7,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=369735.250 Y=298697.062 Z=19429.807【引号】,否
+8,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=377285.125 Y=296733.188 Z=19690.627【引号】,否
+8,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=376076.031 Y=300104.781 Z=19690.627【引号】,否
+8,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=379633.125 Y=299298.500 Z=19658.436【引号】,否
+8,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=367413.594 Y=297168.938 Z=19228.498【引号】,否
+8,副本奖励11111美金及补给开始发放,否
+8,#ChangeCurrencyBalance Normal 11111,是
+8,#spawnitem Magazine_M249 5 AmmoCount 999 Location,是
+9,#spawnzombie BP_Zombie_Civilian_Normal_Male 5 Location,是
+10,#spawnzombie BP_Zombie_Nuclear_Muscular_Male 5 Location,是
+11,#spawnzombie BP_Zombie_Nuclear_Muscular_Male 5 Location,是
+11,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=375181.000 Y=300065.625 Z=20140.629【引号】,否
+11,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=375396.625 Y=300251.719 Z=20140.629【引号】,否
+11,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=376662.156 Y=296402.531 Z=20140.629【引号】,否
+12,副本奖励11金条已发放,否
+12,#ChangeCurrencyBalance Gold 11,是
+12,已发放凤凰针补给,否
+12,#spawnitem Phoenix_Tears 1 Location,是
+12,#spawnzombie BP_Zombie_Nuclear_Muscular_Male 2 Location 【引号】X=378051.844 Y=298324.688 Z=19660.143【引号】,否
+12,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=377811.219 Y=299017.031 Z=19660.135【引号】,否
+13,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=377285.125 Y=296733.188 Z=19690.627【引号】,否
+13,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=376076.031 Y=300104.781 Z=19690.627【引号】,否
+13,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=379633.125 Y=299298.500 Z=19658.436【引号】,否
+13,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=367413.594 Y=297168.938 Z=19228.498【引号】,否
+14,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=375440.656 Y=295793.562 Z=19655.068【引号】,否
+14,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=372400.969 Y=294547.844 Z=19665.924【引号】,否
+14,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=371348.500 Y=296040.969 Z=19616.143【引号】,否
+14,#spawnzombie BP_Zombie_Civilian_Muscular_Female 10 Location 【引号】X=369735.250 Y=298697.062 Z=19429.807【引号】,否
+15,副本奖励20000美金开始发放,否
+15,#ChangeCurrencyBalance Normal 20000,是
+15,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=372772.656 Y=303111.531 Z=19663.340【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=377285.125 Y=296733.188 Z=19690.627【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=367870.125 Y=297445.000 Z=19279.594【引号】,否
+15,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=377046.969 Y=301028.938 Z=19660.135【引号】,否
+15,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=377179.938 Y=292166.844 Z=19660.143【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=368437.562 Y=300105.406 Z=19335.695【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=368437.562 Y=300105.406 Z=19335.695【引号】,否
+15,#spawnzombie BP_Zombie_SuicideVest 2 Location 【引号】X=374816.500 Y=293248.125 Z=19694.764【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=377873.375 Y=298916.844 Z=19660.135【引号】,否
+15,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=377870.156 Y=298209.875 Z=19660.143【引号】,否
+16,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=375181.000 Y=300065.625 Z=20140.629【引号】,否
+16,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=375396.625 Y=300251.719 Z=20140.629【引号】,否
+16,#spawnzombie BP_Zombie_Police_Armored 10 Location 【引号】X=376662.156 Y=296402.531 Z=20140.629【引号】,否
+17,副本奖励20000美金开始发放,否
+17,#ChangeCurrencyBalance Normal 20000,是
+17,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=377285.125 Y=296733.188 Z=19690.627【引号】,否
+17,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=376076.031 Y=300104.781 Z=19690.627【引号】,否
+17,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=379633.125 Y=299298.500 Z=19658.436【引号】,否
+17,#spawnzombie BP_Zombie_Military_Armored 10 Location 【引号】X=367413.594 Y=297168.938 Z=19228.498【引号】,否
+18,副本奖励20金条已发放,否
+18,#ChangeCurrencyBalance Gold,是

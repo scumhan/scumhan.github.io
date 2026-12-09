@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公告/通行证板块 | 老魔 SCUM 商城</title>
+<meta name="description" content="老魔 SCUM 网页内置商城，RCON 高速队列发货、支付自动到账、完整日志与运营后台。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html"><span class="dot"></span>老魔<small>SCUM 商城</small></a>
+  <button class="menu-btn" id="mbtn">☰</button>
+  <nav class="nav" id="nav"><a href="../index.html">首页</a><a href="../price.html">价格</a><a href="../features.html">功能</a><a href="../services.html">服务</a><a href="../code.html">代码大全</a><a href="../doc/0.html" class="on">使用文档</a><a class="cta" href="../index.html#contact">联系站长</a></nav>
+</div></header>
+<div class="wrap"><div class="side-mask" id="mask"></div><aside class="side" id="side"><a class="l1" href="../price.html">业务价格体系</a><a class="l1" href="../features.html">商城功能介绍</a><details class="grp" open><summary>开始使用</summary><a href="../doc/0.html">00 快速开始</a><a href="../doc/31.html">服务器对接与换绑</a><a href="../doc/32.html">商城访问域名</a></details><details class="grp" open><summary>商城后台</summary><a href="../doc/28.html">服务端管理</a><a href="../doc/1.html">数据面板</a><a href="../doc/11.html">程序设置</a><a href="../doc/33.html">在线玩家</a><a href="../doc/34.html">风控管理</a><a href="../doc/35.html">玩家信息</a><a href="../doc/36.html">会员特权</a><a href="../doc/37.html">通行证管理</a><a href="../doc/38.html">称号系统</a><a href="../doc/39.html">商品管理</a><a href="../doc/40.html">礼包管理</a><a href="../doc/41.html">抽奖管理</a><a href="../doc/42.html">支付设置</a><a href="../doc/60.html">微信 PC 监控收款</a><a href="../doc/43.html">云储仓库</a><a href="../doc/44.html">任务系统</a><a href="../doc/45.html">传送设置</a><a href="../doc/46.html">新手村</a><a href="../doc/47.html">共荣保险</a><a href="../doc/48.html">挑战设置</a><a href="../doc/49.html">轨迹追踪</a><a href="../doc/50.html">区域规则</a><a href="../doc/51.html">建家权限</a><a href="../doc/52.html">定时内容</a><a href="../doc/53.html">对接配置</a><a href="../doc/54.html">网页展示</a><a href="../doc/55.html">抖音插件</a><a href="../doc/56.html">内置功能</a><a href="../doc/57.html">日志同步</a><a href="../doc/58.html">日志工作台</a><a href="../doc/59.html">快捷登录</a></details><details class="grp" open><summary>高阶特殊用法</summary><a href="../doc/61.html">商城专用命令 IE#</a></details><details class="grp" open><summary>旧版功能文档（逐步修订）</summary><a href="../doc/999.html">⏺ 文档菜单</a><a href="../doc/2.html">0️⃣2️⃣ 玩家信息</a><a href="../doc/3.html">0️⃣3️⃣ 会员特权</a><a href="../doc/6.html">0️⃣6️⃣ 传送设置</a><a href="../doc/7.html">0️⃣7️⃣ 抽奖管理</a><a href="../doc/8.html">0️⃣8️⃣ 定时任务</a><a href="../doc/9.html">0️⃣9️⃣ 支付设置</a><a href="../doc/10.html">1️⃣0️⃣ 日志内置</a><a href="../doc/12.html">1️⃣2️⃣ 网页展示</a><a href="../doc/13.html">1️⃣3️⃣ 卡密系统</a><a href="../doc/14.html">1️⃣4️⃣ 抖音直播</a><a href="../doc/15.html">1️⃣5️⃣ 共荣保险</a><a href="../doc/16.html">1️⃣6️⃣ 新手村</a><a href="../doc/17.html">1️⃣7️⃣ Q群问答</a><a href="../doc/18.html">1️⃣8️⃣ 彩票设置</a><a href="../doc/19.html">1️⃣9️⃣ 副本挑战</a><a href="../doc/20.html">2️⃣0️⃣ 特殊教程</a><a href="../doc/21.html">2️⃣1️⃣ 开放接口</a><a href="../doc/23.html" class="on">2️⃣3️⃣ 公告/通行证</a><a href="../doc/24.html">2️⃣4️⃣ 区域规则</a><a href="../doc/25.html">2️⃣5️⃣ 辅助发货</a><a href="../doc/26.html">2️⃣6️⃣ 云储回收</a><a href="../doc/29.html">2️⃣9️⃣ 快捷登录</a><a href="../doc/30.html">3️⃣0️⃣ RCON对接与安装</a><a href="../doc/commands.html">🎮 游戏内命令</a><a href="../doc/cloud.html">📦 云储仓库</a></details><details class="grp" open><summary>开服设置教程(公益)</summary><a href="../doc/555.html">🤔 了解SCUM服务器</a><a href="../doc/666.html">😅 开服面板部署教程</a></details></aside><main class="doc"><div class="crumb">使用文档 / 公告/通行证板块</div><div><h1 id="公告-通行证板块">公告/通行证板块 </h1><div class="tip custom-block"><p class="custom-block-title">功能更新</p><p>通行证系统支持进度回收功能（V6.2.24新增），达到指定回收数量可获得奖励。</p></div><h2 id="视频参考">视频参考 </h2><div class="vph">🎬 视频教程请联系站长获取（微信 scumhan）</div><h2 id="公告【登录成功后显示】">公告【登录成功后显示】 </h2><ul><li>支持html写法，有兴趣的可以用ai让ai帮你美化你的公告内容</li><li>如果你要使用通行证功能这个地方也可以拿来写一些通行证的玩法介绍等等<br/> 不太会的服主也可以找老魔免费帮你美化，你编辑好你要展示的内容即可<br/> 例如</li></ul><div><span></span><pre><code><span><span>大家好，我是老魔Max</span></span>
+<span><span>我开发的SCUM网页商城功能非常强大</span></span>
+<span><span>欢迎大家的使用</span></span></code></pre></div><p>可以写成</p><div><span></span><pre><code><span><span>   &lt;!-- 第一行：大家好，我是老魔Max --&gt;</span></span>
+<span><span>   &lt;h1 class="text-2xl font-semibold text-green-500 mb-4"&gt;</span></span>
+<span><span>       &amp;#128522; 大家好，我是老魔Max</span></span>
+<span><span>   &lt;/h1&gt;</span></span>
+<span><span>   </span></span>
+<span><span>   &lt;!-- 第二行：我开发的SCUM网页商城功能非常强大 --&gt;</span></span>
+<span><span>   &lt;p class="text-lg text-gray-700 mb-4"&gt;</span></span>
+<span><span>       &amp;#128516; 我开发的SCUM网页商城功能非常强大</span></span>
+<span><span>   &lt;/p&gt;</span></span>
+<span><span>   </span></span>
+<span><span>   &lt;!-- 第三行：欢迎大家的使用 --&gt;</span></span>
+<span><span>   &lt;p class="text-lg text-blue-600"&gt;</span></span>
+<span><span>       &amp;#128151; 欢迎大家的使用</span></span>
+<span><span>   &lt;/p&gt;</span></span></code></pre></div><p>效果 <img alt="" src="../assets/img/23-1.png"/> 其他效果 <img alt="" src="../assets/img/23-2.png"/></p><h2 id="通行证">通行证 </h2><ul><li><p>概念解释<br/> 让用户通过完成各种任务（包括但不限于在线/回收物品/击杀等等）各种任务来获得[经验值]+商城币/美金等奖励<br/> [经验值]又可以提升[通行证]等级<br/> [通行证等级]达标后又可以领取服主设置的道具奖励</p></li><li><p>其他注意事项<br/> 1.Go 版默认按真实在线秒数统计，不需要再到软件端勾选“精确计算在线”。通行证在线任务会使用玩家累计在线数据。 <img alt="" src="../assets/img/23-5.png"/> 2.玩家已完成的单次类型任务玩家就看不到</p></li></ul><h3 id="通行证设置">通行证设置 </h3><ul><li><p>通行证价格<br/> 【单位RMB/不可使用商城币开通/不可赠送】<br/> 【设置价格后才会显示通行证页面在登录成功后的公告下方】<br/> 【暂不支持给玩家赠送但可以发起支付后服主直接从支付网站上补单】</p></li><li><p>通行证Tips<br/> 【显示在通行证开通上面的提示，一般写什么时候你想什么时候清空通行证数据之类的，仅用于展示，无实际意义】<br/><img alt="" src="../assets/img/23-3.png"/></p></li><li><p>回收指定坐标<br/> 填写指定回收地点坐标，玩家超出允许范围时不能提交回收。Go 版通过玩家实时坐标和 RCON 命令处理，不需要商城机器人站在回收点。</p></li></ul><h3 id="通行证任务">通行证任务 </h3><ul><li>任务名称 <em>任务名称不要重复冲突随意填写，但不支持符号</em></li><li>上传图片<br/><em>自己选择一个1：1大小的正方形图片放上去即可，一般回收任务一定要正确放，用于提示玩家回收的道具是什么样子</em><br/> 普通的物品图片在群文件自行寻找下载<br/> 支持GIF动图，你可以使用表情包或者找一些好看的动态图<a href="https://icons8.com/icons" rel="noopener" target="_blank">https://icons8.com/icons</a></li><li>任务类型<br/> 1.每日在线任务【玩家当天在线时长达标就可以提交完成该任务】<br/> 2.累计在线任务【玩家累计在服务器游玩多长时间就可以提交完成该项任务】<br/> 3.单次回收任务【这个任务只允许回收完成一次】<br/> 4.重复回收任务【这个任务允许重复提交回收，只要你有这么多东西】<br/> 5.每日开锁任务【基于日志数据 - *部分服务器的日志时间可能存在时差误区，统计时间依据日志上时间】<br/> 6.累计开锁任务【基于日志数据】<br/> 7.每日击杀任务【基于日志数据 - *部分服务器的日志时间可能存在时差误区，统计时间依据日志上时间】<br/> 8.累计累计任务【基于日志数据】</li></ul><p>日志有时差的服务器如果要使用每日类型的任务 可以在附加说明中写几点之后的开锁才算有效，比如 早8点后的每日开锁xxx个</p><ul><li>任务要求<br/> 当任务类型为【1 2 5 6 7 8】等类型任务 时随便填写几个字就行，无实际用处<br/><img alt="" src="../assets/img/23-6.png"/> 当任务类型为【3 4】回收类型任务 时填写需要具体回收的物品代码，例如BP_Bear2或者Magazine_AK15，总之就是你要回收的物品代码<br/><img alt="" src="../assets/img/23-7.png"/></li><li>任务数量<br/> 填写需要完成的数值，3 4类型任务时填写物品数量，在线任务填写分钟数/击杀填写需要击杀多少玩家的数量/开锁填了是指开锁成功的数量</li><li>奖励经验值 奖励多少经验值，这个经验值用于提升通行证等级【不知道填多少？没关系，可以先去看通行证等级的解释文档】</li><li>奖励商城币 当玩家提交任务，商城检测完毕任务成功后给发放商城币奖励</li><li>奖励美金 当玩家提交任务，商城检测完毕任务成功后给发放美金奖励</li><li>附加说明 1.这里写具体的任务需求说明或提示,也支持使用【】将已经创建了的称号放进去，可以用于提交任务成功后获得该称号 2.如果说明中包含有关键词“永久仅限完成1次”，此任务每ID仅限完成1次，即时重置也不会清除该记录 <img alt="" src="../assets/img/23-313.png"/></li></ul><p><img alt="" src="../assets/img/23-4.png"/></p><h3 id="通行证等级">通行证等级 </h3><ul><li>通行证等级 ，从低往高进行填写添加 比如 1 2 3 4 5 6 7 理论可以无限制等级，这个等级是需要玩家做任务获取经验值达标的，会跟后面的领取奖励挂钩</li><li>所需经验值，对应等级达到等级所需要的经验值，比如1级别的填写100经验，2级别填写240经验，那么如果玩家拥有138经验值的时候这个玩家就是处于1级<br/><strong>我也写了一个20级的一键创建供一些懒人使用</strong><br/><em><strong>以下是这套任务等级和所需经验构成明细</strong></em></li></ul><div><span></span><pre><code><span><span>(1, 100)</span></span>
+<span><span>(2, 200)</span></span>
+<span><span>(3, 300)</span></span>
+<span><span>(4, 450)</span></span>
+<span><span>(5, 600)</span></span>
+<span><span>(6, 800)</span></span>
+<span><span>(7, 1000)</span></span>
+<span><span>(8, 1300)</span></span>
+<span><span>(9, 1700)</span></span>
+<span><span>(10, 2100)</span></span>
+<span><span>(11, 2500)</span></span>
+<span><span>(12, 3000)</span></span>
+<span><span>(13, 3600)</span></span>
+<span><span>(14, 4200)</span></span>
+<span><span>(15, 4900)</span></span>
+<span><span>(16, 5300)</span></span>
+<span><span>(17, 4600)</span></span>
+<span><span>(18, 4800)</span></span>
+<span><span>(19, 4900)</span></span>
+<span><span>(20, 5000)</span></span></code></pre></div><h3 id="通行证奖励">通行证奖励 </h3><p><strong>使用商品的！！作为奖品！1个等级允许多个奖品！</strong></p><ul><li>通行证等级 【对应前面的通行证等级达到多少等级可以领取奖励】</li><li>奖励商品名<br/> 1.使用商品库的数据，你只需要填写商品名即可，支持套餐类奖品/满配类/普通类型商品<br/> 2.使用你商城币的名字 例如 猫币 3.使用你已经创建了的称号 然后用【】扩起来表示 例如 【超级肝帝】<br/><img alt="" src="../assets/img/23-8.png"/></li><li>奖励数量 【领取时发放多少商品数量】【如果是商城币填写给商城币的数量】【如果是称号这里则代表给发放多少天】</li><li>仅允许付费通行证才可领取 【只有当玩家开通了付费通行证才可以领取这个奖品，前提是达到了通行证等级】</li></ul></div></main></div>
+<footer class="foot"><div class="in">
+  <div>© 2026 老魔 · SCUM 网页商城授权经销</div>
+  <div class="r"><span>微信 scumhan</span><span>QQ 3182380548</span></div>
+</div></footer>
+<script>
+(function(){
+  var mb=document.getElementById('mbtn'),nv=document.getElementById('nav'),sd=document.getElementById('side'),mk=document.getElementById('mask');
+  if(mb)mb.onclick=function(){nv.classList.toggle('open')};
+  if(sd&&mk){mk.onclick=function(){sd.classList.remove('open');mk.classList.remove('on')};
+    document.addEventListener('click',function(e){if(e.target.closest('.menu-doc')){sd.classList.add('open');mk.classList.add('on')}});}
+  var doc=document.querySelector('.doc');
+  if(doc){
+    var ins=[].slice.call(doc.querySelectorAll('input[id^=tab]'));
+    if(ins.length){
+      var head=ins[0].parentElement,labels=[].slice.call(head.querySelectorAll('label')),body=head.nextElementSibling,panes=body?[].slice.call(body.children):[];
+      function show(i){labels.forEach(function(l,j){l.classList.toggle('on',j===i)});panes.forEach(function(p,j){p.style.display=j===i?'':'none'})}
+      labels.forEach(function(l,i){l.addEventListener('click',function(){show(i)})});
+      show(0);
+    }
+  }
+})();
+</script>
+</body>
+</html>
