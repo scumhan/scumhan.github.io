@@ -1,12 +1,14 @@
 # 韩老魔 · SCUM 工坊
 
-> SCUM（人渣）玩家工具与服务器总入口，由「韩老魔」个人维护。包含一个 Windows 桌面小地图工具、一个 MOD 整理库，以及五个 SCUM 中文服务器。三个站点共用同一条顶部导航，可互相跳转。
+> SCUM（人渣）玩家工具与服务器总入口，由「韩老魔」个人维护。包含一个 Windows 桌面小地图工具、一个 MOD 整理库、五个 SCUM 中文服务器、一个官方更新日志站，以及一个 SCUM 网页内置商城。六个站点共用同一条顶部导航，可互相跳转。
 
 ## 站点
 
 - [SCUM 小地图](https://scumhan.github.io/scum-minimap/)：Windows 桌面工具，自动读取游戏坐标，在屏幕角落绘制实时雷达；支持队友位置共享、标点追踪、作战模式、夜视滤镜。免费，Windows 10 / 11。
 - [SCUM MOD 专区](https://scumhan.github.io/scum-minimap/mods/)：整理可用的 SCUM MOD（小地图、动物坐骑、千格背包、背包嵌套），每条附版本、体积、安装方法与注意事项，提供直连下载。
 - [【韩老魔】5789★ SCUM 服务器](https://scumhan.github.io/scum-5789/)：5 个分服，覆盖 PVP+PVE 萌新服、纯 PVP 抄家服、纯 PVE 养老服、硬核仿官服与极限生存服；128 人上限，反外挂，跟随官方删档。
+- [SCUM 官方更新日志](https://scumhan.github.io/scum-updates/)：SCUM 官方 Steam 公告的中文整理，按版本归档，附原文对照。
+- [SCUM 网页内置商城](https://scumhan.github.io/shop/)：面向服主的 SCUM 服务器网页商城系统，RCON 队列自动发货、支付自动入账、完整日志与运营后台，附价格套餐与中文使用文档。
 
 ## 说明
 
