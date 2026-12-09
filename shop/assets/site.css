@@ -21,8 +21,26 @@ pre{background:#0d110a;border:1px solid var(--line);border-radius:10px;padding:1
 pre code{background:none;padding:0;color:#cfd8c0;font-size:13px}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 
+/* ---------- 六站统一顶栏（全互通） ---------- */
+.gnav{position:sticky;top:0;z-index:60;background:rgba(10,12,8,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.gin{max-width:var(--max);margin:0 auto;padding:0 18px;min-height:52px;display:flex;align-items:center;gap:12px}
+.gbrand{display:flex;align-items:center;gap:9px;color:var(--txt);flex:none;text-decoration:none}
+.gbrand:hover{text-decoration:none}
+.gbrand .mk{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(168,204,82,.45)}
+.gbrand .bt{display:flex;flex-direction:column;line-height:1.12}
+.gbrand .bt b{font-size:13px;letter-spacing:.02em}
+.gbrand .bt i{font-style:normal;font-size:10px;color:var(--dim2);letter-spacing:.08em}
+.gsite{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
+.gsite::-webkit-scrollbar{display:none}
+.gsite a{font-size:12.5px;color:var(--dim);padding:6px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent;text-decoration:none;transition:.15s}
+.gsite a:hover{color:var(--txt);background:var(--panel2);text-decoration:none}
+.gsite a.on{color:#0d1207;background:var(--acc);border-color:var(--acc);font-weight:700}
+.gsep{width:1px;height:16px;background:var(--line2);flex:none;margin-left:auto}
+.gcta{margin-left:10px;font-size:12px;font-weight:700;color:#0d1207;background:var(--acc);padding:6px 12px;border-radius:7px;white-space:nowrap;text-decoration:none}
+.gcta:hover{background:var(--acc-d);text-decoration:none}
+
 /* ---------- 顶栏 ---------- */
-.top{position:sticky;top:0;z-index:50;background:rgba(10,12,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:relative;z-index:40;background:rgba(10,12,8,.92);border-bottom:1px solid var(--line)}
 .top .in{max-width:var(--max);margin:0 auto;padding:0 18px;height:58px;display:flex;align-items:center;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:800;font-size:17px;letter-spacing:.5px;text-decoration:none}
 .brand:hover{text-decoration:none}
@@ -33,7 +51,9 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .nav a:hover{color:var(--txt);background:var(--panel2)}
 .nav a.on{color:#0d1207;background:var(--acc);font-weight:700}
 .nav .cta{border:1px solid var(--line2);color:var(--txt)}
-.menu-btn{display:none;margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
+.tbtns{display:none;margin-left:auto;align-items:center;gap:6px}
+.menu-doc{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
+.menu-btn{display:none;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
 
 /* ---------- 首页 ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -165,6 +185,11 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
   .nav{width:100%;order:3;display:none;padding-bottom:8px}
   .nav.open{display:flex}
   .menu-btn{display:block}
+  .tbtns{display:flex}
+  .gin{flex-wrap:wrap;padding:8px 14px 0;gap:8px}
+  .gsite{order:3;width:100%;margin:0 -2px;padding:0 2px 8px}
+  .gsep{display:none}
+  .gcta{margin-left:auto}
   .wrap{grid-template-columns:1fr;gap:0}
   .side{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--bg2);z-index:60;max-height:none;padding:70px 14px 30px;transform:translateX(-100%);transition:.2s;border-right:1px solid var(--line);overflow:auto}
   .side.open{transform:none}
