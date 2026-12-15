@@ -28,40 +28,65 @@
 </script>
 <style>
 /* ========== 本页专属：hero 与站点网格 ========== */
-.hero-stats{margin:56px 0 0;padding-top:32px;border-top:1px solid var(--hair2)}
+.hero-stats{margin:54px 0 0;padding-top:30px;border-top:1px solid var(--hair2);max-width:fit-content}
 
 .cards-site{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .cards-site>.card{grid-column:span 2}
-.cards-site>.card.xl{grid-column:span 3;padding:30px}
-.cards-site>.card.xl .ico{width:52px;height:52px;border-radius:15px}
-.cards-site>.card.xl .ico svg{width:25px;height:25px}
-.cards-site>.card.xl h3{font-size:23px;letter-spacing:-.026em}
+.cards-site>.card.xl{grid-column:span 3;padding:32px}
+.cards-site>.card.xl .ico{width:54px;height:54px;border-radius:16px}
+.cards-site>.card.xl .ico svg{width:26px;height:26px}
+.cards-site>.card.xl h3{font-size:24px;letter-spacing:-.028em}
 .cards-site>.card.xl p{font-size:14.5px;max-width:44ch}
 
 /* ========== 在线数据 ========== */
-.live-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:14px}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:14px;align-items:stretch}
 .live-card{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
-  display:flex;flex-direction:column;gap:6px;
-  transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+  background:linear-gradient(160deg,#241e18,#191411);
+  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:20px 22px;
+  display:flex;flex-direction:column;gap:6px;justify-content:flex-start;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
 }
-.live-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(254,159,2,.4),transparent)}
-.live-card:hover{border-color:rgba(254,159,2,.32);transform:translateY(-2px)}
-.live-label{font-size:12px;color:var(--fg2);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;font-family:var(--mono)}
+.live-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(254,159,2,.45),transparent);z-index:2}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .live-card{border-color:transparent}
+  .live-card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 42%,rgba(254,159,2,.34));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+}
+.live-card:hover{border-color:rgba(254,159,2,.34);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -14px rgba(0,0,0,.7)}
+.live-label{font-size:11.5px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;font-family:var(--mono)}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#453a2c;display:inline-block;flex:none}
-.live-dot.on{background:var(--ac);box-shadow:0 0 0 3px rgba(254,159,2,.16),0 0 12px rgba(254,159,2,.8);animation:livePulse 2.2s ease-in-out infinite}
+.live-dot.on{background:var(--ac);box-shadow:0 0 0 3px rgba(254,159,2,.16),0 0 14px rgba(254,159,2,.85);animation:livePulse 2.2s ease-in-out infinite}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.45}}
-.live-num{font-size:42px;font-weight:850;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-family:var(--mono);color:var(--fg)}
+.live-num{font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-family:var(--mono);color:var(--fg)}
 .live-sub{font-size:12px;color:var(--fg3);line-height:1.5}
-.live-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--fg2)}
-.live-line b{color:var(--fg);font-weight:750;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:14px}
+.live-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--fg2)}
+.live-line b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:15px;letter-spacing:-.02em}
 .live-line .sep{color:var(--fg3)}
 .live-chart{
-  background:linear-gradient(160deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 10px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#241e18,#191411);
+  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:16px 18px 10px;
   display:flex;flex-direction:column;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .live-chart{border-color:transparent}
+  .live-chart::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 42%,rgba(254,159,2,.34));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
 }
 .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--fg2);margin-bottom:4px}
 .chart-note{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.06em}
@@ -84,8 +109,8 @@
   .cards-site{grid-template-columns:1fr}
   .cards-site>.card,.cards-site>.card.xl{grid-column:auto;padding:22px}
   .live-grid{grid-template-columns:1fr}
-  .live-num{font-size:36px}
-  .hero-stats{margin-top:40px;padding-top:26px}
+  .live-num{font-size:38px}
+  .hero-stats{margin-top:38px;padding-top:26px}
 }
 </style>
 </head>
@@ -109,33 +134,39 @@
     <span class="gsep" aria-hidden="true"></span>
     <a class="gcta" href="/scum-minimap/">下载小地图</a>
   </div>
+  <div class="gprog" id="gprog" aria-hidden="true"></div>
 </header>
 
 <main id="main">
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
+    <span class="hero-vert" aria-hidden="true">SCUM TOOLKIT — HAN LAO MO — 2026</span>
     <div class="wrap">
       <div class="hero-in">
-        <p class="eyebrow">SCUM · 韩老魔工坊</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SCUM · 韩老魔工坊</p>
         <h1>六个站，<em>一个入口</em></h1>
-        <p class="lede">小地图、MOD 库、5789 服务器、官方更新日志、网页商城，都是我自己在做、在维护的东西。<br>不用记地址，从这儿进就行。</p>
+        <p class="lede">小地图、MOD 库、5789 服务器、官方更新日志、网页商城，都是我自己在做、在维护的东西。不用记地址，从这儿进就行。</p>
         <div class="actions">
           <a class="btn primary lg" href="/scum-minimap/">打开小地图 <span class="ar" aria-hidden="true">→</span></a>
-          <a class="btn" href="/scum-5789/">进 5789 服务器</a>
+          <a class="btn lg" href="/scum-5789/">进 5789 服务器</a>
         </div>
       </div>
       <ul class="stats hero-stats">
-        <li><b>5</b><span>个站点</span></li>
-        <li><b>5</b><span>个分服</span></li>
-        <li><b>4</b><span>个 MOD</span></li>
-        <li><b>免费</b><span>工具与 MOD</span></li>
+        <li><b data-count="5">5</b><span>个站点</span></li>
+        <li><b data-count="5">5</b><span>个分服</span></li>
+        <li><b data-count="4">4</b><span>个 MOD</span></li>
+        <li><b class="cjk">免费</b><span>工具与 MOD</span></li>
       </ul>
+      <span class="hero-badge"><i aria-hidden="true"></i>小地图 v2.1.0 · 152 MB · 免安装</span>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head rv">
+        <span class="sec-ghost" aria-hidden="true">01</span>
+        <span class="cross tl" aria-hidden="true"></span>
+        <span class="cross tr" aria-hidden="true"></span>
         <span class="sec-no">01 / 站点</span>
         <h2>从这里进</h2>
         <p class="sec-sub">几个站顶部都有同一条导航，随便从哪个站进来，都能直接跳到其他站。</p>
@@ -146,7 +177,7 @@
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
             </span>
-            <span class="tag">桌面工具 · v2.0.9</span>
+            <span class="tag">桌面工具 · v2.1.0</span>
           </div>
           <h3>SCUM 小地图</h3>
           <p>自动读游戏坐标，在屏幕角落画一张实时雷达。队友在哪、标点多远、谁在附近，一眼看见。</p>
@@ -207,7 +238,10 @@
 
   <section class="sec" id="live">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head rv">
+        <span class="sec-ghost" aria-hidden="true">02</span>
+        <span class="cross tl" aria-hidden="true"></span>
+        <span class="cross tr" aria-hidden="true"></span>
         <span class="sec-no">02 / 在线数据</span>
         <h2>现在有多少人在用小地图</h2>
         <p class="sec-sub">客户端每 30 秒报一次心跳，这里直接读同一份数据——没有后台编，也没有乘系数。</p>
@@ -239,19 +273,22 @@
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head rv">
+        <span class="sec-ghost" aria-hidden="true">03</span>
+        <span class="cross tl" aria-hidden="true"></span>
+        <span class="cross tr" aria-hidden="true"></span>
         <span class="sec-no">03 / 最近更新</span>
         <h2>最近在动什么</h2>
       </div>
       <div class="news rv">
         <a href="/scum-minimap/#changelog">
           <time datetime="2026-12-15">2026-12-15</time>
-          <span class="t"><b>小地图 v2.0.9</b><span class="d">全套新图标，标点悬停点亮 + Del 删除，窗口按钮补齐</span></span>
+          <span class="t"><b>小地图 v2.1.0</b><span class="d">MOD 下载走镜像，今日活跃修复，外壳版本提示</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
         <a href="/scum-minimap/mods/modmgr/">
           <time datetime="2026-12-15">2026-12-15</time>
-          <span class="t"><b>MOD 管理器 v1.0.4</b><span class="d">换新图标，独立版右上角最小化按钮修好了</span></span>
+          <span class="t"><b>MOD 管理器 v1.0.5</b><span class="d">MOD 下载走镜像，今日活跃修复，这次装完整包换新图标</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
         <a href="/scum-minimap/mods/modmgr/">
@@ -306,19 +343,78 @@
 <script src="/assets/live-servers.js?v=7" defer></script>
 
 <script>
-/* 滚动渐显 + 顶栏滚动态 */
+/* 滚动渐显 + 顶栏滚动态 + 阅读进度 + 卡片聚光/倾斜 + 视差 + 数字计数 */
 (function(){
   try{
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var nav = document.querySelector('.gnav');
-    if(nav){
-      var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 12); };
-      window.addEventListener('scroll', onScroll, {passive:true});
-      onScroll();
+    var prog = document.getElementById('gprog');
+    function onScroll(){
+      var y = window.scrollY || window.pageYOffset;
+      if(nav) nav.classList.toggle('scrolled', y > 12);
+      if(prog){
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+      }
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    /* 卡片：聚光跟随 + 轻微 3D 倾斜 */
+    if(!reduce && window.matchMedia && window.matchMedia('(hover:hover)').matches){
+      [].forEach.call(document.querySelectorAll('.card'), function(el){
+        el.addEventListener('pointermove', function(e){
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          el.style.setProperty('--rx', ((0.5 - py) * 5).toFixed(2) + 'deg');
+          el.style.setProperty('--ry', ((px - 0.5) * 5).toFixed(2) + 'deg');
+        }, {passive:true});
+        el.addEventListener('pointerleave', function(){
+          el.style.setProperty('--rx','0deg');
+          el.style.setProperty('--ry','0deg');
+        }, {passive:true});
+      });
     }
 
+    /* hero 插画视差 + 区块大编号漂移（基准只取一次，避免累积） */
+    var heroBg = document.querySelector('.hero-bg');
+    var ghosts = [].slice.call(document.querySelectorAll('.sec-ghost')).map(function(g){
+      return {el:g, base:g.getBoundingClientRect().top + (window.scrollY || 0)};
+    });
+    function onParallax(){
+      var y = window.scrollY || 0;
+      if(heroBg && y < 1300) heroBg.style.transform = 'translate3d(0,' + (y * 0.06).toFixed(1) + 'px,0)';
+      for(var i=0;i<ghosts.length;i++){
+        var rel = ghosts[i].base - y;
+        if(rel < window.innerHeight + 320 && rel > -460){
+          ghosts[i].el.style.transform = 'translate3d(0,' + ((window.innerHeight - rel) * 0.055).toFixed(1) + 'px,0)';
+        }
+      }
+    }
+    window.addEventListener('scroll', onParallax, {passive:true});
+    onParallax();
+
     if(reduce) return;
+
+    /* 首屏数字从 0 滚到目标值 */
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      if(!isFinite(target)) return;
+      var t0 = 0, dur = 1000;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
 
     var list = [].slice.call(document.querySelectorAll('.rv'));
     list.forEach(function(el,i){
@@ -333,18 +429,7 @@
     },{rootMargin:'0px 0px -8% 0px',threshold:0.05});
     list.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
 
-    setTimeout(function(){ list.forEach(function(el){ el.classList.add('in'); }); }, 2600);
-
-    // hero 角落旋转光弧
-    var hero = document.querySelector('.hero');
-    if(hero){
-      var g = document.createElement('i');
-      g.className = 'fx-gear';
-      var sz = Math.max(190, Math.min(340, Math.round((hero.clientWidth||1200)*0.26)));
-      g.style.width = sz+'px'; g.style.height = sz+'px';
-      g.style.right = '-7%'; g.style.top = '-34%';
-      hero.appendChild(g);
-    }
+    setTimeout(function(){ list.forEach(function(el){ el.classList.add('in'); }); }, 1400);
   }catch(e){}
 })();
 </script>

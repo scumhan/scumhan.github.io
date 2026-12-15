@@ -12,28 +12,36 @@
 <link rel="stylesheet" href="/assets/brand/brand.css">
 <style>
 body{min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;display:grid;place-items:center;padding:88px 0;position:relative;overflow:hidden}
+main{flex:1;display:grid;align-items:center;justify-items:stretch;padding:96px 0;position:relative;overflow:hidden}
 main::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.52;
   background:
-    linear-gradient(90deg,rgba(14,12,10,.97) 0%,rgba(14,12,10,.9) 44%,rgba(14,12,10,.66) 74%,rgba(14,12,10,.45)),
-    linear-gradient(180deg,var(--bg) 0%,transparent 24%,transparent 70%,var(--bg) 100%),
-    url(/assets/brand/hero-banner.webp) 78% 30%/cover no-repeat;
+    linear-gradient(90deg,rgba(14,12,10,.995) 0%,rgba(14,12,10,.96) 36%,rgba(14,12,10,.78) 66%,rgba(14,12,10,.46) 100%),
+    linear-gradient(180deg,var(--bg) 0%,transparent 26%,transparent 68%,var(--bg) 100%),
+    url(/assets/brand/hero-banner.webp) 100% 16%/cover no-repeat;
 }
 main>.wrap{position:relative;z-index:1}
-.box{max-width:660px;text-align:center;margin:0 auto}
-.code{
-  font-family:var(--mono);font-size:clamp(88px,18vw,150px);line-height:.9;font-weight:850;
-  letter-spacing:-.06em;color:transparent;
-  background:linear-gradient(180deg,rgba(254,159,2,.85),rgba(254,159,2,.12) 78%,transparent);
+.box{max-width:530px;text-align:left;margin:0;position:relative}
+.box .code{
+  font-family:var(--mono);font-size:clamp(84px,13.4vw,128px);line-height:.88;font-weight:700;
+  letter-spacing:-.055em;color:transparent;margin:0 0 8px;user-select:none;
+  background:linear-gradient(178deg,rgba(255,190,80,.95),rgba(254,159,2,.5) 56%,rgba(254,159,2,.06));
   -webkit-background-clip:text;background-clip:text;
-  margin:0 0 6px;user-select:none;
+  filter:drop-shadow(0 0 46px rgba(254,159,2,.26));
 }
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--ac);margin:0 0 16px}
-h1{font-size:clamp(26px,4.6vw,40px);margin:0 0 14px}
-.box p{color:var(--fg2);font-size:15px;line-height:1.8;margin:0 0 30px}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-@media (max-width:720px){.links .btn{flex:1 1 calc(50% - 5px)}}
+.kicker{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--ac);margin:0 0 20px;text-transform:uppercase;
+}
+.kicker::after{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,rgba(254,159,2,.5),transparent)}
+h1{font-size:clamp(26px,4.6vw,42px);margin:0 0 16px}
+.box p{color:var(--fg2);font-size:15px;line-height:1.85;margin:0 0 32px;max-width:400px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+@media (max-width:720px){
+  main{padding:64px 0}
+  .links .btn{flex:1 1 calc(50% - 5px)}
+  .box .code{font-size:clamp(88px,22vw,120px)}
+}
 </style>
 </head>
 <body>
@@ -62,7 +70,7 @@ h1{font-size:clamp(26px,4.6vw,40px);margin:0 0 14px}
   <div class="wrap">
     <div class="box">
       <p class="code">404</p>
-      <p class="kicker">PAGE NOT FOUND</p>
+      <p class="kicker">Page not found</p>
       <h1>这个地址没有页面</h1>
       <p>可能是链接打错了，也可能是页面挪过位置。从下面挑一个站进吧。</p>
       <div class="links">
