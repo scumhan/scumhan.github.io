@@ -28,23 +28,23 @@
 </script>
 <style>
 /* ========== 本页专属：hero 与站点网格 ========== */
-.hero-stats{margin:54px 0 0;padding-top:30px;border-top:1px solid var(--hair2);max-width:fit-content}
+.hero-stats{margin:0;padding:0;border:0}
 
-.cards-site{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cards-site{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
 .cards-site>.card{grid-column:span 2}
-.cards-site>.card.xl{grid-column:span 3;padding:32px}
-.cards-site>.card.xl .ico{width:54px;height:54px;border-radius:16px}
-.cards-site>.card.xl .ico svg{width:26px;height:26px}
-.cards-site>.card.xl h3{font-size:24px;letter-spacing:-.028em}
-.cards-site>.card.xl p{font-size:14.5px;max-width:44ch}
+.cards-site>.card.xl{grid-column:span 3;padding:21px}
+.cards-site>.card.xl .ico{width:44px;height:44px;border-radius:13px}
+.cards-site>.card.xl .ico svg{width:21px;height:21px}
+.cards-site>.card.xl h3{font-size:19.5px;letter-spacing:-.026em}
+.cards-site>.card.xl p{font-size:13px;max-width:56ch}
 
 /* ========== 在线数据 ========== */
-.live-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:14px;align-items:stretch}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:10px;align-items:stretch}
 .live-card{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,#241e18,#191411);
-  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:20px 22px;
-  display:flex;flex-direction:column;gap:6px;justify-content:flex-start;
+  background:radial-gradient(320px 120px at 50% -20%,rgba(254,159,2,.04),transparent 74%),linear-gradient(180deg,#1a1613,#12100d);
+  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:15px 18px;
+  display:flex;flex-direction:column;gap:6px;justify-content:center;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
 }
@@ -61,19 +61,60 @@
   }
 }
 .live-card:hover{border-color:rgba(254,159,2,.34);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -14px rgba(0,0,0,.7)}
-.live-label{font-size:11.5px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;font-family:var(--mono)}
+.live-label{font-size:10.5px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;font-family:var(--mono)}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#453a2c;display:inline-block;flex:none}
 .live-dot.on{background:var(--ac);box-shadow:0 0 0 3px rgba(254,159,2,.16),0 0 14px rgba(254,159,2,.85);animation:livePulse 2.2s ease-in-out infinite}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.45}}
-.live-num{font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-family:var(--mono);color:var(--fg)}
-.live-sub{font-size:12px;color:var(--fg3);line-height:1.5}
-.live-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--fg2)}
-.live-line b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:15px;letter-spacing:-.02em}
-.live-line .sep{color:var(--fg3)}
+.live-num{font-size:36px;font-weight:700;line-height:1.02;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-family:var(--mono);color:var(--fg)}
+.live-sub{font-size:11.5px;color:var(--fg3);line-height:1.5}
+/* ===== 5789 服务器状态条 ===== */
+.server-bar{
+  position:relative;overflow:hidden;margin-top:10px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  background:radial-gradient(420px 130px at 8% -30%,rgba(254,159,2,.06),transparent 72%),linear-gradient(180deg,#1a1613,#12100d);
+  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);
+  padding:13px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.server-bar:hover{border-color:rgba(254,159,2,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 36px -16px rgba(0,0,0,.7)}
+.server-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(254,159,2,.42),transparent);z-index:2}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .server-bar{border-color:transparent}
+  .server-bar::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+    background:conic-gradient(from var(--spin),rgba(255,255,255,.18),rgba(254,159,2,.40) 16%,rgba(255,255,255,.03) 40%,rgba(254,159,2,.24) 66%,rgba(255,255,255,.18));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    animation:edgeSpin 17s linear infinite;
+  }
+}
+.sb-lead{display:flex;align-items:center;gap:14px;flex:none}
+.sb-count{display:flex;align-items:baseline;gap:6px}
+.sb-num{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.045em;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+.sb-count em{font-style:normal;font-size:11.5px;color:var(--fg3)}
+.sb-servers{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.sb-servers li{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.sb-servers li:hover{background:rgba(254,159,2,.08);border-color:rgba(254,159,2,.28)}
+.sb-servers span{font-size:10.5px;color:var(--fg3);letter-spacing:.04em}
+.sb-servers b{font-size:13px;font-weight:700;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);letter-spacing:-.02em}
+.sb-servers b.off{color:var(--fg3)}
+.sb-go{margin-left:auto;display:inline-flex;align-items:center;gap:7px;flex:none;font-size:12px;color:var(--fg2);text-decoration:none;transition:color var(--dur) var(--ease)}
+.sb-go .ar{transition:transform var(--dur) var(--ease)}
+.sb-go:hover{color:var(--ac)}
+.sb-go:hover .ar{transform:translateX(3px)}
+@media (max-width:720px){
+  .server-bar{gap:12px;padding:13px 15px}
+  .sb-lead{width:100%}
+  .sb-go{margin-left:0}
+  .sb-num{font-size:26px}
+}
 .live-chart{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,#241e18,#191411);
-  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:16px 18px 10px;
+  background:radial-gradient(320px 120px at 50% -20%,rgba(254,159,2,.04),transparent 74%),linear-gradient(180deg,#1a1613,#12100d);
+  border:1px solid rgba(255,255,255,.075);border-radius:var(--r);padding:13px 15px 8px;
   display:flex;flex-direction:column;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
 }
@@ -92,6 +133,8 @@
 .chart-note{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.06em}
 .chart-note.stale{color:#ff8b8b}
 #liveSpark{width:100%;height:auto;display:block;margin-top:auto}
+.spark-empty{fill:var(--fg3);font-size:10px;font-family:var(--mono);letter-spacing:.08em;animation:emptyPulse 2.4s ease-in-out infinite}
+@keyframes emptyPulse{0%,100%{opacity:.45}50%{opacity:.92}}
 .spark-line{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .spark-area{fill:rgba(254,159,2,.14)}
 .spark-dot{fill:var(--ac)}
@@ -111,6 +154,107 @@
   .live-grid{grid-template-columns:1fr}
   .live-num{font-size:38px}
   .hero-stats{margin-top:38px;padding-top:26px}
+}
+
+/* ===== 特效批 ===== */
+/* h1 第一行逐字揭示 */
+.hero-in h1 .w{
+  display:inline-block;
+  animation:wordUp .82s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-in h1 .w:nth-of-type(1){animation-delay:.02s}
+.hero-in h1 .w:nth-of-type(2){animation-delay:.09s}
+.hero-in h1 .w:nth-of-type(3){animation-delay:.16s}
+.hero-in h1 .w:nth-of-type(4){animation-delay:.23s}
+@keyframes wordUp{
+  0%{opacity:0;transform:translateY(.42em) rotate(1.4deg);clip-path:inset(0 0 100% 0)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}
+}
+
+/* 点击波纹 */
+.btn, .news a, .sb-servers li{position:relative}
+.ripple{
+  position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:radial-gradient(circle,rgba(254,159,2,.6),rgba(254,159,2,.18) 55%,transparent 72%);
+  pointer-events:none;z-index:9;animation:ripple .62s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes ripple{to{transform:scale(26);opacity:0}}
+
+/* 新闻行 hover 位移 + 日期高亮 */
+.news a{transition:transform .35s var(--ease),background .35s var(--ease)}
+.news a:hover{transform:translateX(4px)}
+.news a time{transition:color .35s var(--ease)}
+.news a:hover time{color:var(--ac)}
+
+/* 顶栏 logo 悬停转一圈 */
+.gbrand:hover .mk{transform:rotate(360deg);transition:transform .72s cubic-bezier(.3,.7,.2,1),box-shadow var(--dur) var(--ease)}
+
+/* 折线描绘 */
+#liveSpark.drawing .spark-line{
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  animation:sparkDraw 1.65s cubic-bezier(.35,0,.2,1) .15s forwards;
+}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+#liveSpark.drawing .spark-area{opacity:0;animation:sparkFade .9s ease .75s forwards}
+@keyframes sparkFade{to{opacity:1}}
+#liveSpark.drawing circle{opacity:0;animation:dotIn .45s cubic-bezier(.16,1,.3,1) forwards}
+#liveSpark.drawing circle:nth-of-type(1){animation-delay:.55s}
+#liveSpark.drawing circle:nth-of-type(2){animation-delay:.70s}
+#liveSpark.drawing circle:nth-of-type(3){animation-delay:.85s}
+#liveSpark.drawing circle:nth-of-type(4){animation-delay:1.00s}
+#liveSpark.drawing circle:nth-of-type(5){animation-delay:1.15s}
+#liveSpark.drawing circle:nth-of-type(6){animation-delay:1.30s}
+#liveSpark.drawing circle:nth-of-type(7){animation-delay:1.45s}
+@keyframes dotIn{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+#liveSpark circle{transform-box:fill-box;transform-origin:center}
+
+/* 分服数字更新闪烁 */
+.sb-servers b.pop{animation:numPop .62s cubic-bezier(.16,1,.3,1)}
+@keyframes numPop{
+  0%{color:var(--ac);transform:translateY(-2px) scale(1.12)}
+  100%{color:var(--fg);transform:none}
+}
+.sb-servers b{display:inline-block}
+
+
+
+/* ========== 04 种地打僵尸 ========== */
+.farm{
+  position:relative;border-radius:var(--r);overflow:hidden;
+  background:
+    radial-gradient(560px 180px at 50% -30%,rgba(254,159,2,.055),transparent 72%),
+    linear-gradient(180deg,#1a1613,#12100d);
+  border:1px solid rgba(255,255,255,.075);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.farm-bar{
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:12px;color:var(--fg2);
+}
+.farm-bar i{font-style:normal;color:var(--fg3);margin-right:6px;font-size:10.5px;letter-spacing:.06em}
+.farm-bar b{
+  font-family:var(--mono);font-size:15px;font-weight:700;color:var(--fg);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.farm-life{margin-left:auto;letter-spacing:3px;font-size:13px;color:var(--ac)}
+.farm-reset{
+  margin-left:14px;padding:4px 11px;border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:var(--fg2);font-size:11.5px;font-family:inherit;
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
+}
+.farm-reset:hover{background:rgba(254,159,2,.13);border-color:rgba(254,159,2,.38);color:var(--fg)}
+#farmGame{
+  display:block;width:100%;height:auto;
+  touch-action:manipulation;cursor:crosshair;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (max-width:720px){
+  .farm-bar{gap:16px;padding:9px 12px;font-size:11.5px}
+  .farm-bar b{font-size:13.5px}
+  .farm-life{letter-spacing:2px;font-size:12px}
 }
 </style>
 </head>
@@ -139,25 +283,26 @@
 
 <main id="main">
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <span class="hero-vert" aria-hidden="true">SCUM TOOLKIT — HAN LAO MO — 2026</span>
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-in">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SCUM · 韩老魔工坊</p>
-        <h1>六个站，<em>一个入口</em></h1>
+        <h1><span class="w">六</span><span class="w">个</span><span class="w">站</span><span class="w">，</span><em>一个入口</em></h1>
         <p class="lede">小地图、MOD 库、5789 服务器、官方更新日志、网页商城，都是我自己在做、在维护的东西。不用记地址，从这儿进就行。</p>
+      </div>
+      <div class="hero-foot">
         <div class="actions">
           <a class="btn primary lg" href="/scum-minimap/">打开小地图 <span class="ar" aria-hidden="true">→</span></a>
           <a class="btn lg" href="/scum-5789/">进 5789 服务器</a>
         </div>
-      </div>
+        <span class="hero-badge"><i aria-hidden="true"></i>小地图 v2.1.2 · 152 MB · 免安装</span>
       <ul class="stats hero-stats">
-        <li><b data-count="6">6</b><span>个站点</span></li>
-        <li><b data-count="5">5</b><span>个分服</span></li>
-        <li><b data-count="4">4</b><span>个 MOD</span></li>
-        <li><b class="cjk">免费</b><span>工具与 MOD</span></li>
-      </ul>
-      <span class="hero-badge"><i aria-hidden="true"></i>小地图 v2.1.0 · 152 MB · 免安装</span>
+          <li><b data-count="6">6</b><span>个站点</span></li>
+          <li><b data-count="5">5</b><span>个分服</span></li>
+          <li><b data-count="4">4</b><span>个 MOD</span></li>
+          <li><b class="cjk">免费</b><span>工具与 MOD</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -264,10 +409,23 @@
         </div>
         <div class="live-chart">
           <div class="chart-head"><span>近 7 天在线峰值</span><span class="chart-note" data-live="updated">约每小时采样</span></div>
-          <svg id="liveSpark" viewBox="0 0 300 92" role="img" aria-label="近七天在线峰值曲线"></svg>
+          <svg id="liveSpark" viewBox="0 0 300 92" role="img" aria-label="近七天在线峰值曲线"><text class="spark-empty" x="150" y="48" text-anchor="middle">正在读取采样数据…</text></svg>
         </div>
       </div>
-      <div class="live-line">5789 服务器在线 <b data-live-total>—</b> 人<span class="sep">·</span>5 个分服合计</div>
+      <div class="server-bar rv">
+        <div class="sb-lead">
+          <span class="live-label"><i class="live-dot on" aria-hidden="true"></i>5789 服务器</span>
+          <span class="sb-count"><b class="sb-num" data-live-total>—</b><em>人在线</em></span>
+        </div>
+        <ul class="sb-servers">
+          <li><span>1 服</span><b data-live-players="1">—</b></li>
+          <li><span>2 服</span><b data-live-players="2">—</b></li>
+          <li><span>3 服</span><b data-live-players="3">—</b></li>
+          <li><span>4 服</span><b data-live-players="4">—</b></li>
+          <li><span>5 服</span><b data-live-players="5">—</b></li>
+        </ul>
+        <a class="sb-go" href="/scum-5789/">进服务器<span class="ar" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -283,7 +441,17 @@
       <div class="news rv">
         <a href="/scum-minimap/#changelog">
           <time datetime="2026-12-15">2026-12-15</time>
-          <span class="t"><b>小地图 v2.1.0</b><span class="d">MOD 下载走镜像，今日活跃修复，外壳版本提示</span></span>
+          <span class="t"><b>小地图 v2.1.2</b><span class="d">外壳版本读数修好，MOD 管理器那条更新提示能正常显示了</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="/scum-minimap/mods/modmgr/">
+          <time datetime="2026-12-15">2026-12-15</time>
+          <span class="t"><b>MOD 管理器 v1.0.6</b><span class="d">顶栏「装一次完整包才更新」提示修好了，以前一调就报错</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="/scum-minimap/#changelog">
+          <time datetime="2026-12-15">2026-12-15</time>
+          <span class="t"><b>小地图 v2.1.1</b><span class="d">图标全量换新，装过增量包的老机器启动后自己换外壳</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
         <a href="/scum-minimap/mods/modmgr/">
@@ -306,16 +474,34 @@
           <span class="t"><b>小地图 v1.9.7 · MOD 管理器 v1.0.0</b><span class="d">MOD 管理器单独成软件，不装小地图也能改 MOD</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
-        <a href="/scum-minimap/mods/">
-          <time datetime="2026-12-03">2026-12-03</time>
-          <span class="t"><b>MOD 专区上线</b><span class="d">4 个 MOD 可以直接下</span></span>
-          <span class="ar" aria-hidden="true">→</span>
-        </a>
         <a href="/scum-5789/servers.html">
           <time datetime="2026-11-22">2026-11-22</time>
           <span class="t"><b>5789 站点更新</b><span class="d">五个分服的参数和进服方式</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="play">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-ghost" aria-hidden="true">04</span>
+        <span class="cross tl" aria-hidden="true"></span>
+        <span class="cross tr" aria-hidden="true"></span>
+        <span class="sec-no">04 / 玩一下</span>
+        <h2>种点东西，顺手打僵尸</h2>
+        <p class="sec-sub">点空地种下种子，四秒长熟，再点一下收走。僵尸会从右边摸过来抢，点它们赶走。SCUM 的日常，先在这儿过一遍。</p>
+      </div>
+      <div class="farm rv">
+        <div class="farm-bar">
+          <span><i>得分</i><b id="fhScore">0</b></span>
+          <span><i>波次</i><b id="fhWave">1</b></span>
+          <span><i>收成</i><b id="fhCrop">0</b></span>
+          <span class="farm-life" id="fhLife">♥ ♥ ♥</span>
+          <button class="farm-reset" id="fhReset" type="button">重开</button>
+        </div>
+        <canvas id="farmGame" width="960" height="300" aria-label="种地与打僵尸小游戏"></canvas>
       </div>
     </div>
   </section>
@@ -339,6 +525,25 @@
   </div>
 </footer>
 
+<script>
+/* 首屏微光跟随指针；只更新 CSS 变量，不做重排 */
+(function(){
+  var hero = document.querySelector('.hero');
+  if(!hero || !window.matchMedia('(hover:hover)').matches) return;
+  var raf = 0, px = 60, py = 30;
+  hero.addEventListener('pointermove', function(e){
+    var r = hero.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width * 100;
+    py = (e.clientY - r.top) / r.height * 100;
+    if(raf) return;
+    raf = requestAnimationFrame(function(){
+      hero.style.setProperty('--mx', px.toFixed(2) + '%');
+      hero.style.setProperty('--my', py.toFixed(2) + '%');
+      raf = 0;
+    });
+  });
+})();
+</script>
 <script src="/assets/presence.js?v=3" defer></script>
 <script src="/assets/live-servers.js?v=7" defer></script>
 
@@ -431,6 +636,472 @@
 
     setTimeout(function(){ list.forEach(function(el){ el.classList.add('in'); }); }, 1400);
   }catch(e){}
+})();
+</script>
+<script>
+/* 点击波纹：按钮 / 新闻行 / 分服格 */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches) return;
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target.closest ? e.target.closest('.btn, .news a, .sb-servers li') : null;
+    if(!t) return;
+    var r = t.getBoundingClientRect();
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.left = (e.clientX - r.left) + 'px';
+    s.style.top  = (e.clientY - r.top)  + 'px';
+    t.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 640);
+  }, {passive:true});
+})();
+</script>
+
+
+
+<script>
+/* 04 种地打僵尸：纯 canvas，无依赖 */
+(function () {
+  var cv = document.getElementById('farmGame');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+
+  var W = 960, H = 300;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * DPR;
+  cv.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  var COLS = 6, ROWS = 3, CW = 64, CH = 64, CG = 12;
+  var FX = 44, FY = 58;
+  var GROW = 4.2;
+  var EAT = 3.6;
+  var WAVE_T = 20;
+
+  var plots = [], zombies = [], parts = [];
+  var score = 0, wave = 1, lives = 3, harvested = 0;
+  var spawnT = 6.5, waveT = 0, over = false, running = false;
+  var last = 0, raf = 0, clock = 0, hurt = 0;
+
+  var elScore = document.getElementById('fhScore');
+  var elWave = document.getElementById('fhWave');
+  var elCrop = document.getElementById('fhCrop');
+  var elLife = document.getElementById('fhLife');
+  var elReset = document.getElementById('fhReset');
+
+  function px(c) { return FX + c * (CW + CG); }
+  function py(r) { return FY + r * (CH + CG); }
+
+  function hud() {
+    elScore.textContent = score;
+    elWave.textContent = wave;
+    elCrop.textContent = harvested;
+    var s = '';
+    for (var i = 0; i < Math.max(lives, 0); i++) s += '♥ ';
+    elLife.textContent = s.trim() || '—';
+  }
+
+  function reset() {
+    plots = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        plots.push({ c: c, r: r, st: 0, t: 0, bite: 0 });
+      }
+    }
+    zombies = [];
+    parts = [];
+    score = 0; wave = 1; lives = 3; harvested = 0;
+    spawnT = 6.5; waveT = 0; over = false; hurt = 0;
+    hud();
+  }
+
+  function burst(x, y, color, n) {
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283;
+      var sp = 40 + Math.random() * 120;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 40,
+        life: 0.5 + Math.random() * 0.35,
+        t: 0,
+        c: color,
+        s: 1.6 + Math.random() * 2.2
+      });
+    }
+  }
+
+  function spawn() {
+    var row = Math.floor(Math.random() * ROWS);
+    zombies.push({
+      x: W + 24,
+      row: row,
+      y: py(row) + CH / 2,
+      hp: 2,
+      sp: 62 + wave * 7 + Math.random() * 12,
+      target: null,
+      wob: Math.random() * 6.28,
+      hit: 0
+    });
+  }
+
+  function update(dt) {
+    clock += dt;
+    if (hurt > 0) hurt -= dt;
+
+    for (var i = 0; i < plots.length; i++) {
+      var p = plots[i];
+      if (p.st === 1) {
+        p.t += dt;
+        if (p.t >= GROW) { p.st = 2; p.t = GROW; }
+      }
+    }
+
+    for (var z = zombies.length - 1; z >= 0; z--) {
+      var zo = zombies[z];
+      zo.wob += dt * 7;
+      if (zo.hit > 0) zo.hit -= dt;
+
+      if (!zo.target) {
+        var best = null;
+        for (var k = 0; k < plots.length; k++) {
+          var pp = plots[k];
+          if (pp.r === zo.row && pp.st > 0 && px(pp.c) + CW <= zo.x + 6) {
+            if (!best || px(pp.c) > px(best.c)) best = pp;
+          }
+        }
+        zo.target = best;
+      }
+
+      if (zo.target) {
+        if (zo.target.st === 0) { zo.target = null; }
+        else {
+          var tx = px(zo.target.c) + CW + 13;
+          if (zo.x > tx) {
+            zo.x -= zo.sp * dt;
+          } else {
+            zo.target.bite += dt;
+            if (zo.target.bite >= EAT) {
+              zo.target.st = 0;
+              zo.target.t = 0;
+              zo.target.bite = 0;
+              zo.target = null;
+            }
+          }
+        }
+      } else {
+        zo.x -= zo.sp * dt;
+      }
+
+      if (zo.x < FX - 34) {
+        zombies.splice(z, 1);
+        lives--;
+        hurt = 0.75;
+        hud();
+        if (lives <= 0) over = true;
+      }
+    }
+
+    for (var q = parts.length - 1; q >= 0; q--) {
+      var pt = parts[q];
+      pt.t += dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 300 * dt;
+      if (pt.t >= pt.life) parts.splice(q, 1);
+    }
+
+    waveT += dt;
+    if (waveT >= WAVE_T) { waveT = 0; wave++; hud(); }
+
+    spawnT -= dt;
+    if (spawnT <= 0) {
+      spawn();
+      spawnT = Math.max(1.2, 3.8 - wave * 0.24) + Math.random() * 1.1;
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPlot(p) {
+    var x = px(p.c), y = py(p.r);
+    var cx = x + CW / 2, cy = y + CH / 2;
+
+    ctx.fillStyle = '#241a12';
+    rr(x, y, CW, CH, 10);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.055)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    if (p.st === 0) {
+      ctx.strokeStyle = 'rgba(255,255,255,.13)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+      ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
+      ctx.stroke();
+    } else if (p.st === 1) {
+      var k = Math.min(p.t / GROW, 1);
+      var hh = 9 + k * 28;
+      var sway = Math.sin(clock * 2.2 + p.c * 0.7) * 1.6;
+      ctx.strokeStyle = 'rgba(122,196,110,.8)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, y + CH - 11);
+      ctx.lineTo(cx + sway, y + CH - 11 - hh);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(122,196,110,.5)';
+      ctx.beginPath();
+      ctx.ellipse(cx + sway - 5, y + CH - 11 - hh * 0.72, 6, 3.2, -0.55, 0, 6.283);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + sway + 5, y + CH - 11 - hh * 0.5, 5.4, 3, 0.55, 0, 6.283);
+      ctx.fill();
+    } else {
+      var bob = Math.sin(clock * 2.4 + p.c * 0.8) * 1.5;
+      var gy = y + CH - 16 + bob;
+      ctx.strokeStyle = 'rgba(196,150,70,.85)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, y + CH - 10);
+      ctx.lineTo(cx, gy);
+      ctx.stroke();
+      ctx.fillStyle = '#ffcd78';
+      ctx.beginPath();
+      ctx.arc(cx, gy, 11, 0, 6.283);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.beginPath();
+      ctx.arc(cx - 3.4, gy - 3.4, 3.4, 0, 6.283);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,205,120,.35)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, gy, 16 + Math.sin(clock * 3 + p.c) * 1.6, 0, 6.283);
+      ctx.stroke();
+      if (p.bite > 0) {
+        var bite = Math.min(p.bite / EAT, 1);
+        ctx.fillStyle = '#241a12';
+        ctx.beginPath();
+        ctx.arc(cx + 7, gy + 2, 3.2 + bite * 3.4, 0, 6.283);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx + 1, gy + 8, 2.4 + bite * 2.4, 0, 6.283);
+        ctx.fill();
+      }
+    }
+
+    if (p.bite > 0 && p.st > 0) {
+      var pct = Math.min(p.bite / EAT, 1);
+      ctx.fillStyle = 'rgba(255,70,60,.2)';
+      rr(x, y, CW, CH, 10);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,70,60,.7)';
+      ctx.fillRect(x + 6, y + CH - 7, (CW - 12) * (1 - pct), 3);
+    }
+  }
+
+  function drawZombie(z) {
+    var wob = Math.sin(z.wob) * 1.8;
+    var x = z.x, y = z.y + wob;
+    var dark = z.hp <= 1;
+    var skin = dark ? '#33512f' : '#3f6038';
+    var head = dark ? '#3d5c39' : '#4a6b43';
+
+    ctx.fillStyle = 'rgba(0,0,0,.3)';
+    ctx.beginPath();
+    ctx.ellipse(x, z.y + 27, 12, 4, 0, 0, 6.283);
+    ctx.fill();
+
+    var lg = Math.sin(z.wob) * 3;
+    ctx.strokeStyle = skin;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + 11); ctx.lineTo(x - 4 + lg, y + 24);
+    ctx.moveTo(x + 4, y + 11); ctx.lineTo(x + 4 - lg, y + 24);
+    ctx.stroke();
+
+    ctx.fillStyle = skin;
+    rr(x - 9, y - 12, 18, 25, 7);
+    ctx.fill();
+
+    ctx.strokeStyle = skin;
+    ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y - 5); ctx.lineTo(x - 14, y + 3 + lg * 0.6);
+    ctx.moveTo(x + 8, y - 5); ctx.lineTo(x + 14, y + 3 - lg * 0.6);
+    ctx.stroke();
+
+    ctx.fillStyle = head;
+    ctx.beginPath();
+    ctx.arc(x, y - 19, 8.6, 0, 6.283);
+    ctx.fill();
+
+    ctx.fillStyle = '#ff5a4a';
+    ctx.beginPath();
+    ctx.arc(x - 3.2, y - 20, 1.8, 0, 6.283);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x + 3.2, y - 20, 1.8, 0, 6.283);
+    ctx.fill();
+
+    if (z.hit > 0) {
+      ctx.fillStyle = 'rgba(255,90,74,' + (z.hit * 1.8).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y - 4, 17, 0, 6.283);
+      ctx.fill();
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(254,159,2,.045)');
+    g.addColorStop(0.6, 'rgba(254,159,2,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.05)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, FY - 16);
+    ctx.lineTo(W, FY - 16);
+    ctx.stroke();
+
+    // 右侧来路：几丛草
+    ctx.fillStyle = 'rgba(98,134,86,.24)';
+    for (var i = 0; i < 12; i++) {
+      var gx = 524 + i * 38;
+      var gh = 12 + (i % 4) * 7;
+      ctx.beginPath();
+      ctx.moveTo(gx, H - 42);
+      ctx.lineTo(gx + 4, H - 42 - gh);
+      ctx.lineTo(gx + 8, H - 42);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    for (var q = 0; q < plots.length; q++) drawPlot(plots[q]);
+    for (var z = 0; z < zombies.length; z++) drawZombie(zombies[z]);
+
+    for (var t = 0; t < parts.length; t++) {
+      var pt = parts[t];
+      var a = 1 - pt.t / pt.life;
+      ctx.globalAlpha = Math.max(a, 0);
+      ctx.fillStyle = pt.c;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.s * a + 0.6, 0, 6.283);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (hurt > 0) {
+      var vg = ctx.createLinearGradient(0, 0, W, 0);
+      vg.addColorStop(0, 'rgba(255,58,48,' + Math.min(hurt * 0.55, 0.42).toFixed(3) + ')');
+      vg.addColorStop(0.28, 'rgba(255,58,48,0)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (over) {
+      ctx.fillStyle = 'rgba(10,8,6,.78)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fbf1e2';
+      ctx.font = '700 30px system-ui,-apple-system,"Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('地被啃光了', W / 2, H / 2 - 16);
+      ctx.fillStyle = 'rgba(251,241,226,.62)';
+      ctx.font = '400 14px system-ui,-apple-system,"Microsoft YaHei",sans-serif';
+      ctx.fillText('得分 ' + score + ' · 收成 ' + harvested + ' · 撑到第 ' + wave + ' 波', W / 2, H / 2 + 14);
+      ctx.fillStyle = '#fe9e02';
+      ctx.font = '600 13px system-ui,-apple-system,"Microsoft YaHei",sans-serif';
+      ctx.fillText('点一下重开', W / 2, H / 2 + 48);
+    }
+  }
+
+  function loop(ts) {
+    raf = requestAnimationFrame(loop);
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.08);
+    last = ts;
+    if (!running) return;
+    if (!over) update(dt);
+    draw();
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    var rect = cv.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * (W / rect.width);
+    var y = (e.clientY - rect.top) * (H / rect.height);
+
+    if (over) { reset(); return; }
+
+    for (var i = zombies.length - 1; i >= 0; i--) {
+      var z = zombies[i];
+      if (Math.abs(x - z.x) < 21 && Math.abs(y - (z.y - 5)) < 30) {
+        z.hp--;
+        z.hit = 0.28;
+        burst(z.x, z.y - 6, 'rgba(140,220,120,.9)', 7);
+        if (z.hp <= 0) {
+          zombies.splice(i, 1);
+          score += 5;
+          hud();
+          burst(z.x, z.y - 6, 'rgba(255,90,74,.9)', 13);
+        }
+        return;
+      }
+    }
+
+    for (var j = 0; j < plots.length; j++) {
+      var p = plots[j];
+      var gx = px(p.c), gy = py(p.r);
+      if (x >= gx && x <= gx + CW && y >= gy && y <= gy + CH) {
+        if (p.st === 0) {
+          p.st = 1; p.t = 0; p.bite = 0;
+          burst(gx + CW / 2, gy + CH / 2, 'rgba(190,170,110,.8)', 5);
+        } else if (p.st === 2) {
+          p.st = 0; p.t = 0; p.bite = 0;
+          score += 10;
+          harvested++;
+          hud();
+          burst(gx + CW / 2, gy + CH / 2, 'rgba(255,205,120,.95)', 12);
+        }
+        return;
+      }
+    }
+  }, { passive: false });
+
+  elReset.addEventListener('click', function (e) {
+    e.stopPropagation();
+    reset();
+  });
+
+  reset();
+  raf = requestAnimationFrame(loop);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      running = es[0].isIntersecting;
+      if (running) last = 0;
+    }, { threshold: 0.15 }).observe(cv);
+  } else {
+    running = true;
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) last = 0;
+  });
 })();
 </script>
 </body>

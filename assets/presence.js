@@ -48,13 +48,20 @@
     });
     var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
     var area = line + ' ' + (W - PX) + ',' + (H - PB) + ' ' + PX + ',' + (H - PB);
-    var marks = pts.map(function (p) {
+    var marks = pts.map(function (p, i) {
+      var anc = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
       return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" class="spark-dot"/>' +
-        '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle" class="spark-val">' + p[2] + '</text>' +
-        '<text x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" class="spark-day">' + p[3].slice(5).replace('-', '/') + '</text>';
+        '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="' + anc + '" class="spark-val">' + p[2] + '</text>' +
+        '<text x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + anc + '" class="spark-day">' + p[3].slice(5).replace('-', '/') + '</text>';
     }).join('');
     box.innerHTML = '<polygon points="' + area + '" class="spark-area"/>' +
       '<polyline points="' + line + '" class="spark-line"/>' + marks;
+    /* 首次绘制时播放描线动画，之后刷新不再重播 */
+    if (!box.getAttribute('data-drawn')) {
+      box.setAttribute('data-drawn', '1');
+      box.classList.add('drawing');
+      setTimeout(function(){ box.classList.remove('drawing'); }, 2200);
+    }
   }
 
   function apply(d) {
@@ -92,17 +99,50 @@
     }
   }
 
-  function load() {
+  var loadTries = 0;
+  function load(retry) {
+    var n = retry || 0;
+    var ctrl = null, timer = null;
     try {
-      fetch(DATA, { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(apply)
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { ctrl.abort(); }, 15000);
+      }
+      fetch(DATA, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        })
+        .then(function (d) { if (timer) clearTimeout(timer); loadTries = 0; apply(d); })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          if (n < 4) setTimeout(function () { load(n + 1); }, 2000 + n * 2500);
+        });
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      if (n < 4) setTimeout(function () { load(n + 1); }, 4000);
+    }
+  }
+
+  /* 同源快照兜底：实时源慢或被墙时，先用上一次采到的数据把曲线画出来 */
+  function loadLocalFallback() {
+    try {
+      fetch('data/presence.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          var box = document.getElementById('liveSpark');
+          if (box && box.getAttribute('data-drawn')) return;
+          var bak = lastUpdated;
+          apply(d);
+          lastUpdated = bak;
+        })
         .catch(function () {});
     } catch (e) {}
   }
-
+  loadLocalFallback();
   load();
-  setInterval(load, RELOAD);
+  setInterval(function () { load(0); }, RELOAD);
   setInterval(stamp, 60000);
 
   /* ---------- 实时心跳 ---------- */

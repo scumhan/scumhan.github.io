@@ -61,7 +61,14 @@
     document.querySelectorAll('[data-live-players]').forEach(function (el) {
       var s = map['s' + el.getAttribute('data-live-players')];
       var ok = !!(s && s.online && s.players >= 0);
-      el.textContent = ok ? (s.players + ' 人') : '—';
+      var next = ok ? (s.players + ' 人') : '—';
+      var prev = el.textContent;
+      if (prev && prev !== next && prev !== '—' && ok) {
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+      }
+      el.textContent = next;
       el.classList.toggle('off', !ok);
     });
 
