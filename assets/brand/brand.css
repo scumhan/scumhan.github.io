@@ -763,38 +763,45 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;position:relative;z-
   }
 }
 
-/* ===== 15. 首页横幅：橙色插画带（原色直出，不做雾化 / 压暗） ===== */
+/* ===== 15. 首页横幅：左暗右橙斜切（文字落在暗区，插画留在暖光里） ===== */
 .hero{padding:0 0 56px}
 .hero-glow{display:none}
 .hero-banner{
   position:relative;overflow:hidden;isolation:isolate;
-  display:flex;align-items:center;min-height:392px;
-  background:#fea202;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(18,10,3,.28);
+  display:flex;align-items:center;min-height:450px;
+  background:#0d0b09;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.55);
+}
+/* 斜切暗色覆盖层：左侧压暗放文字，右侧让插画的橙色透出来 */
+.hero-banner::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(94deg,#0d0b09 0%,rgba(13,11,9,.96) 17%,rgba(13,11,9,.82) 29%,rgba(13,11,9,.54) 39%,rgba(13,11,9,.2) 49%,rgba(13,11,9,.03) 57%,rgba(13,11,9,0) 63%);
 }
 .hero-art{
   position:absolute;top:0;right:0;bottom:0;left:auto;
   width:auto;height:100%;max-width:none;
   object-fit:contain;object-position:right center;
-  z-index:0;filter:none;opacity:1;
-  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 1.2%,rgba(0,0,0,.88) 4.5%,#000 8.5%);
-  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 1.2%,rgba(0,0,0,.88) 4.5%,#000 8.5%);
+  z-index:0;opacity:1;
+  filter:brightness(.98) saturate(1.03);
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,.3) 8%,rgba(0,0,0,.8) 16%,#000 26%);
+  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,.3) 8%,rgba(0,0,0,.8) 16%,#000 26%);
 }
 .hero-banner>.wrap{position:relative;z-index:2;width:100%}
-.hero-in{max-width:600px;padding:58px 0}
-.hero-in .eyebrow{color:#241505;font-weight:600}
-.hero-in .eyebrow .dot{background:#1a1005;box-shadow:0 0 0 3px rgba(20,12,4,.13)}
-.hero-in h1{color:#150e04;text-shadow:none}
+.hero-in{max-width:560px;padding:78px 0}
+.hero-in .eyebrow{color:var(--fg2);font-weight:600}
+.hero-in .eyebrow .dot{background:var(--ac);box-shadow:0 0 0 3px rgba(254,159,2,.16),0 0 10px var(--ac)}
+.hero-in h1{color:var(--fg);text-shadow:none}
 .hero-in h1 em{
-  background-image:linear-gradient(180deg,#2b1a06 0%,#000 58%,#1c1206 100%);
+  background-image:linear-gradient(96deg,#fff1cf 0%,#ffcd78 20%,#ffa91f 42%,#ffd189 62%,#ffa017 82%,#ffe3b4 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero-in .lede{color:#33230a;max-width:470px}
+.hero-in .lede{color:var(--fg2);max-width:418px}
 .hero-foot{margin:26px 0 0}
 @media (max-width:900px){
   .hero{padding:0 0 44px}
   .hero-banner{display:block;min-height:0;background:#0e0c0a;box-shadow:none}
-  .hero-art{position:relative;top:auto;right:auto;display:block;width:100%;height:240px;object-fit:cover;object-position:50% 6%;-webkit-mask-image:none;mask-image:none}
+  .hero-banner::after{display:none}
+  .hero-art{position:relative;top:auto;right:auto;display:block;width:100%;height:240px;object-fit:cover;object-position:50% 6%;filter:none;-webkit-mask-image:none;mask-image:none}
   .hero-in{max-width:none;padding:24px 0 0}
   .hero-in .eyebrow{color:var(--fg2)}
   .hero-in .eyebrow .dot{background:var(--ac);box-shadow:0 0 10px var(--ac)}
