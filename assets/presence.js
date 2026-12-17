@@ -108,7 +108,7 @@
         ctrl = new AbortController();
         timer = setTimeout(function () { ctrl.abort(); }, 15000);
       }
-      fetch(DATA, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      fetch(curSrc(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {
           if (!r.ok) throw new Error('http ' + r.status);
           return r.json();
@@ -116,6 +116,12 @@
         .then(function (d) { if (timer) clearTimeout(timer); loadTries = 0; apply(d); })
         .catch(function () {
           if (timer) clearTimeout(timer);
+          /* 主源（OSS）连续失败就切到 GitHub 快照兜底，只切一次 */
+          if (srcIdx === 0 && n >= 1) {
+            srcIdx = 1;
+            setTimeout(function () { load(0); }, 1200);
+            return;
+          }
           if (n < 4) setTimeout(function () { load(n + 1); }, 2000 + n * 2500);
         });
     } catch (e) {
