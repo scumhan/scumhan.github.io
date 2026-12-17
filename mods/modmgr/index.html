@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCUM MOD 管理器 · 更新日志</title>
-<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.1。日志跟小地图工具的更新分开记。">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../modmgr256.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
 <meta property="og:title" content="SCUM MOD 管理器 · 更新日志">
-<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.1。日志跟小地图工具的更新分开记。">
 <meta property="og:image" content="../../og.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SCUM MOD 管理器 · 更新日志">
-<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.1。日志跟小地图工具的更新分开记。">
 <meta name="twitter:image" content="../../og.png">
 <link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/modmgr/">
 <meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/modmgr/">
@@ -350,12 +350,12 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
     <div class="box">
       <div class="ico" aria-hidden="true">🎛️</div>
       <div class="txt">
-        <h2>当前版本 <span class="v">v1.1.7</span></h2>
+        <h2>当前版本 <span class="v">v1.2.1</span></h2>
         <p>装 pak、装 UE4SS、看推荐库、回滚备份，小地图不再带 MOD 管理，装 mod 认准这个；以前装的不用重装。</p>
         <p>约 116 MB · Windows 10 / 11 · 装完自动删安装包</p>
       </div>
       <div class="act">
-        <a class="btn btn-main btn-sm" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZG1nci12MS4xLjcvU0NVTS1Nb2RNYW5hZ2VyLTEuMS43LXNldHVwLmV4ZQ==">下载安装包</a>
+        <a class="btn btn-main btn-sm" data-dl="L2RsL1NDVU0tTW9kTWFuYWdlci0xLjIuMS1zZXR1cC5leGU=">下载安装包</a>
         <a class="btn btn-ghost btn-sm" href="../">全部 MOD</a>
       </div>
     </div>
@@ -365,7 +365,66 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
   <section id="log">
     <div class="wrap"><div class="clwrap">
     <article class="clog">
-      <div class="clog-h"><span class="v">v1.1.7</span><span class="new">最新</span><span class="d">2026-12-17</span></div>
+      <div class="clog-h"><span class="v">v1.2.1</span><span class="new">最新</span><span class="d">2026-12-18</span></div>
+      <p class="clog-t">存档能清了</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🧹 底栏「清理存档」</b>　SCUM 的存档目录会越攒越多：装过的 mod 每个世界对象留一份 .sav，卸载本地 pak 也删不掉。现在一个按钮进去，按来源分组列出来，勾哪些清哪些。</li>
+        <li><b>🗂 按来源分好组</b>　小地图设置、白虎货车、Midway 系列、meyro-mall、领地……每组多少个、占多大，一眼看清，不用对着文件名猜。</li>
+        <li><b>🛡 小地图自己的不删</b>　停车点、标点、设置也在同一个目录、也是 .sav，删了这些用户标记全没。这一组前端灰掉勾不上，后端也硬拒。</li>
+        <li><b>🔔 卸载时顺手问一句</b>　卸掉本地 mod，如果存档里还有它留下的东西，会问你要不要一起清。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>💾 删之前先备份</b>　选中的文件先整份复制到 mods\backup\saves-clean-时间戳 再删；复制失败一个都不动，原文件留着。</li>
+        <li><b>📦 只动了存档这块</b>　安装、MOD 清单、UE4SS、皮肤、启动都跟上一版一样，只多了存档清理。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.2.0</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">MOD 页也能换皮肤了</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🎨 顶栏「皮肤」</b>　十二套配色，点一下当场换。以前只有小地图设置页能换主题，独立版没有设置页，等于换不了 —— 现在 MOD 页自己就有这个入口。</li>
+        <li><b>🔄 两边一起变</b>　小地图设置页换主题，开着的 MOD 窗口立刻跟着换；在 MOD 页换，开着的设置页也立刻跟上，不用关掉重开。</li>
+        <li><b>💾 记住选择</b>　写进和小地图共用的那份 config.json，独立版、内置版重启后都还是这套。小地图和独立版同时开时，跨进程要下次打开才同步。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 只动了界面</b>　安装、MOD 清单、UE4SS、备份这些逻辑一行没改，包体和上一版一样。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.9</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">图标提示不再误报</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🖼️ 图标已经是最新的，不会再提示「还是旧版」</b>　以前只要 exe 外壳版本跟程序版本对不上就提示「图标还是旧版」。可图标最后一次换新是 1.0.8，之后外壳一直没动过 —— 停在那版的外壳，桌面、任务栏、开始菜单的图标早就是新的。现在改成跟「图标版本」比，只有真的比换图标那一版还旧才提示。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 增量更新</b>　外壳没换，老用户走增量包，下完重启管理器生效。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.8</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">修掉 1.1.7 的两个毛病</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🔧 启用别的 mod 不再顺手关掉商城</b>　1.1.7 里「卸载时连带停用依赖它的」那段代码放错了位置，跑进了每次启用前的冲突检查里 —— 结果启用任何一个 mod，都会把「游戏内网页商城（Meyro Mall）」关掉。已经搬回卸载流程里，冲突检查恢复成只查不改。</li>
+        <li><b>🗑️ 卸载 mod 不再报错</b>　同一个错位让卸载流程少了一个变量，点卸载会直接失败。现在正常了，确认框里的「会一起停用：…」也照常显示。</li>
+      </ul>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>⬇️ 下载配套时会提示</b>　勾商城要一起装黑金主菜单时，开关会先弹回未勾状态，同时提示「正在下载…」，装完再一起启用。以前这段没动静，看着像点了没反应、又像商城自己开了。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 增量更新</b>　外壳没换，老用户走增量包，下完重启管理器生效。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.7</span><span class="d">2026-12-17</span></div>
       <p class="clog-t">商城和黑金主菜单勾上了</p>
       <p class="clsec">改进</p>
       <ul class="clul">
