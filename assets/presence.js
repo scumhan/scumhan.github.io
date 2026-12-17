@@ -2,7 +2,11 @@
  * 主数据：ECS 常驻采样器每分钟写 OSS stats/presence.json（口径与客户端心跳完全一致）
  * 兜底：GitHub Actions 快照 /data/presence.json，主源连续失败时自动切换
  * 实时：直连公共 MQTT 订阅心跳主题，40 秒后以实时数为准
- * 用法：页面上放 [data-live="now|peak|devices|updated"]，曲线容器 id="liveSpark"
+ * 用法：页面上放 [data-live="now|peak|devices|updated|alive"]，曲线容器 id="liveSpark"
+ * 第二百二十批：在线数 = 小地图 + MOD 管理器之和（MGR 也发同一个心跳主题，天然相加）；
+ *   另加「今日活跃」。
+ * 第二百二十七批：今日活跃改由 ECS 采样器订阅 smm4 当天签到板去重后写进同一份 JSON，
+ *   网页不再自己订阅签到板（少一条订阅、少一堆 retained 消息，活跃数也不再被浏览器挡住）。
  */
 (function () {
   'use strict';
@@ -75,6 +79,7 @@
     setAll('now', d.now || 0);
     setAll('peak', today && d.days[today] ? d.days[today].peak : 0);
     setAll('devices', d.devices || 0);
+    setAll('alive', d.alive === undefined || d.alive === null ? '—' : d.alive);
     draw(d.days);
     window.__smmBase = d.now || 0;
     lastUpdated = d.updated || '';
@@ -206,9 +211,12 @@
     if (dot) dot.className = n > 0 ? 'live-dot on' : 'live-dot';
   }
 
+  var liveWs = null;
+
   function connect() {
     var ws;
     try { ws = new WebSocket(WS, ['mqtt']); } catch (e) { return; }
+    liveWs = ws;
     ws.binaryType = 'arraybuffer';
     var buf = new Uint8Array(0);
     var ping = null;
@@ -250,6 +258,7 @@
 
     ws.onclose = function () {
       if (ping) clearInterval(ping);
+      if (liveWs === ws) liveWs = null;
       setTimeout(connect, 15000);
     };
     ws.onerror = function () {};
