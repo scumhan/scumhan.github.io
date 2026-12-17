@@ -1,8 +1,11 @@
 name: presence
 
 on:
+  # 2026-12-17：在线数据已改由 ECS 常驻采样器每分钟直写 OSS（stats/presence.json），
+  # 网页主源读 OSS。这个工作流降级为「每 2 小时一次兜底快照」，
+  # 只在 ECS 挂掉时给 /data/presence.json 留一份备用数据，不再抢占 Pages 部署队列。
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "5 */2 * * *"
   workflow_dispatch:
 
 permissions:
