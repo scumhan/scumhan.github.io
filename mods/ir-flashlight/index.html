@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红外线枪灯MOD — SCUM MOD 下载与安装说明</title>
+<meta name="description" content="红外线枪灯MOD（韩老魔）：把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降 附安装步骤、文件校验与来源说明。">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../modmgr256.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
+<meta property="og:title" content="红外线枪灯MOD — SCUM MOD 下载与安装说明">
+<meta property="og:description" content="红外线枪灯MOD（韩老魔）：把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降 附安装步骤、文件校验与来源说明。">
+<meta property="og:image" content="../../og.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="红外线枪灯MOD — SCUM MOD 下载与安装说明">
+<meta name="twitter:description" content="红外线枪灯MOD（韩老魔）：把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降 附安装步骤、文件校验与来源说明。">
+<meta name="twitter:image" content="../../og.png">
+<link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/ir-flashlight/">
+<meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/ir-flashlight/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"红外线枪灯MOD","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.1","fileSize":"3.5MB","author":{"@type":"Person","name":"韩老魔"},"description":"把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降到 3.5 MB，装法和外观都没变，旧的包删掉换新的就行。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+<style>
+:root{--bg:#0e0c0a;--bg2:#14110d;--panel:#1a1613;--panel2:#221d18;--line:rgba(254,159,2,.15);--line2:rgba(255,255,255,.07);--fg:#f7ead6;--fg2:#c3b096;--fg3:#8c7d68;--ac:#fe9f02;--ac-l:#ffb733;--ac-d:#cc851b;--ac2:#ff6a2c;--t1:#ffd166;--r:14px;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 620px at 50% -240px,rgba(254,159,2,.13),transparent 68%),radial-gradient(760px 480px at 88% 8%,rgba(255,209,102,.06),transparent 65%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45))}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(254,159,2,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(254,159,2,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(900px 700px at 50% 0%,#000 0%,transparent 78%);-webkit-mask-image:radial-gradient(900px 700px at 50% 0%,#000 0%,transparent 78%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.055);border:1px solid var(--line2);padding:1px 5px;border-radius:5px;color:#e8d8bf;overflow-wrap:anywhere}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,12,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.gbrand{display:flex;align-items:center;gap:10px;color:var(--fg);flex:none;text-decoration:none}
+.gbrand:hover{text-decoration:none}
+.gbrand .mk{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(254,159,2,.45),0 6px 16px rgba(254,159,2,.2)}
+.gbrand .bt{display:flex;flex-direction:column;line-height:1.15}
+.gbrand .bt b{font-size:13.5px;letter-spacing:.02em}
+.gbrand .bt i{font-style:normal;font-size:10px;color:var(--fg3);letter-spacing:.08em}
+.gsite{display:flex;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+.gsite::-webkit-scrollbar{display:none}
+.gsite a{font-size:12.5px;color:var(--fg2);padding:7px 11px;border-radius:8px;white-space:nowrap;border:1px solid transparent;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.gsite a:hover{color:var(--fg);background:rgba(255,255,255,.05);text-decoration:none}
+.gsite a.on{color:#ffe6c2;background:rgba(254,159,2,.13);border-color:rgba(254,159,2,.28)}
+.gsite a.on::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:1.5px;box-shadow:0 0 8px var(--ac)}
+.gsep{width:1px;height:18px;background:rgba(255,255,255,.16);flex:none;margin-left:auto}
+.tnav{display:flex;gap:2px;margin-left:0;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{font-size:12.5px;color:var(--fg2);padding:6px 11px;border-radius:7px;white-space:nowrap;border:1px solid transparent}
+.tnav a:hover{color:var(--fg);background:rgba(255,255,255,.05);text-decoration:none}
+.tnav a.on{color:var(--ac);border-color:var(--line);background:rgba(254,159,2,.08)}
+@media (max-width:980px){.topbar .wrap{flex-wrap:wrap;padding:9px 14px 0;gap:8px;min-height:0}.gsite{order:3;width:100%;margin:0 -4px;padding:0 4px 9px}.gsep,.tnav{display:none}}
+header.hero{padding:58px 0 26px;position:relative;z-index:1;background:linear-gradient(90deg,rgba(14,12,10,.985) 0%,rgba(14,12,10,.95) 34%,rgba(14,12,10,.70) 64%,rgba(14,12,10,.32) 100%),linear-gradient(180deg,rgba(14,12,10,.45) 0%,transparent 28%,rgba(14,12,10,.88) 80%,#0e0c0a 100%),url(/assets/hero-banner.webp) right center/cover no-repeat;border-bottom:1px solid rgba(254,159,2,.16)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--ac);margin:0 0 12px}
+h1{margin:0 0 14px;font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.028em;font-weight:800}
+h1 em{font-style:normal;color:var(--ac)}
+.lede{margin:0 0 20px;font-size:15.5px;color:var(--fg2);max-width:660px}
+.lede b{color:var(--fg);font-weight:650}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--fg3);margin:0;padding:0;list-style:none}
+.stats b{color:var(--fg);font-weight:700;font-family:var(--mono)}
+section{padding:46px 0;border-top:1px solid var(--line2);position:relative;z-index:1}
+.sec-head{margin-bottom:24px}
+.sec-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--ac);display:block;margin-bottom:8px}
+h2{margin:0 0 8px;font-size:clamp(21px,3vw,27px);font-weight:780;letter-spacing:-.02em;line-height:1.25}
+.sec-sub{margin:0;color:var(--fg2);font-size:14px;max-width:680px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.search{flex:1 1 240px;min-width:200px;position:relative}
+.search input{width:100%;font-family:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:11px 14px 11px 38px}
+.search input::placeholder{color:var(--fg3)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--fg3);fill:none;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:inherit;font-size:12.5px;color:var(--fg2);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer}
+.chip:hover{color:var(--fg);border-color:rgba(254,159,2,.35)}
+.chip.on{color:#1a1206;background:var(--ac);border-color:transparent;font-weight:700}
+.sort{font-family:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:9px;padding:9px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;transition:border-color .16s ease,transform .16s ease,background .16s ease}
+.card:hover{border-color:rgba(254,159,2,.35);background:var(--panel2);transform:translateY(-2px)}
+.card-cover{position:relative;aspect-ratio:16/7;display:grid;place-items:center;background:radial-gradient(420px 220px at 30% 20%,var(--hue-soft),transparent 70%),linear-gradient(150deg,#1a1409,#0d0a06);border-bottom:1px solid var(--line2);overflow:hidden}
+.card-cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(200px 120px at 50% 50%,#000,transparent)}
+.card-cover .ico{font-size:52px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));position:relative;z-index:1}
+.card-cover .icoimg{height:104px;width:auto;max-width:74%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
+.card-cover .vtag{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--hue);background:rgba(0,0,0,.55);border:1px solid var(--hue-line);border-radius:6px;padding:2px 8px}
+/* 详情页大图：只有配了 img 的 MOD 才出这块 */
+.mod-hero{position:relative;margin:6px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:radial-gradient(700px 300px at 50% 0%,var(--hue-soft,#fe9f0222),transparent 72%),linear-gradient(160deg,#1a1409,#0b0906);display:grid;place-items:center;padding:30px 16px}
+.mod-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(320px 200px at 50% 50%,#000,transparent);pointer-events:none}
+.mod-hero img{position:relative;z-index:1;height:300px;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 24px 44px rgba(0,0,0,.65))}
+/* 预览视频：配了 video 的 MOD 在 hero 下面出一块播放器 */
+.mod-video{margin:-8px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#07050a;display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mod-video video{display:block;width:100%;max-height:520px;background:#07050a}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.35}
+.card-body h3 a{color:var(--fg)}
+.card-body h3 a:hover{color:var(--ac);text-decoration:none}
+.byline{font-size:12.5px;color:var(--fg3);margin:0}
+.card-desc{margin:0;font-size:13px;color:var(--fg2);line-height:1.68;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;color:var(--fg2);background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
+.card-foot{margin-top:auto;padding-top:11px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:14px;font-size:12px;color:var(--fg3);font-family:var(--mono)}
+.card-foot b{color:var(--fg2);font-weight:600}
+.card-foot .go{margin-left:auto;font-family:inherit;font-size:12.5px;color:var(--ac)}
+.empty{padding:38px 20px;text-align:center;color:var(--fg3);border:1px dashed var(--line2);border-radius:var(--r);grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.2;padding:13px 22px;border-radius:11px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,background .14s ease,border-color .14s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:linear-gradient(180deg,var(--ac-l),var(--ac-d));color:#1a1206;box-shadow:0 10px 26px rgba(254,159,2,.22),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-main:hover{background:linear-gradient(180deg,#ffc14d,#e08a12)}
+.btn-ghost{background:var(--panel);color:var(--fg);border-color:var(--line2)}
+.btn-ghost:hover{border-color:rgba(254,159,2,.38);background:var(--panel2)}
+.btn-sm{font-size:13px;padding:9px 15px;border-radius:9px}
+/* 第一百九十七批：MOD 管理器独立版入口条 */
+.mgr .box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(254,159,2,.09),rgba(254,159,2,.02));border:1px solid rgba(254,159,2,.28);border-radius:16px;padding:20px 22px}
+.mgr .ico{font-size:30px;line-height:1;flex:0 0 auto}
+.mgr .txt{flex:1 1 320px;min-width:0}
+.mgr .txt h2{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mgr .txt h2 .v{font-size:11.5px;font-weight:700;color:var(--ac);border:1px solid rgba(254,159,2,.4);border-radius:6px;padding:2px 6px;letter-spacing:.02em}
+.mgr .txt p{margin:0;color:var(--fg2);font-size:13.5px;line-height:1.65}
+.mgr .txt p+p{margin-top:5px;font-size:12.5px;color:var(--fg3)}
+.mgr .act{flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap}
+/* 2026-12-10 日志分家：MOD 管理器更新日志页 */
+.clwrap{max-width:840px;margin:0}
+.clog{position:relative;padding:0 0 0 22px;margin:0 0 34px;border-left:1px solid var(--line2)}
+.clog:last-child{margin-bottom:0}
+.clog::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px rgba(254,159,2,.55)}
+.clog-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 5px}
+.clog-h .v{font-family:var(--mono);font-size:15.5px;font-weight:700;color:var(--ac-l)}
+.clog-h .new{font-size:10.5px;font-weight:700;color:#1a1206;background:var(--ac);border-radius:5px;padding:1px 7px}
+.clog-h .d{font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
+.clog-t{margin:0 0 10px;font-size:14.5px;font-weight:650;color:var(--fg)}
+.clsec{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ac);margin:16px 0 8px}
+.clul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clul li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.78;color:var(--fg2)}
+.clul li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:rgba(254,159,2,.55)}
+.clul b{color:var(--fg);font-weight:650}
+.crumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12.5px;color:var(--fg3);padding-top:22px;padding-bottom:0;position:relative;z-index:1}
+.crumb a{color:var(--fg2)}
+.crumb s{text-decoration:none;color:var(--fg3)}
+.detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:start;padding:26px 0 0;position:relative;z-index:1}
+.detail h1{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.detail .desc{font-size:14.5px;color:var(--fg2);margin:16px 0 0;line-height:1.8;white-space:pre-line}
+.modlog{margin-top:26px;border-top:1px solid var(--line2);padding-top:20px}
+.modlog h3{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.modlog .cnt{font-family:var(--mono);font-size:11px;color:var(--ac);background:rgba(254,159,2,.12);border:1px solid rgba(254,159,2,.28);border-radius:20px;padding:1px 8px}
+.mlv{border:1px solid var(--line2);border-radius:10px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.mlv summary{cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;list-style:none}
+.mlv summary::-webkit-details-marker{display:none}
+.mlv summary .v{font-family:var(--mono);font-size:12.5px;color:var(--ac);font-weight:600}
+.mlv summary .d{font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
+.mlv summary .t{font-size:13px;color:var(--fg);flex:1}
+.mlv[open] summary{border-bottom:1px solid var(--line2)}
+.mlg{padding:12px 14px 4px}
+.mlg>b{display:block;font-size:12px;color:var(--fg3);letter-spacing:.06em;margin-bottom:6px}
+.mlg ul{margin:0;padding:0 0 8px 16px}
+.mlg li{font-size:13px;color:var(--fg2);line-height:1.75;margin-bottom:6px}
+.mlg li b{color:var(--fg)}
+.info{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:6px 18px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}
+.info dt{font-size:12.5px;color:var(--fg3);padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.info dd{margin:0;font-size:13px;color:var(--fg);padding:11px 0 11px 16px;border-bottom:1px solid rgba(255,255,255,.05);text-align:right;overflow-wrap:anywhere}
+.info dl>*:nth-last-child(-n+2){border-bottom:0}
+.info .mono{font-family:var(--mono);font-size:12px;color:var(--fg2)}
+.dlbox{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.dlbox h3{margin:0 0 4px;font-size:15px}
+.dlbox .sub{margin:0 0 15px;font-size:12.5px;color:var(--fg3)}
+.dlrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.dlrow+.dlrow{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)}
+.filemeta{flex:1 1 200px;min-width:160px}
+.filemeta b{display:block;font-size:12.5px;font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+.filemeta span{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.multi-note{margin:12px 0 0;padding:10px 13px;font-size:12.5px;color:var(--ac2);background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3);border-radius:9px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 46px;margin-left:14px;border-left:2px solid var(--line);font-size:13.5px;color:var(--fg2)}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ac);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.steps b{color:var(--fg);font-weight:650}
+.warn{margin-top:16px;padding:13px 16px;font-size:12.8px;color:var(--fg2);background:rgba(255,138,61,.07);border-left:3px solid var(--ac2);border-radius:0 9px 9px 0;line-height:1.75}
+.warn b{color:var(--ac2)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablewrap .cmdtable{min-width:620px}
+.cmdtable{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.cmdtable th{font-size:11px;letter-spacing:.08em;color:var(--fg3);text-align:left;padding:10px 14px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line2);font-weight:600}
+.cmdtable td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle}
+.cmdtable tr:last-child td{border-bottom:0}
+.cmdtable td:nth-child(1){white-space:nowrap;color:var(--fg);font-weight:600}
+.cmdtable code{font-size:11.5px;color:var(--ac-l);background:rgba(254,159,2,.08);border-color:var(--line)}
+.cmdtable .cp{font-family:inherit;font-size:11.5px;color:var(--fg2);background:transparent;border:1px solid var(--line2);border-radius:7px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.cmdtable .cp:hover{color:var(--ac);border-color:var(--line)}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rel{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.rel:hover{border-color:rgba(254,159,2,.35);text-decoration:none}
+.rel .ico{font-size:26px;line-height:1}
+.rel .relico{height:30px;width:auto;max-width:56px;object-fit:contain;flex:0 0 auto}
+.rel b{display:block;font-size:13px;color:var(--fg);font-weight:650}
+.rel span{font-size:11.5px;color:var(--fg3);font-family:var(--mono)}
+.note-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;font-size:13px;color:var(--fg2);line-height:1.8}
+.note-card b{color:var(--fg)}
+.note-card p{margin:0 0 9px}.note-card p:last-child{margin:0}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:0 20px}
+.faq details[open]{border-color:var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-size:14px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--fg3);font-weight:400;font-size:18px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq .body{padding:0 0 16px;font-size:13px;color:var(--fg2);line-height:1.8}
+.faq .body p{margin:0 0 8px}.faq .body p:last-child{margin:0}
+footer{padding:40px 0 64px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--fg3);position:relative;z-index:1}
+.foot-grid{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+footer p{margin:0}footer b{color:var(--fg2);font-weight:600}
+footer .fine{margin-top:14px;font-size:11.5px;max-width:780px;line-height:1.75}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:99;background:#2b1e0a;border:1px solid var(--line);color:var(--ac-l);font-size:13px;padding:9px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}}
+@media(max-width:620px){header.hero{padding:38px 0 18px}section{padding:36px 0}.topbar .wrap{gap:10px}.tnav a{padding:6px 8px}.grid{grid-template-columns:1fr}.dlrow .btn{flex:1 1 100%}.cmdtable th:nth-child(3),.cmdtable td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111}body::before,body::after,.topbar,.toast{display:none!important}.card,.info,.dlbox,.note-card,.faq details,.cmdtable{border:1px solid #ccc;background:#fff}.btn{border:1px solid #999;background:#fff!important;color:#111!important;box-shadow:none}a{color:#111;text-decoration:underline}}
+
+@media (max-width:620px){ .gsite a{padding:7px 8px;font-size:12px;letter-spacing:-.01em} }
+/* orange-theme-mobile */
+@media (max-width:620px){header.hero{padding:34px 0 24px;background-image:radial-gradient(460px 300px at 108% -6%,rgba(254,159,2,.17),transparent 68%),radial-gradient(320px 220px at -10% 106%,rgba(254,159,2,.07),transparent 70%),linear-gradient(180deg,#15110c 0%,#0e0c0a 100%);background-repeat:no-repeat}.mgr .box{padding:16px 16px 18px;gap:12px}.mgr .act{width:100%}.mgr .act .btn{flex:1 1 0;padding:11px 10px;font-size:13px}}
+html{overflow-x:hidden}
+
+
+.card-cover .ver, .card-cover .badge, .card-cover .tag { position: relative; z-index: 3 }
+/* cover-tint：封面统一压成暗琥珀调，避免粉紫截图 / 灰白渲染 / 彩色 emoji 各自为政 */
+.card-cover .icoimg, .card-cover .ico {
+  filter: saturate(.42) grayscale(.34) brightness(.86) contrast(1.06);
+  transition: filter .35s cubic-bezier(.22,.9,.28,1), transform .45s cubic-bezier(.22,.9,.28,1);
+}
+.card:hover .card-cover .icoimg,
+.card:hover .card-cover .ico {
+  filter: saturate(.88) grayscale(.02) brightness(.98);
+  transform: scale(1.04);
+}
+.card-cover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(14,12,10,.02) 0%, rgba(14,12,10,.34) 66%, rgba(20,16,12,.72) 100%),
+    radial-gradient(130% 90% at 50% 0%, rgba(254,159,2,.09), transparent 72%);
+}
+
+/* 长标题断行兜底 */
+h1 { overflow-wrap: anywhere; word-break: break-word }
+@media (max-width: 620px) {
+  h1 { font-size: 25px !important; line-height: 1.2; letter-spacing: -.02em }
+}
+
+/* ===== v3 视觉补丁 ===== */
+.topbar{background:rgba(14,12,10,.68);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.topbar.scrolled{background:rgba(11,9,7,.94);border-bottom-color:rgba(254,159,2,.2);box-shadow:0 12px 30px -18px rgba(0,0,0,.9)}
+.topbar .wrap{position:relative}
+.gprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;border-radius:0 2px 2px 0;pointer-events:none;
+  background:linear-gradient(90deg,var(--ac-d),var(--ac-l));box-shadow:0 0 12px rgba(254,159,2,.9);transition:width .12s linear}
+
+.gsite a.on{position:relative}
+.gsite a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 14px rgba(254,159,2,.95)}
+
+.sec-head{position:relative;padding-right:min(20vw,180px)}
+.sec-ghost{position:absolute;right:0;top:-30px;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--mono);font-size:clamp(60px,7.4vw,96px);font-weight:800;line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(254,159,2,.14)}
+.sec-head>*:not(.sec-ghost){position:relative;z-index:1}
+
+.card{position:relative;isolation:isolate}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .22s ease;
+  background:radial-gradient(320px 220px at var(--mx,50%) var(--my,0%),rgba(254,159,2,.1),transparent 68%)}
+.card:hover::after{opacity:1}
+.card-cover .icoimg{transition:transform .38s cubic-bezier(.22,.9,.28,1)}
+.card:hover .card-cover .icoimg{transform:translateY(-3px) scale(1.04)}
+.card-cover .ico{transition:transform .38s cubic-bezier(.22,.9,.28,1)}
+.card:hover .card-cover .ico{transform:translateY(-3px) scale(1.06)}
+
+.mgr .box{position:relative;overflow:hidden}
+.mgr .box::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
+  pointer-events:none;background:radial-gradient(circle,rgba(254,159,2,.16),transparent 70%)}
+
+@media (max-width:820px){
+  .sec-head{padding-right:0}
+  .sec-ghost{font-size:56px;top:-18px;right:-2px;opacity:.7}
+}
+
+/* ===== fx-motion ===== */
+@media (prefers-reduced-motion:no-preference){
+  .fx [data-rv]{opacity:0;transform:translateY(22px)}
+  .fx [data-rv].in{opacity:1;transform:none;
+    transition:opacity .8s cubic-bezier(.22,.9,.28,1),transform .8s cubic-bezier(.22,.9,.28,1);
+    transition-delay:var(--d,0ms)}
+  .fx .card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;z-index:3;
+    background:linear-gradient(115deg,transparent 34%,rgba(254,159,2,.95) 50%,transparent 66%);
+    background-size:300% 300%;background-position:140% 0;opacity:0;transition:opacity .3s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+  .fx .card:hover::before{opacity:1;animation:fxFlow 2s linear infinite}
+  @keyframes fxFlow{from{background-position:140% 0}to{background-position:-40% 0}}
+  .fx .btn{position:relative;overflow:hidden}
+  .fx .btn::before{content:"";position:absolute;inset:-1px;pointer-events:none;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);
+    transform:translateX(-135%) skewX(-14deg);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+  .fx .btn:hover::before{transform:translateX(135%) skewX(-14deg)}
+  .fx-gear{position:absolute;border-radius:50%;pointer-events:none;z-index:0;opacity:.45;
+    background:conic-gradient(from 0deg,rgba(254,159,2,0) 0deg,rgba(254,159,2,.6) 24deg,rgba(255,209,102,.18) 44deg,rgba(254,159,2,0) 68deg,rgba(254,159,2,0) 360deg);
+    -webkit-mask:radial-gradient(circle,transparent 60%,#000 61%,#000 100%);
+    mask:radial-gradient(circle,transparent 60%,#000 61%,#000 100%);
+    animation:fxSpin 18s linear infinite}
+  @keyframes fxSpin{to{transform:rotate(360deg)}}
+  .fx .hero h1,.fx header.hero h1{animation:fxTitle .95s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes fxTitle{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .fx .gnav{transition:box-shadow .3s,background .3s}
+  .fx .gnav.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.5)}
+}
+
+</style>
+</head>
+<body><div class="topbar">
+  <div class="wrap">
+    <a class="gbrand" href="/" aria-label="韩老魔 SCUM 工坊 主页">
+      <img class="mk" src="/assets/logo.png" alt="" width="30" height="30">
+      <span class="bt"><b>韩老魔</b><i>MOD 专区</i></span>
+    </a>
+    <nav class="gsite" aria-label="站点导航">
+      <a href="/">主页</a>
+      <a href="/scum-minimap/">小地图</a>
+      <a href="/scum-minimap/mods/" class="on" aria-current="page">MOD 专区</a>
+      <a href="/scum-5789/">5789 服务器</a>
+      <a href="/scum-updates/">更新日志</a>
+    </nav>
+    <span class="gsep" aria-hidden="true"></span>
+    <nav class="tnav" aria-label="页面导航">
+      <a href="../">全部 MOD</a>
+      <a href="../modmgr/">管理器日志</a>
+      <a href="../#install">安装方法</a>
+      <a href="../#faq">常见问题</a>
+    </nav>
+    <span class="gprog" aria-hidden="true"></span>
+  </div>
+</div>
+<nav class="crumb wrap" aria-label="面包屑">
+  <a href="../">MOD 专区</a><s>/</s><a href="../../">小地图下载</a><s>/</s><span>红外线枪灯MOD</span>
+</nav>
+<div class="wrap">
+  <figure class="mod-hero" style="--hue:#ff3b30;--hue-soft:#ff3b3022"><img src="../img/ir-flashlight.webp" alt="红外线枪灯MOD"></figure>
+  
+  <div class="detail">
+    <div>
+      <p class="eyebrow" style="margin-bottom:10px">SCUM / MOD</p>
+      <h1>红外线枪灯MOD</h1>
+      <p class="byline" style="font-size:13px">by 韩老魔 · 原创 / 自制 · v1.0.1</p>
+      <div class="tags" style="margin-top:12px"><span class="tag">枪灯</span><span class="tag">红外</span><span class="tag">激光</span><span class="tag">玩家端</span></div>
+      <p class="desc">把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降到 3.5 MB，装法和外观都没变，旧的包删掉换新的就行。</p>
+      <section class="modlog">
+        <h3>版本历史 <span class="cnt">2</span></h3>
+        <details class="mlv" open>
+      <summary><span class="v">v1.0.1</span><span class="d">2026-12-17</span><span class="t">重新打包：包体小了一圈</span></summary>
+        <div class="mlg"><b>优化</b><ul><li><b>📦 体积从 4.5 MB 降到 3.5 MB</b>　整包重新压缩打包，比上一版小约 21%，放进 ~mods 占的空间更少，游戏读起来也轻一点。</li></ul></div>
+        <div class="mlg"><b>说明</b><ul><li><b>📌 怎么换新版</b>　下载 v1.0.1，把 ~mods 里的旧 v1.0.0 删掉（或直接覆盖），文件名换成新的就行。外观、手感、用法跟上一版完全一样，不用重新设置。</li></ul></div>
+    </details>
+<details class="mlv">
+      <summary><span class="v">v1.0.0</span><span class="d">2026-12-15</span><span class="t">首次上架</span></summary>
+        <div class="mlg"><b>新增</b><ul><li><b>📦 红外线枪灯MOD</b>　把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。</li></ul></div>
+    </details>
+      </section>
+      <div class="warn" style="margin-top:20px"><b>来源说明：</b>改的是游戏里的「简易枪灯」，装到枪上就是红外激光；跟小地图、背包类 mod 不冲突，可以一起装。</div>
+      
+      
+      <div class="dlbox">
+        <h3>下载</h3>
+        <p class="sub">单个 pak 文件，放进 ~mods 即可 · 3.5 MB</p>
+<div class="dlrow">
+      <div class="filemeta"><b>SCUM_IRFlashlight_v1.0.1.pak</b><span>3.5 MB</span></div>
+      <button class="btn btn-main btn-sm" type="button" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZC1pcmZsYXNobGlnaHQtdjEuMC4xL1NDVU1fSVJGbGFzaGxpZ2h0X3YxLjAuMS5wYWs=" data-dl-mode="mirror">⬇ 加速下载</button>
+         <button class="btn btn-ghost btn-sm" type="button" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZC1pcmZsYXNobGlnaHQtdjEuMC4xL1NDVU1fSVJGbGFzaGxpZ2h0X3YxLjAuMS5wYWs=" data-dl-mode="direct">直连</button>
+    </div>
+        
+      </div>
+    </div>
+    <aside>
+      <div class="info">
+        <dl>
+          <dt>作者</dt><dd>韩老魔</dd>
+          <dt>版本</dt><dd class="mono">v1.0.1</dd>
+          <dt>体积</dt><dd class="mono">3.5 MB</dd>
+          <dt>文件数</dt><dd class="mono">1</dd>
+          <dt>下载次数</dt><dd class="mono">10</dd>
+          <dt>授权</dt><dd>原创 / 自制</dd>
+          <dt>适用</dt><dd>Windows · SCUM</dd>
+          <dt>文件校验</dt><dd class="mono">sha256 8432db7131d980ba…</dd>
+        </dl>
+      </div>
+      <div class="note-card" style="margin-top:16px">
+        <p><b>装之前先看：</b></p>
+        <p>· pak 平铺进 <code>SCUM\Content\Paks\~mods</code>，别套文件夹</p>
+        <p>· 玩家端装就行，服务端不用装</p>
+        <p>· 官服 / 反作弊服可能禁用 MOD</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<main>
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-ghost" aria-hidden="true">01</span><span class="sec-no">01 / INSTALL</span>
+        <h2>安装步骤</h2>
+      </div>
+      <ol class="steps">
+        <li><b>下载</b>：上面点「加速下载」，不行换「直连」。</li>
+        <li><b>找目录</b>：Steam 库 → 右键 SCUM → 管理 → 浏览本地文件 → <code>SCUM\Content\Paks</code>。</li>
+        <li><b>放文件</b>：进 <code>~mods</code>（没有就新建），把 pak 平铺放进去，不要套文件夹。</li>
+        <li><b>重启游戏</b>：多人玩法服务端也要装同一份，否则只有单机生效。</li>
+      </ol>
+      <div class="warn"><b>提示：</b>游戏大更新后 MOD 可能失效，等作者更新版本；装之前备份 <code>~mods</code> 和存档。</div>
+    </div>
+  </section>
+
+  
+
+  <section id="more">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-ghost" aria-hidden="true">02</span><span class="sec-no">02 / MORE</span>
+        <h2>其他 MOD</h2>
+      </div>
+      <div class="related">
+<a class="rel" href="../akm-neonpulse/"><img class="relico" src="../img/akm-neonpulse.webp" alt="" aria-hidden="true"><span><b>AKM 霓虹脉冲皮肤MOD</b><span>v1.0.2 · 3.1 MB</span></span></a>
+<a class="rel" href="../infinite-weight/"><span class="relico" aria-hidden="true">🏋️</span><span><b>无限负重MOD</b><span>v1.0.0 · 49.2 KB</span></span></a>
+<a class="rel" href="../minimap-dlw/"><span class="relico" aria-hidden="true">🗺️</span><span><b>「ATLAS」小地图 MOD</b><span>v1.0.3 · 9.2 MB</span></span></a>
+<a class="rel" href="../horse-mount/"><span class="relico" aria-hidden="true">🐎</span><span><b>动物坐骑MOD</b><span>v1.0.0 · 62 MB</span></span></a>
+<a class="rel" href="../superbackpacks/"><span class="relico" aria-hidden="true">🎒</span><span><b>千格背包MOD</b><span>v1.0.0 · 226 KB</span></span></a>
+<a class="rel" href="../backpack-combo/"><span class="relico" aria-hidden="true">📦</span><span><b>背包嵌套+紧凑物品-MOD</b><span>v1.0.0 · 5.1 MB</span></span></a>
+<a class="rel" href="../meyro-mall/"><span class="relico" aria-hidden="true">🛒</span><span><b>游戏内网页商城（Meyro Mall）</b><span>v2.0.0 · 1.2 MB</span></span></a>
+<a class="rel" href="../blackgold-menu/"><span class="relico" aria-hidden="true">🖤</span><span><b>5789 黑金主菜单MOD</b><span>v1.0.0 · 7.5 MB</span></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <p><b>SCUM MOD 专区</b> · 韩老魔 SCUM 工坊</p>
+      <p><a href="/scum-minimap/">小地图工具</a> · <a href="/scum-5789/">5789 服务器</a> · <a href="../">全部 MOD</a></p>
+    </div>
+    <p class="fine">MOD 由原作者制作，本站只做整理、转载与安装说明；每条 MOD 的授权与来源见对应页面。装 MOD 前请备份存档，官服与带反作弊的服务器可能禁用 MOD，使用风险自行承担。</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var D=function(x){try{return atob(x)}catch(e){return ''}};
+  var HOST=D('aHR0cHM6Ly9naXRodWIuY29t');
+  var MIRRORS=[D('aHR0cHM6Ly9naC1wcm94eS5jb20v'),D('aHR0cHM6Ly9naHByb3h5Lm5ldC8=')];
+  var mIdx=0;
+  try{mIdx=parseInt(localStorage.getItem('mm_mirror')||'0',10)||0}catch(e){}
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},1600);
+  }
+  document.addEventListener('click',function(ev){
+    var dl=ev.target.closest('[data-dl]');
+    if(dl){
+      ev.preventDefault();
+      var p=D(dl.getAttribute('data-dl'));
+      if(!p){toast('下载地址解析失败，刷新页面再试');return;}
+      var mode=dl.getAttribute('data-dl-mode');
+      var url=(mode==='direct')?HOST+p:MIRRORS[mIdx%MIRRORS.length]+HOST+p;
+      window.location.href=url;
+      return;
+    }
+    var cp=ev.target.closest('[data-copy]');
+    if(cp){
+      ev.preventDefault();
+      var txt=cp.getAttribute('data-copy');
+      function done(){toast('已复制：'+txt);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()});}
+      else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动选中');}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+  window.__mmToast=toast;
+
+  /* v3: 顶栏滚动收缩 + 阅读进度条 */
+  var bar=document.querySelector('.topbar'),prog=bar&&bar.querySelector('.gprog');
+  if(bar){
+    var tick=function(){
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      bar.classList.toggle('scrolled',y>8);
+      if(prog){var h=document.documentElement.scrollHeight-window.innerHeight;
+        prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%';}
+    };
+    tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  }
+  /* v3: 卡片聚光跟随指针 */
+  if(matchMedia('(hover:hover)').matches){
+    document.addEventListener('pointermove',function(e){
+      var c=e.target.closest&&e.target.closest('.card,.mgr .box');
+      if(!c)return;
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    },{passive:true});
+  }
+})();
+</script>
+
+<script>
+/* fx-motion */
+(function(){
+  try{
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    var SEL = '.card,.blk,.foot,footer,.steps>li,.faq details,.cl-item,.blk>.wrap';
+    var list = [].slice.call(document.querySelectorAll(SEL));
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    list.forEach(function(el,i){
+      // 首屏内的元素直接显示，避免加载瞬间空白
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight - 40 && r.bottom > 0){ el.classList.add('in'); return; }
+      el.setAttribute('data-rv','');
+      el.style.setProperty('--d',((i%5)*60)+'ms');
+      io.observe(el);
+    });
+    document.documentElement.classList.add('fx');
+    // 兜底：1.2s 后把已在视口内的元素强制显示，防止观察器异常导致内容不可见
+    setTimeout(function(){
+      list.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight * 0.92 && r.bottom > 0) el.classList.add('in');
+      });
+    }, 1200);
+
+    // 数字滚动（只处理 >=10 的纯数字）
+    var nums = [].slice.call(document.querySelectorAll('.stats b,.hero-stats b,.stat b,.kpi b'));
+    nums.forEach(function(el){
+      var t = (el.textContent||'').trim();
+      if(!/^d{2,6}$/.test(t)) return;
+      var target = parseInt(t,10), st = null, dur = 900;
+      function step(ts){
+        if(!st) st = ts;
+        var p = Math.min(1,(ts-st)/dur), e = 1-Math.pow(1-p,3);
+        el.textContent = String(Math.round(target*e));
+        if(p<1) requestAnimationFrame(step); else el.textContent = t;
+      }
+      var seen = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ seen.disconnect(); requestAnimationFrame(step); } });
+      },{threshold:.4});
+      el.textContent = '0';
+      seen.observe(el);
+    });
+
+    // hero 旋转光弧
+    [].slice.call(document.querySelectorAll('.hero,header.hero,.hero-band')).forEach(function(h){
+      var g = document.createElement('i');
+      g.className = 'fx-gear';
+      var sz = Math.max(170, Math.min(320, Math.round((h.clientWidth||1200)*0.24)));
+      g.style.width = sz+'px'; g.style.height = sz+'px';
+      g.style.right = '-6%'; g.style.top = '-32%';
+      h.appendChild(g);
+    });
+
+    // 顶栏滚动阴影
+    var nav = document.querySelector('.gnav');
+    if(nav){
+      var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 16); };
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    }
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCUM MOD 管理器 · 更新日志</title>
+<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../modmgr256.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
+<meta property="og:title" content="SCUM MOD 管理器 · 更新日志">
+<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta property="og:image" content="../../og.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SCUM MOD 管理器 · 更新日志">
+<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.1.7。日志跟小地图工具的更新分开记。">
+<meta name="twitter:image" content="../../og.png">
+<link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/modmgr/">
+<meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/modmgr/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+
+<style>
+:root{--bg:#0e0c0a;--bg2:#14110d;--panel:#1a1613;--panel2:#221d18;--line:rgba(254,159,2,.15);--line2:rgba(255,255,255,.07);--fg:#f7ead6;--fg2:#c3b096;--fg3:#8c7d68;--ac:#fe9f02;--ac-l:#ffb733;--ac-d:#cc851b;--ac2:#ff6a2c;--t1:#ffd166;--r:14px;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 620px at 50% -240px,rgba(254,159,2,.13),transparent 68%),radial-gradient(760px 480px at 88% 8%,rgba(255,209,102,.06),transparent 65%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45))}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(254,159,2,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(254,159,2,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(900px 700px at 50% 0%,#000 0%,transparent 78%);-webkit-mask-image:radial-gradient(900px 700px at 50% 0%,#000 0%,transparent 78%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.055);border:1px solid var(--line2);padding:1px 5px;border-radius:5px;color:#e8d8bf;overflow-wrap:anywhere}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,12,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.gbrand{display:flex;align-items:center;gap:10px;color:var(--fg);flex:none;text-decoration:none}
+.gbrand:hover{text-decoration:none}
+.gbrand .mk{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(254,159,2,.45),0 6px 16px rgba(254,159,2,.2)}
+.gbrand .bt{display:flex;flex-direction:column;line-height:1.15}
+.gbrand .bt b{font-size:13.5px;letter-spacing:.02em}
+.gbrand .bt i{font-style:normal;font-size:10px;color:var(--fg3);letter-spacing:.08em}
+.gsite{display:flex;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+.gsite::-webkit-scrollbar{display:none}
+.gsite a{font-size:12.5px;color:var(--fg2);padding:7px 11px;border-radius:8px;white-space:nowrap;border:1px solid transparent;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.gsite a:hover{color:var(--fg);background:rgba(255,255,255,.05);text-decoration:none}
+.gsite a.on{color:#ffe6c2;background:rgba(254,159,2,.13);border-color:rgba(254,159,2,.28)}
+.gsite a.on::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:1.5px;box-shadow:0 0 8px var(--ac)}
+.gsep{width:1px;height:18px;background:rgba(255,255,255,.16);flex:none;margin-left:auto}
+.tnav{display:flex;gap:2px;margin-left:0;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{font-size:12.5px;color:var(--fg2);padding:6px 11px;border-radius:7px;white-space:nowrap;border:1px solid transparent}
+.tnav a:hover{color:var(--fg);background:rgba(255,255,255,.05);text-decoration:none}
+.tnav a.on{color:var(--ac);border-color:var(--line);background:rgba(254,159,2,.08)}
+@media (max-width:980px){.topbar .wrap{flex-wrap:wrap;padding:9px 14px 0;gap:8px;min-height:0}.gsite{order:3;width:100%;margin:0 -4px;padding:0 4px 9px}.gsep,.tnav{display:none}}
+header.hero{padding:58px 0 26px;position:relative;z-index:1;background:linear-gradient(90deg,rgba(14,12,10,.985) 0%,rgba(14,12,10,.95) 34%,rgba(14,12,10,.70) 64%,rgba(14,12,10,.32) 100%),linear-gradient(180deg,rgba(14,12,10,.45) 0%,transparent 28%,rgba(14,12,10,.88) 80%,#0e0c0a 100%),url(/assets/hero-banner.webp) right center/cover no-repeat;border-bottom:1px solid rgba(254,159,2,.16)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--ac);margin:0 0 12px}
+h1{margin:0 0 14px;font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.028em;font-weight:800}
+h1 em{font-style:normal;color:var(--ac)}
+.lede{margin:0 0 20px;font-size:15.5px;color:var(--fg2);max-width:660px}
+.lede b{color:var(--fg);font-weight:650}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--fg3);margin:0;padding:0;list-style:none}
+.stats b{color:var(--fg);font-weight:700;font-family:var(--mono)}
+section{padding:46px 0;border-top:1px solid var(--line2);position:relative;z-index:1}
+.sec-head{margin-bottom:24px}
+.sec-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--ac);display:block;margin-bottom:8px}
+h2{margin:0 0 8px;font-size:clamp(21px,3vw,27px);font-weight:780;letter-spacing:-.02em;line-height:1.25}
+.sec-sub{margin:0;color:var(--fg2);font-size:14px;max-width:680px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.search{flex:1 1 240px;min-width:200px;position:relative}
+.search input{width:100%;font-family:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:11px 14px 11px 38px}
+.search input::placeholder{color:var(--fg3)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--fg3);fill:none;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:inherit;font-size:12.5px;color:var(--fg2);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer}
+.chip:hover{color:var(--fg);border-color:rgba(254,159,2,.35)}
+.chip.on{color:#1a1206;background:var(--ac);border-color:transparent;font-weight:700}
+.sort{font-family:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:9px;padding:9px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;transition:border-color .16s ease,transform .16s ease,background .16s ease}
+.card:hover{border-color:rgba(254,159,2,.35);background:var(--panel2);transform:translateY(-2px)}
+.card-cover{position:relative;aspect-ratio:16/7;display:grid;place-items:center;background:radial-gradient(420px 220px at 30% 20%,var(--hue-soft),transparent 70%),linear-gradient(150deg,#1a1409,#0d0a06);border-bottom:1px solid var(--line2);overflow:hidden}
+.card-cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(200px 120px at 50% 50%,#000,transparent)}
+.card-cover .ico{font-size:52px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));position:relative;z-index:1}
+.card-cover .icoimg{height:104px;width:auto;max-width:74%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
+.card-cover .vtag{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--hue);background:rgba(0,0,0,.55);border:1px solid var(--hue-line);border-radius:6px;padding:2px 8px}
+/* 详情页大图：只有配了 img 的 MOD 才出这块 */
+.mod-hero{position:relative;margin:6px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:radial-gradient(700px 300px at 50% 0%,var(--hue-soft,#fe9f0222),transparent 72%),linear-gradient(160deg,#1a1409,#0b0906);display:grid;place-items:center;padding:30px 16px}
+.mod-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(320px 200px at 50% 50%,#000,transparent);pointer-events:none}
+.mod-hero img{position:relative;z-index:1;height:300px;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 24px 44px rgba(0,0,0,.65))}
+/* 预览视频：配了 video 的 MOD 在 hero 下面出一块播放器 */
+.mod-video{margin:-8px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#07050a;display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mod-video video{display:block;width:100%;max-height:520px;background:#07050a}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.35}
+.card-body h3 a{color:var(--fg)}
+.card-body h3 a:hover{color:var(--ac);text-decoration:none}
+.byline{font-size:12.5px;color:var(--fg3);margin:0}
+.card-desc{margin:0;font-size:13px;color:var(--fg2);line-height:1.68;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;color:var(--fg2);background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
+.card-foot{margin-top:auto;padding-top:11px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:14px;font-size:12px;color:var(--fg3);font-family:var(--mono)}
+.card-foot b{color:var(--fg2);font-weight:600}
+.card-foot .go{margin-left:auto;font-family:inherit;font-size:12.5px;color:var(--ac)}
+.empty{padding:38px 20px;text-align:center;color:var(--fg3);border:1px dashed var(--line2);border-radius:var(--r);grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.2;padding:13px 22px;border-radius:11px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,background .14s ease,border-color .14s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:linear-gradient(180deg,var(--ac-l),var(--ac-d));color:#1a1206;box-shadow:0 10px 26px rgba(254,159,2,.22),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-main:hover{background:linear-gradient(180deg,#ffc14d,#e08a12)}
+.btn-ghost{background:var(--panel);color:var(--fg);border-color:var(--line2)}
+.btn-ghost:hover{border-color:rgba(254,159,2,.38);background:var(--panel2)}
+.btn-sm{font-size:13px;padding:9px 15px;border-radius:9px}
+/* 第一百九十七批：MOD 管理器独立版入口条 */
+.mgr .box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(254,159,2,.09),rgba(254,159,2,.02));border:1px solid rgba(254,159,2,.28);border-radius:16px;padding:20px 22px}
+.mgr .ico{font-size:30px;line-height:1;flex:0 0 auto}
+.mgr .txt{flex:1 1 320px;min-width:0}
+.mgr .txt h2{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mgr .txt h2 .v{font-size:11.5px;font-weight:700;color:var(--ac);border:1px solid rgba(254,159,2,.4);border-radius:6px;padding:2px 6px;letter-spacing:.02em}
+.mgr .txt p{margin:0;color:var(--fg2);font-size:13.5px;line-height:1.65}
+.mgr .txt p+p{margin-top:5px;font-size:12.5px;color:var(--fg3)}
+.mgr .act{flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap}
+/* 2026-12-10 日志分家：MOD 管理器更新日志页 */
+.clwrap{max-width:840px;margin:0}
+.clog{position:relative;padding:0 0 0 22px;margin:0 0 34px;border-left:1px solid var(--line2)}
+.clog:last-child{margin-bottom:0}
+.clog::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px rgba(254,159,2,.55)}
+.clog-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 5px}
+.clog-h .v{font-family:var(--mono);font-size:15.5px;font-weight:700;color:var(--ac-l)}
+.clog-h .new{font-size:10.5px;font-weight:700;color:#1a1206;background:var(--ac);border-radius:5px;padding:1px 7px}
+.clog-h .d{font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
+.clog-t{margin:0 0 10px;font-size:14.5px;font-weight:650;color:var(--fg)}
+.clsec{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ac);margin:16px 0 8px}
+.clul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clul li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.78;color:var(--fg2)}
+.clul li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:rgba(254,159,2,.55)}
+.clul b{color:var(--fg);font-weight:650}
+.crumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12.5px;color:var(--fg3);padding-top:22px;padding-bottom:0;position:relative;z-index:1}
+.crumb a{color:var(--fg2)}
+.crumb s{text-decoration:none;color:var(--fg3)}
+.detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:start;padding:26px 0 0;position:relative;z-index:1}
+.detail h1{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.detail .desc{font-size:14.5px;color:var(--fg2);margin:16px 0 0;line-height:1.8;white-space:pre-line}
+.modlog{margin-top:26px;border-top:1px solid var(--line2);padding-top:20px}
+.modlog h3{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.modlog .cnt{font-family:var(--mono);font-size:11px;color:var(--ac);background:rgba(254,159,2,.12);border:1px solid rgba(254,159,2,.28);border-radius:20px;padding:1px 8px}
+.mlv{border:1px solid var(--line2);border-radius:10px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.mlv summary{cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;list-style:none}
+.mlv summary::-webkit-details-marker{display:none}
+.mlv summary .v{font-family:var(--mono);font-size:12.5px;color:var(--ac);font-weight:600}
+.mlv summary .d{font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
+.mlv summary .t{font-size:13px;color:var(--fg);flex:1}
+.mlv[open] summary{border-bottom:1px solid var(--line2)}
+.mlg{padding:12px 14px 4px}
+.mlg>b{display:block;font-size:12px;color:var(--fg3);letter-spacing:.06em;margin-bottom:6px}
+.mlg ul{margin:0;padding:0 0 8px 16px}
+.mlg li{font-size:13px;color:var(--fg2);line-height:1.75;margin-bottom:6px}
+.mlg li b{color:var(--fg)}
+.info{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:6px 18px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}
+.info dt{font-size:12.5px;color:var(--fg3);padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.info dd{margin:0;font-size:13px;color:var(--fg);padding:11px 0 11px 16px;border-bottom:1px solid rgba(255,255,255,.05);text-align:right;overflow-wrap:anywhere}
+.info dl>*:nth-last-child(-n+2){border-bottom:0}
+.info .mono{font-family:var(--mono);font-size:12px;color:var(--fg2)}
+.dlbox{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.dlbox h3{margin:0 0 4px;font-size:15px}
+.dlbox .sub{margin:0 0 15px;font-size:12.5px;color:var(--fg3)}
+.dlrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.dlrow+.dlrow{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)}
+.filemeta{flex:1 1 200px;min-width:160px}
+.filemeta b{display:block;font-size:12.5px;font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+.filemeta span{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.multi-note{margin:12px 0 0;padding:10px 13px;font-size:12.5px;color:var(--ac2);background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3);border-radius:9px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 46px;margin-left:14px;border-left:2px solid var(--line);font-size:13.5px;color:var(--fg2)}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ac);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.steps b{color:var(--fg);font-weight:650}
+.warn{margin-top:16px;padding:13px 16px;font-size:12.8px;color:var(--fg2);background:rgba(255,138,61,.07);border-left:3px solid var(--ac2);border-radius:0 9px 9px 0;line-height:1.75}
+.warn b{color:var(--ac2)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablewrap .cmdtable{min-width:620px}
+.cmdtable{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.cmdtable th{font-size:11px;letter-spacing:.08em;color:var(--fg3);text-align:left;padding:10px 14px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line2);font-weight:600}
+.cmdtable td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle}
+.cmdtable tr:last-child td{border-bottom:0}
+.cmdtable td:nth-child(1){white-space:nowrap;color:var(--fg);font-weight:600}
+.cmdtable code{font-size:11.5px;color:var(--ac-l);background:rgba(254,159,2,.08);border-color:var(--line)}
+.cmdtable .cp{font-family:inherit;font-size:11.5px;color:var(--fg2);background:transparent;border:1px solid var(--line2);border-radius:7px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.cmdtable .cp:hover{color:var(--ac);border-color:var(--line)}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rel{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.rel:hover{border-color:rgba(254,159,2,.35);text-decoration:none}
+.rel .ico{font-size:26px;line-height:1}
+.rel .relico{height:30px;width:auto;max-width:56px;object-fit:contain;flex:0 0 auto}
+.rel b{display:block;font-size:13px;color:var(--fg);font-weight:650}
+.rel span{font-size:11.5px;color:var(--fg3);font-family:var(--mono)}
+.note-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;font-size:13px;color:var(--fg2);line-height:1.8}
+.note-card b{color:var(--fg)}
+.note-card p{margin:0 0 9px}.note-card p:last-child{margin:0}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:0 20px}
+.faq details[open]{border-color:var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-size:14px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--fg3);font-weight:400;font-size:18px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq .body{padding:0 0 16px;font-size:13px;color:var(--fg2);line-height:1.8}
+.faq .body p{margin:0 0 8px}.faq .body p:last-child{margin:0}
+footer{padding:40px 0 64px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--fg3);position:relative;z-index:1}
+.foot-grid{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+footer p{margin:0}footer b{color:var(--fg2);font-weight:600}
+footer .fine{margin-top:14px;font-size:11.5px;max-width:780px;line-height:1.75}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:99;background:#2b1e0a;border:1px solid var(--line);color:var(--ac-l);font-size:13px;padding:9px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}}
+@media(max-width:620px){header.hero{padding:38px 0 18px}section{padding:36px 0}.topbar .wrap{gap:10px}.tnav a{padding:6px 8px}.grid{grid-template-columns:1fr}.dlrow .btn{flex:1 1 100%}.cmdtable th:nth-child(3),.cmdtable td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111}body::before,body::after,.topbar,.toast{display:none!important}.card,.info,.dlbox,.note-card,.faq details,.cmdtable{border:1px solid #ccc;background:#fff}.btn{border:1px solid #999;background:#fff!important;color:#111!important;box-shadow:none}a{color:#111;text-decoration:underline}}
+
+@media (max-width:620px){ .gsite a{padding:7px 8px;font-size:12px;letter-spacing:-.01em} }
+/* orange-theme-mobile */
+@media (max-width:620px){header.hero{padding:34px 0 24px;background-image:radial-gradient(460px 300px at 108% -6%,rgba(254,159,2,.17),transparent 68%),radial-gradient(320px 220px at -10% 106%,rgba(254,159,2,.07),transparent 70%),linear-gradient(180deg,#15110c 0%,#0e0c0a 100%);background-repeat:no-repeat}.mgr .box{padding:16px 16px 18px;gap:12px}.mgr .act{width:100%}.mgr .act .btn{flex:1 1 0;padding:11px 10px;font-size:13px}}
+html{overflow-x:hidden}
+
+
+.card-cover .ver, .card-cover .badge, .card-cover .tag { position: relative; z-index: 3 }
+/* cover-tint：封面统一压成暗琥珀调，避免粉紫截图 / 灰白渲染 / 彩色 emoji 各自为政 */
+.card-cover .icoimg, .card-cover .ico {
+  filter: saturate(.42) grayscale(.34) brightness(.86) contrast(1.06);
+  transition: filter .35s cubic-bezier(.22,.9,.28,1), transform .45s cubic-bezier(.22,.9,.28,1);
+}
+.card:hover .card-cover .icoimg,
+.card:hover .card-cover .ico {
+  filter: saturate(.88) grayscale(.02) brightness(.98);
+  transform: scale(1.04);
+}
+.card-cover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(14,12,10,.02) 0%, rgba(14,12,10,.34) 66%, rgba(20,16,12,.72) 100%),
+    radial-gradient(130% 90% at 50% 0%, rgba(254,159,2,.09), transparent 72%);
+}
+
+/* 长标题断行兜底 */
+h1 { overflow-wrap: anywhere; word-break: break-word }
+@media (max-width: 620px) {
+  h1 { font-size: 25px !important; line-height: 1.2; letter-spacing: -.02em }
+}
+
+/* ===== v3 视觉补丁 ===== */
+.topbar{background:rgba(14,12,10,.68);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.topbar.scrolled{background:rgba(11,9,7,.94);border-bottom-color:rgba(254,159,2,.2);box-shadow:0 12px 30px -18px rgba(0,0,0,.9)}
+.topbar .wrap{position:relative}
+.gprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;border-radius:0 2px 2px 0;pointer-events:none;
+  background:linear-gradient(90deg,var(--ac-d),var(--ac-l));box-shadow:0 0 12px rgba(254,159,2,.9);transition:width .12s linear}
+
+.gsite a.on{position:relative}
+.gsite a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 14px rgba(254,159,2,.95)}
+
+.sec-head{position:relative;padding-right:min(20vw,180px)}
+.sec-ghost{position:absolute;right:0;top:-30px;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--mono);font-size:clamp(60px,7.4vw,96px);font-weight:800;line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(254,159,2,.14)}
+.sec-head>*:not(.sec-ghost){position:relative;z-index:1}
+
+.card{position:relative;isolation:isolate}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .22s ease;
+  background:radial-gradient(320px 220px at var(--mx,50%) var(--my,0%),rgba(254,159,2,.1),transparent 68%)}
+.card:hover::after{opacity:1}
+.card-cover .icoimg{transition:transform .38s cubic-bezier(.22,.9,.28,1)}
+.card:hover .card-cover .icoimg{transform:translateY(-3px) scale(1.04)}
+.card-cover .ico{transition:transform .38s cubic-bezier(.22,.9,.28,1)}
+.card:hover .card-cover .ico{transform:translateY(-3px) scale(1.06)}
+
+.mgr .box{position:relative;overflow:hidden}
+.mgr .box::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
+  pointer-events:none;background:radial-gradient(circle,rgba(254,159,2,.16),transparent 70%)}
+
+@media (max-width:820px){
+  .sec-head{padding-right:0}
+  .sec-ghost{font-size:56px;top:-18px;right:-2px;opacity:.7}
+}
+
+/* ===== fx-motion ===== */
+@media (prefers-reduced-motion:no-preference){
+  .fx [data-rv]{opacity:0;transform:translateY(22px)}
+  .fx [data-rv].in{opacity:1;transform:none;
+    transition:opacity .8s cubic-bezier(.22,.9,.28,1),transform .8s cubic-bezier(.22,.9,.28,1);
+    transition-delay:var(--d,0ms)}
+  .fx .card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;z-index:3;
+    background:linear-gradient(115deg,transparent 34%,rgba(254,159,2,.95) 50%,transparent 66%);
+    background-size:300% 300%;background-position:140% 0;opacity:0;transition:opacity .3s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+  .fx .card:hover::before{opacity:1;animation:fxFlow 2s linear infinite}
+  @keyframes fxFlow{from{background-position:140% 0}to{background-position:-40% 0}}
+  .fx .btn{position:relative;overflow:hidden}
+  .fx .btn::before{content:"";position:absolute;inset:-1px;pointer-events:none;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);
+    transform:translateX(-135%) skewX(-14deg);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+  .fx .btn:hover::before{transform:translateX(135%) skewX(-14deg)}
+  .fx-gear{position:absolute;border-radius:50%;pointer-events:none;z-index:0;opacity:.45;
+    background:conic-gradient(from 0deg,rgba(254,159,2,0) 0deg,rgba(254,159,2,.6) 24deg,rgba(255,209,102,.18) 44deg,rgba(254,159,2,0) 68deg,rgba(254,159,2,0) 360deg);
+    -webkit-mask:radial-gradient(circle,transparent 60%,#000 61%,#000 100%);
+    mask:radial-gradient(circle,transparent 60%,#000 61%,#000 100%);
+    animation:fxSpin 18s linear infinite}
+  @keyframes fxSpin{to{transform:rotate(360deg)}}
+  .fx .hero h1,.fx header.hero h1{animation:fxTitle .95s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes fxTitle{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .fx .gnav{transition:box-shadow .3s,background .3s}
+  .fx .gnav.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.5)}
+}
+
+</style>
+</head>
+<body><div class="topbar">
+  <div class="wrap">
+    <a class="gbrand" href="/" aria-label="韩老魔 SCUM 工坊 主页">
+      <img class="mk" src="/assets/logo.png" alt="" width="30" height="30">
+      <span class="bt"><b>韩老魔</b><i>MOD 专区</i></span>
+    </a>
+    <nav class="gsite" aria-label="站点导航">
+      <a href="/">主页</a>
+      <a href="/scum-minimap/">小地图</a>
+      <a href="/scum-minimap/mods/" class="on" aria-current="page">MOD 专区</a>
+      <a href="/scum-5789/">5789 服务器</a>
+      <a href="/scum-updates/">更新日志</a>
+    </nav>
+    <span class="gsep" aria-hidden="true"></span>
+    <nav class="tnav" aria-label="页面导航">
+      <a href="../">全部 MOD</a>
+      <a href="../modmgr/" class="on">管理器日志</a>
+      <a href="../#install">安装方法</a>
+      <a href="../#faq">常见问题</a>
+    </nav>
+    <span class="gprog" aria-hidden="true"></span>
+  </div>
+</div>
+<nav class="crumb wrap" aria-label="面包屑">
+  <a href="../">MOD 专区</a><s>/</s><a href="../../">小地图下载</a><s>/</s><span>MOD 管理器日志</span>
+</nav>
+<div class="wrap" style="padding-top:26px;position:relative;z-index:1">
+  <p class="eyebrow">SCUM / MOD MANAGER</p>
+  <h1>SCUM MOD 管理器 <em>更新日志</em></h1>
+  <p class="lede">只管装 mod 的独立小工具。<b>日志从这一页单独记</b>，不跟小地图工具混在一起 —— 小地图的更新去下载页看。</p>
+  <section id="mgr" class="mgr" style="border-top:0;padding:20px 0 0">
+    <div class="box">
+      <div class="ico" aria-hidden="true">🎛️</div>
+      <div class="txt">
+        <h2>当前版本 <span class="v">v1.1.7</span></h2>
+        <p>装 pak、装 UE4SS、看推荐库、回滚备份，小地图不再带 MOD 管理，装 mod 认准这个；以前装的不用重装。</p>
+        <p>约 116 MB · Windows 10 / 11 · 装完自动删安装包</p>
+      </div>
+      <div class="act">
+        <a class="btn btn-main btn-sm" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZG1nci12MS4xLjcvU0NVTS1Nb2RNYW5hZ2VyLTEuMS43LXNldHVwLmV4ZQ==">下载安装包</a>
+        <a class="btn btn-ghost btn-sm" href="../">全部 MOD</a>
+      </div>
+    </div>
+  </section>
+</div>
+<main>
+  <section id="log">
+    <div class="wrap"><div class="clwrap">
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.7</span><span class="new">最新</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">商城和黑金主菜单勾上了</p>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>🔗 勾选联动，不用两头跑</b>　勾上「游戏内网页商城（Meyro Mall）」，配套的「5789 黑金主菜单MOD」会自动跟着勾上并启用。反过来，取消黑金主菜单会连带取消商城 —— 商城开着、皮肤关着，游戏里还是原版配色，等于白装。</li>
+        <li><b>⬇️ 配套没装，先问一句再下</b>　黑金主菜单还没装的时候勾商城，会先提示「装好再启用？」，确认后走正常下载（有进度条），装完一起勾上。下不下来就不开商城，不会留个只有一半的。</li>
+        <li><b>🗑️ 卸载也拦一道</b>　直接卸载黑金主菜单时，确认框会写清「会一起停用：游戏内网页商城」，卸完商城自动关掉，不会剩个开着但没皮肤的商城。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包</b>　只动了勾选逻辑和界面提示，外壳没换，老用户走增量更新。</li>
+        <li><b>🔄 装完重启管理器</b>　改的是主进程和界面脚本，装完把管理器关掉重开才生效。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.6</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">装商城会带上主菜单了</p>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>🧩 装商城时顺带装配套的黑金主菜单</b>　商城那一条在清单里声明了配套。点「下载」装商城，装完会自动把「5789 黑金主菜单MOD」也装上并勾上启用 —— 不用再自己跑去列表里找一遍。只自动装轻量的 pak 类配套，整合包和要选站点的不会替你做决定。</li>
+        <li><b>💬 装前先说清会多装什么</b>　商城的装前确认框多一行：「装完会顺带装并启用配套的：5789 黑金主菜单MOD」。不想多装就整单取消，不会先装一半。</li>
+        <li><b>🏷 卡片标出配套关系</b>　商城卡片写「配套：5789 黑金主菜单MOD（装这个会一起装上并启用）」，主菜单卡片打「游戏内网页商城 配套」角标。反过来单独装主菜单，不会把商城一起拉下来 —— 商城要选服、要 BattlEye 警告，不能替人决定。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包</b>　只动了清单解析、安装流程和库界面，外壳没换，老用户走增量更新。</li>
+        <li><b>🔄 装完重启管理器</b>　改的是主进程和界面脚本，装完把管理器关掉重开才生效。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.5</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">启动按钮认商城了</p>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>🧩 商城启用时，启动按钮改走它自带的启动器</b>　装了商城整合包并启用后，点「启动游戏」现在会先跑商城自带的那份 启动商城.exe —— 它负责把网页宿主（MeyroWebHost）拉起来，再带 -nobattleye 进游戏。以前管理器直接跑 SCUM.exe，网页宿主没起，进游戏后手机面板就是白屏。</li>
+        <li><b>🛡 盘上没有这个 exe 就不接管</b>　只在文件真存在时才交给它：商城停用、或者还没铺开，一律照旧走原来的 SCUM.exe / Steam 启动，不会点了没反应。SCUM 目录套娃和早期账本两种记法都认。</li>
+        <li><b>💬 提示文案不再说错话</b>　走商城启动器启动时，提示写「已启动（交给商城自带的启动器）」，不会再显示成「没有启用 mod」。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包</b>　只动了启动判断和一句界面文案，外壳没换，老用户走增量更新，不用重下整包。</li>
+        <li><b>🔄 装完重启管理器</b>　改的是主进程，装完把管理器关掉重开，启动按钮才会走新逻辑。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.4</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">商城能换服了</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🧩 商城站点下拉只有一个选项</b>　读取线上清单时有个清洗函数，只留了单个默认站点，把三个服的列表（57891 / 57892 / 57893）丢掉了 —— 界面上看着有下拉，点开却只有当前那一个，切不了。现在三个服都能选，装之前也能挑。</li>
+        <li><b>⚠️ 安装前的「仅限对应商城服」提示也丢了</b>　同一个清洗函数顺手把它也滤掉了，这次一起补回来：装前确认框会写明这个商城只对应哪个服。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包</b>　只动了主进程的清单清洗，外壳没换，老用户走增量更新，不用重下整包。</li>
+        <li><b>🔄 装完重启管理器</b>　改的是主进程，装完把管理器关掉重开，下拉里才会出现三个服。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.3</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">启动商城.exe 铺对位置了</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🧩 启动商城.exe 被铺到了游戏本体目录里</b>　SCUM 的目录是套娃的：Steam 那层是 steamapps\common\SCUM，游戏本体在它下面的 SCUM\ 里（SCUM.exe、Content\Paks 都在这层）。启动商城.exe 里写死了「自身目录 + SCUM\Binaries\...」，跟本体放一起就多套了一层，双击进去找不到游戏。现在管理器认得出这种结构，把根级启动器铺到 Steam 那层 —— 跟游戏本体并排的上一级，双击就能进商城服。</li>
+        <li><b>🔁 已经装错的会自动纠正</b>　不用卸载重装。管理器下一次对账就会把本体目录里多出来的那份启动商城.exe 收掉、把账本落点改到上一层，其余文件一个不动。</li>
+      </ul>
+      <p class="clsec">变更</p>
+      <ul class="clul">
+        <li><b>📝 安装提示写清了到底双击哪个 exe</b>　以前写「游戏根目录的启动商城.exe」，容易被理解成本体目录。现在写的是「Steam 目录 steamapps\common\SCUM 里的启动商城.exe」，并说明游戏本体在它下面一层，别放错层。</li>
+        <li><b>🛡 落点白名单只开一个口子</b>　整合包落点以前一律不许出游戏根。现在只放行唯一一种越界：../&lt;文件名&gt;.exe（一层上跳、只能是 exe），其余带 .. 的照旧拒绝 —— 别人打的包还是塞不进系统目录。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包</b>　只动了主进程逻辑和提示文案，外壳没换，老用户走增量更新，不用重下整包。</li>
+        <li><b>🔄 装完重启管理器</b>　界面和主进程都改了，装完把管理器关掉重开。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.2</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">商城装不全修好了 · 站点可选可改</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🧩 从推荐库装整合包只铺了一半</b>　商城这种整合包从库里装，最后只落了 Binaries 下三个文件 —— 游戏根目录的启动器和 Content\Paks 里的注入包都没装上，得自己手动拷。根因是带多个下载地址的条目会走「多文件」那条路，解压后只把 pak 摊平出来，别的文件连同目录层级一起丢了。现在解压完先看结构，是整合包就整包按原样铺。</li>
+      </ul>
+      <p class="clsec">变更</p>
+      <ul class="clul">
+        <li><b>🏪 商城站点可选了</b>　商城一共三个站，对应三个服。库里那张卡片现在是下拉：57891 / 57892 / 57893，也能自己填。装之前会先弹一句提醒，说清装哪个站就只能进那个服、启动得用游戏根目录的启动商城.exe（带 -nobattleye，开了 BattlEye 的服进不去）、游戏里按 ↑ 开关手机。</li>
+        <li><b>🔁 装好的商城能直接换站点</b>　以前换服得卸载重装。现在「我的 mod」里商城那条多了个站点下拉，选一下就把库里的 MallSite.txt 改掉、重新对账写进游戏，重启游戏生效。三个站地址长度一模一样，全量对账只比大小会以为没变，所以改的时候连游戏目录里那份一起改。</li>
+        <li><b>⚠️ 商城条目挂上「仅限对应商城服」</b>　装好的商城在列表里带这个角标，鼠标放上去能看到当前站点和启动方式，免得过几天忘了它只认一个服。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次还是增量包</b>　只动了程序逻辑和界面，外壳一个字节没换，老用户走增量更新，不用重下整包。</li>
+        <li><b>🔄 装完重启管理器</b>　界面和主进程都改了，装完把管理器关掉重开。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.1.1</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">整合包也能一键装了 · 商城进推荐库 · 下载走镜像</p>
+      <p class="clsec">变更</p>
+      <ul class="clul">
+        <li><b>🧩 支持「整合包」</b>　以前只认单个 pak，文件一律塞进 Content\Paks\~mods、还得带序号。像游戏内网页商城这种，要同时往 Binaries\Win64 放宿主程序、往 Content\Paks\~MeyroHttpProbe 放注入包、再往游戏根放一个启动器，完全装不了。现在这类包按「整合包」处理：按包里原有的目录结构铺到游戏目录，不加序号、不进 ~mods。</li>
+        <li><b>🏪 游戏内网页商城进推荐库</b>　商城这条直接在推荐库里，点一下装好，进游戏掏手机就能逛。地址默认指向 57893 服，装之前可以改成自己的站点，改完会写进 MallSite.txt；不改就用包里自带的。</li>
+        <li><b>📥 拖进来自己认</b>　不用管清单里怎么标：把这类 zip 拖进窗口，程序看结构就知道是整合包（有 Binaries\ 或者 Content\Paks\ 下非 ~mods 的独立目录），自动走整合包那条路。普通 pak 包带个 README 也不会被误认。</li>
+        <li><b>🧹 停用和卸载收得干净</b>　整合包铺出去的文件按它自己的账本撤，撤完顺手把空出来的专属目录收掉，不留一堆空文件夹。装之前如果那个位置已经有游戏原文件，会先备份一份，卸载时原样还原。</li>
+        <li><b>⚡ 下载先走加速镜像</b>　以前源站排第一，国内直连源站只有几十 KB/s，9 MB 的增量包能卡在 0% 不动。现在镜像优先、源站兜底。</li>
+        <li><b>⏱ 龟速自动换源</b>　15 秒还没下到 256 KB 就掐断换下一个源，不用手动重试。换源不降安全，落盘后照样校验 sha256。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包（约 9 MB）</b>　只动了程序逻辑和界面，外壳一个字节没变，老用户走增量更新，不用重下整包。</li>
+        <li><b>🔄 装完要重启游戏</b>　整合包铺的是游戏启动前就要加载的东西（宿主程序、注入 pak），装完或改完地址都得重启游戏才生效，热切换不认。</li>
+        <li><b>⚠️ 两个整合包不能抢同一个位置</b>　同一个落点已经归别的整合包了，后装的那个会直接拒绝并告诉你是被谁占了 —— 硬覆盖的结果是两个包都坏，卸载谁都会删掉对方的东西。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.9</span><span class="d">2026-12-17</span></div>
+      <p class="clog-t">mod 更新更顺手 · 一键全部更新</p>
+      <p class="clsec">变更</p>
+      <ul class="clul">
+        <li><b>🔄 更新按钮单独写成「更新」</b>　以前已经装了、但源站有新版本的 mod，按钮跟没装过的一样写「下载」，很容易看漏。现在这条单独显示「更新」，一眼就知道它该更了。</li>
+        <li><b>⚡ 一键全部更新</b>　推荐库标题栏多了「全部更新（N）」，有几条能更直接写在括号里。点一下挨个装，中间有一条失败不会挡住后面的，跑完告诉你成了几个、卡在哪一条。</li>
+        <li><b>🏷 「我的 mod」页也能看到新版</b>　已经装上的 mod 如果源站出了新版本，名字后面会挂个黄色「有新版」标签，鼠标放上去能看到新版号，操作栏直接给「更新」按钮，不用再切回推荐库找同一条。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是增量包（约 9 MB）</b>　只改了程序界面，外壳一个字节没动，老用户走增量更新，不用重下 116 MB 的整包。</li>
+        <li><b>🧩 更新时会先删旧版本</b>　点「更新」以后程序先把旧版本的目录清掉再装新包，不会出现新旧两个 pak 同时留在 mods 目录里互相打架。游戏开着的时候会拦住，先退游戏再更新。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.8</span><span class="d">2026-12-16</span></div>
+      <p class="clog-t">图标换新 · 内部整理</p>
+      <p class="clsec">变更</p>
+      <ul class="clul">
+        <li><b>🖼 图标换新</b>　桌面快捷方式、开始菜单、任务栏、窗口左上角、资源管理器里的图标一起换掉，跟小地图同一套设计。托盘图标补了高分屏版本，250% / 300% 缩放下不再发虚。</li>
+        <li><b>🔧 程序内部重新整理了一遍</b>　装 mod、启停、拖拽排加载顺序、推荐库、UE4SS 这些功能一个没动，界面和按钮位置也都没变，打开还是原来的样子。这次只是把跟另一个程序共用的那部分零件分开摆放，以后两边各改各的，不会互相拖累。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次是完整包（约 116 MB）</b>　图标是烧在 exe 外壳里的资源，增量包只换程序文件、换不掉外壳，所以只能走完整安装包。装的时候程序会先退出，装完自己开起来。</li>
+        <li><b>🧩 装 mod 认准这个程序</b>　小地图那边不再带 MOD 管理了，装 pak、排加载顺序、开 UE4SS 都在这里做。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.6</span><span class="d">2026-12-15</span></div>
+      <p class="clog-t">外壳版本提示修好了</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🧩 顶栏那条提示以前出不来</b>　1.0.5 加的「装一次完整包才更新」，主进程要用的两个函数压根没定义，一调就 ReferenceError，被静默吞掉 —— 装过增量包的机器一条提示都看不到。现在跟小地图共用同一份实现，打开就能看到 exe 到底旧不旧。</li>
+        <li><b>🔍 版本号比对更宽松</b>　exe 的 FileVersion 可能是 1.0.5.0，也可能带逗号或空格。现在统一只取 主.次.修 三段再比，不会因为多一位就判错。</li>
+      </ul>
+      <p class="clsec">说明</p>
+      <ul class="clul">
+        <li><b>📦 这次发的是完整包</b>　增量包只换 resources/app，换不掉 exe 外壳 —— 刚修好提示条就让大家看到一条「该换完整包了」的提示，不合适。所以直接发完整包，一次到位。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.5</span><span class="d">2026-12-15</span></div>
+      <p class="clog-t">MOD 下载走镜像 · 今日活跃修复</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>⬇️ 下载总失败（connect ETIMEDOUT）</b>　国内直连源站的下载经常二十多秒超时，报 connect ETIMEDOUT。现在默认先走加速镜像，源站只当最后的兜底，实测同一个文件 5.6 秒下完、sha256 一致。</li>
+        <li><b>⏱️ 连不上不再干等</b>　连接阶段单独加了 12 秒上限，一个源卡住就立刻换下一个，不用对着进度条等二十多秒才看到失败。</li>
+        <li><b>👥 今日活跃一直是「—」</b>　顶栏那个数字从 12 月 10 号起就没动过。签到用的公共服务器域名解析被污染了，连不上就静默重试，界面上什么也看不出来。现在换成跟在线人数同一台服务器，连不上自动换备用，8 秒握手没成功就切走。</li>
+      </ul>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🩺 外壳版本检测</b>　装过增量包的机器上，exe 还是旧版、桌面和任务栏图标还是旧的 —— 增量包只换程序文件，换不掉 exe 外壳。现在发现 exe 版本跟程序版本对不上，就在顶栏下面挂一条提示，写明「装一次完整包才更新」；点「知道了」关掉，同一个版本不再出现。</li>
+      </ul>
+      <p class="clsec">优化</p>
+      <ul class="clul">
+        <li><b>🛡️ 镜像抽风自动回源</b>　镜像下回来的文件 sha256 对不上会自动淘汰、换下一个候选，最后才用源站，不会因为镜像出问题就装进坏包。</li>
+        <li><b>🖼️ 图标去掉白底</b>　图标原来是白底压进去的，任务栏、桌面快捷方式外面一圈白框。现在把白底抠成透明，黑方块直接贴在任务栏和壁纸上，和小地图图标摆一起更整齐。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.4</span><span class="d">2026-12-15</span></div>
+      <p class="clog-t">换新图标 + 独立版最小化按钮修好</p>
+      <p class="clsec">优化</p>
+      <ul class="clul">
+        <li><b>🎨 新图标</b>　换成暗色玻璃底 + 琥珀六边形的 HUD 风格，和小地图新图标同一套材质配色，两个程序摆一起看得出是一家人。任务栏、托盘、窗口标题栏、开始菜单、桌面快捷方式全部同步。</li>
+        <li><b>🔍 小尺寸单独补偿</b>　16/24 两个尺寸单独收紧裁切 + 提亮，缩到任务栏大小六边形和琥珀描边还认得出，不会糊成黑块。</li>
+      </ul>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🪟 最小化按钮点了没反应</b>　MOD 窗口是无边框的，右上角那颗「─」原来只在带地图的主进程里注册过。独立版没有地图主进程，所以点了没反应——现在独立入口自己也注册一份，点一下就收到任务栏。</li>
+      </ul>
+      <p class="clsec">内部</p>
+      <ul class="clul">
+        <li><b>打包 + 出图</b>　assets/modmgr.ico 重打包多尺寸，modmgr32.png / modmgr256.png 由同一张母版出图（scripts/_mkicon_modmgr.py，改参数可重跑）；build/modmgr.yml 的 files 白名单补上三个图标文件，不会漏进包。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.3</span><span class="d">2026-12-13</span></div>
+      <p class="clog-t">增量更新：116 MB → 9 MB</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>⚡ 增量更新</b>　以前每次更新都要下 116 MB 整包重装，其实真正会变的只有程序里的 resources/app（11.5 MB），外面那层 Electron 壳和 dll 一个字节都没动。现在另发一个 9 MB 左右的增量包（大头是内置的 UE4SS 安装包，本来就压不动，为了保险每次还是带上），下完直接盖上去、自动重启，配置、MOD 清单、游戏路径全都不用重新弄。</li>
+        <li><b>🛡 校验 + 回滚</b>　增量包下完先对 sha256，解压后再核对包里的版本号；覆盖前只备份要被替换的文件，任何一个文件没盖上就整套还原成旧版，绝不留半新半旧的程序。断电 / 强杀装到一半，下次启动会自动铺回旧文件。</li>
+      </ul>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>下不动自动退回整包</b>　镜像挂了、校验不过、覆盖失败都不再卡在「正在更新」——自动改下完整安装包，路还是通的。</li>
+      </ul>
+      <p class="clsec">内部</p>
+      <ul class="clul">
+        <li><b>打包 + 发版链</b>　build_modmgr.js 打完安装包顺手压 resources/app 出 patch zip 并算 sha256；gh_mod_release.js 一次能传安装包 + 增量包两个文件。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.2</span><span class="d">2026-12-13</span></div>
+      <p class="clog-t">UE4SS 模组 + 三段分类</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🧩 UE4SS 模组管理</b>　UE4SS 页签里列出你自己装的模组：名字、类型（Lua / C++）、大小、文件数，每行能启用 / 停用、打开目录、删除（删前先备份）。UE4SS 自带的 4 个不列、不能停也不能删。</li>
+        <li><b>📦 装模组</b>　「安装模组…」选 zip、「选文件夹…」选目录，也可以把 zip 或文件夹直接拖到 UE4SS 页。自动解压到 ue4ss\\Mods\\&lt;模组名&gt;\\ 并在 mods.json / mods.txt 里登记成启用——光丢文件夹 UE4SS 是不加载的，这一步替你做掉。</li>
+        <li><b>🗂 MOD 三段分类</b>　「我的 mod」按装在哪一端分成「只需玩家装 / 玩家和服务器都装 / 只需服务器装」，点行内小标签切换，折叠状态会记住。标成只服务器的不再往客户端 ~mods 铺文件。</li>
+        <li><b>📤 导出服务器清单</b>　把双端 + 只服务器且启用中的 pak 复制到 server-mods 文件夹，附一份 README，直接发给服主。</li>
+      </ul>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>UE4SS 半装残骸</b>　卸载被打断、只剩 UE4SS.dll 没代理时，以前会被当成「别人装的」把安装按钮藏起来；现在判「安装不完整 · 待重装」，可以直接重装。</li>
+        <li><b>卸载不再假报成功</b>　删不掉的文件以前被吞掉照样返回成功，现在把失败项一起报出来。</li>
+        <li><b>源码版版本号</b>　源码直跑时顶上显示 v45.x（Electron 自己的版本），现在读 build/modmgr-version.json。</li>
+      </ul>
+      <p class="clsec">内部</p>
+      <ul class="clul">
+        <li><b>跟主程序同步</b>　直接复用 main/lib/ue4ss.js 的模组函数、main/lib/mods.js 的分段逻辑，小地图和独立版行为一致。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.1</span><span class="d">2026-12-09</span></div>
+      <p class="clog-t">今日活跃</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>👥 顶栏「今日活跃」</b>　右上角多一行数字：今天有多少台设备打开过本工具，同一台只算一次，关掉再开不重复计。</li>
+        <li><b>📊 跟小地图共用一套统计</b>　两边同时开着也只算一台，不用两边相加；过了零点自动归零重算。</li>
+      </ul>
+      <p class="clsec">内部</p>
+      <ul class="clul">
+        <li><b>零服务器</b>　借公共 MQTT broker 的 retained 消息当签到板：每台设备打开就把自己钉在 smm4/alive/&lt;日期&gt;/&lt;随机id&gt;，订阅当天前缀去重就是活跃数；连不上就显示「—」，不弹提示、不影响装 mod。</li>
+        <li><b>状态单独存</b>　alive.json 只记 {id,last}，不碰 config.json；每天首次启动清掉自己前一天的 retained，broker 上不堆积。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.0.0</span><span class="d">2026-12-08</span></div>
+      <p class="clog-t">MOD 管理器独立成软件</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🎛 独立程序「SCUM MOD 管理器」</b>　把装 mod 那一块整个抽出来：装 pak、装 UE4SS、看推荐库、回滚备份，只管这一件事。不想开地图的时候也能用；地图里的 MOD 管理器照旧在，两边同一套代码、同一份清单。</li>
+        <li><b>🔒 两头不会同时改清单</b>　谁开着管理器谁拿 .mods.lock，另一边打开会提示先关掉；程序崩了留下的锁按进程号自动失效，不会卡死。</li>
+        <li><b>🔄 独立版有自己的更新</b>　清单走 update-modmgr.json，包放 modmgr-vX.Y.Z tag，只做整包；下过的包复用，装不起来就把包标记掉、不再反复重试。</li>
+      </ul>
+      <p class="clsec">优化</p>
+      <ul class="clul">
+        <li><b>📄 两处多了下载入口</b>　MOD 专区站顶上加了下载卡，小地图下载页「装 mod」那节也补了一句指过去。</li>
+        <li><b>🧹 装完不留安装包</b>　跟小地图一套做法，程序第一次启动就把下载的安装包删掉，不用自己去下载目录清。</li>
+      </ul>
+      <p class="clsec">内部</p>
+      <ul class="clul">
+        <li><b>同库双构建</b>　build/modmgr.yml + scripts/build_modmgr.js，打包时临时改 package.json 再 finally 恢复。</li>
+        <li><b>代码拆分</b>　main.js 里 MOD 那 1300 行搬进 main/ipc-mods.js（工厂函数 + 依赖注入，cfg 走 getter）；新增 main/edition.js 认版本、main-modmgr.js 独立入口、main/lib/updater.js 整包更新器。</li>
+        <li><b>数据目录共享</b>　独立版也 setName(&#39;ScumMiniMap&#39;)，清单、备份、config.json 全在 %APPDATA%\ScumMiniMap，装过的东西两边都认。</li>
+      </ul>
+    </article>
+    </div></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <p><b>SCUM MOD 专区</b> · 韩老魔 SCUM 工坊</p>
+      <p><a href="/scum-minimap/">小地图工具</a> · <a href="/scum-5789/">5789 服务器</a> · <a href="../">全部 MOD</a></p>
+    </div>
+    <p class="fine">MOD 由原作者制作，本站只做整理、转载与安装说明；每条 MOD 的授权与来源见对应页面。装 MOD 前请备份存档，官服与带反作弊的服务器可能禁用 MOD，使用风险自行承担。</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var D=function(x){try{return atob(x)}catch(e){return ''}};
+  var HOST=D('aHR0cHM6Ly9naXRodWIuY29t');
+  var MIRRORS=[D('aHR0cHM6Ly9naC1wcm94eS5jb20v'),D('aHR0cHM6Ly9naHByb3h5Lm5ldC8=')];
+  var mIdx=0;
+  try{mIdx=parseInt(localStorage.getItem('mm_mirror')||'0',10)||0}catch(e){}
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},1600);
+  }
+  document.addEventListener('click',function(ev){
+    var dl=ev.target.closest('[data-dl]');
+    if(dl){
+      ev.preventDefault();
+      var p=D(dl.getAttribute('data-dl'));
+      if(!p){toast('下载地址解析失败，刷新页面再试');return;}
+      var mode=dl.getAttribute('data-dl-mode');
+      var url=(mode==='direct')?HOST+p:MIRRORS[mIdx%MIRRORS.length]+HOST+p;
+      window.location.href=url;
+      return;
+    }
+    var cp=ev.target.closest('[data-copy]');
+    if(cp){
+      ev.preventDefault();
+      var txt=cp.getAttribute('data-copy');
+      function done(){toast('已复制：'+txt);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()});}
+      else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动选中');}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+  window.__mmToast=toast;
+
+  /* v3: 顶栏滚动收缩 + 阅读进度条 */
+  var bar=document.querySelector('.topbar'),prog=bar&&bar.querySelector('.gprog');
+  if(bar){
+    var tick=function(){
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      bar.classList.toggle('scrolled',y>8);
+      if(prog){var h=document.documentElement.scrollHeight-window.innerHeight;
+        prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%';}
+    };
+    tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  }
+  /* v3: 卡片聚光跟随指针 */
+  if(matchMedia('(hover:hover)').matches){
+    document.addEventListener('pointermove',function(e){
+      var c=e.target.closest&&e.target.closest('.card,.mgr .box');
+      if(!c)return;
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
