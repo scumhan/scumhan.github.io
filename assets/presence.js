@@ -134,23 +134,22 @@
     }
   }
 
-  /* 同源快照兜底：实时源慢或被墙时，先用上一次采到的数据把曲线画出来 */
+  /* 同源快照兜底：只补曲线，不写数字。
+     数字一律等主源（OSS）或它的备份源给，免得 GitHub 快照的旧数字把页面带偏 */
   function loadLocalFallback() {
     try {
       fetch('data/presence.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          if (!d) return;
+          if (!d || !d.days) return;
           var box = document.getElementById('liveSpark');
-          if (box && box.getAttribute('data-drawn')) return;
-          var bak = lastUpdated;
-          apply(d);
-          lastUpdated = bak;
+          if (!box || box.getAttribute('data-drawn')) return;
+          draw(d.days);
         })
         .catch(function () {});
     } catch (e) {}
   }
-  loadLocalFallback();
+  setTimeout(loadLocalFallback, 1500);
   load();
   setInterval(function () { load(0); }, RELOAD);
   setInterval(stamp, 60000);

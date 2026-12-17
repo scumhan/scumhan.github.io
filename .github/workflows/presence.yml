@@ -2,10 +2,11 @@ name: presence
 
 on:
   # 2026-12-17：在线数据已改由 ECS 常驻采样器每分钟直写 OSS（stats/presence.json），
-  # 网页主源读 OSS。这个工作流降级为「每 2 小时一次兜底快照」，
-  # 只在 ECS 挂掉时给 /data/presence.json 留一份备用数据，不再抢占 Pages 部署队列。
+  # 网页主源读 OSS。这个工作流降级成「镜像 + 兜底」：
+  #   1. 每 30 分钟把 OSS 主源的最新快照拉到 data/presence.json（口径与主源完全一致）
+  #   2. 拉不到（ECS 挂了 / OSS 被墙）才自己采一份，保证网页永远有数可显示
   schedule:
-    - cron: "5 */2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +32,23 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 采集在线心跳
+      - name: 从 ECS 主源镜像最新快照
+        id: mirror
+        run: |
+          if curl -sf --max-time 25 https://hanlaomo-dl.oss-cn-hangzhou.aliyuncs.com/stats/presence.json -o /tmp/p.json; then
+            if python3 -c "import json,sys;d=json.load(open('/tmp/p.json'));sys.exit(0 if d.get('days') and isinstance(d.get('now'),int) else 1)"; then
+              cp /tmp/p.json data/presence.json
+              python3 -c "import json;d=json.load(open('data/presence.json'));print('镜像成功',d['updated'],'now',d['now'],'devices',d['devices'])"
+              echo "mirrored=1" >> $GITHUB_OUTPUT
+            else
+              echo "主源内容异常，改走本地采集"
+            fi
+          else
+            echo "主源不可达，改走本地采集"
+          fi
+
+      - name: 本地采集兜底
+        if: steps.mirror.outputs.mirrored != '1'
         run: node tools/collect.js
 
       - name: 提交数据
