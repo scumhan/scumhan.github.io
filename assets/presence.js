@@ -1,12 +1,16 @@
 /* 小地图在线数据：/assets/presence.js
- * 数据：/data/presence.json（GitHub Actions 采样，实际约每小时一次，GitHub 定时任务会限流）
+ * 主数据：ECS 常驻采样器每分钟写 OSS stats/presence.json（口径与客户端心跳完全一致）
+ * 兜底：GitHub Actions 快照 /data/presence.json，主源连续失败时自动切换
  * 实时：直连公共 MQTT 订阅心跳主题，40 秒后以实时数为准
  * 用法：页面上放 [data-live="now|peak|devices|updated"]，曲线容器 id="liveSpark"
  */
 (function () {
   'use strict';
   var HOST = 'scumhan.github.io';
-  var DATA = location.hostname === HOST ? '/data/presence.json' : 'https://' + HOST + '/data/presence.json';
+  var DATA = 'https://hanlaomo-dl.oss-cn-hangzhou.aliyuncs.com/stats/presence.json';
+  var DATA_BAK = location.hostname === HOST ? '/data/presence.json' : 'https://' + HOST + '/data/presence.json';
+  var srcIdx = 0;
+  function curSrc() { return srcIdx === 0 ? DATA : DATA_BAK; }
   var WS = 'wss://broker.emqx.io:8084/mqtt';
   var TOPIC = 'smm2/presence/v1';
   var TTL = 95000;      // 心跳 30 秒一次，95 秒没声算离线
