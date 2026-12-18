@@ -12,16 +12,16 @@
 <meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
 <meta property="og:title" content="红外线枪灯MOD — SCUM MOD 下载与安装说明">
 <meta property="og:description" content="红外线枪灯MOD（韩老魔）：把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降 附安装步骤、文件校验与来源说明。">
-<meta property="og:image" content="../../og.png">
+<meta property="og:image" content="https://scumhan.github.io/scum-minimap/mods/img/ir-flashlight.webp">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="红外线枪灯MOD — SCUM MOD 下载与安装说明">
 <meta name="twitter:description" content="红外线枪灯MOD（韩老魔）：把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降 附安装步骤、文件校验与来源说明。">
-<meta name="twitter:image" content="../../og.png">
+<meta name="twitter:image" content="https://scumhan.github.io/scum-minimap/mods/img/ir-flashlight.webp">
 <link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/ir-flashlight/">
 <meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/ir-flashlight/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"红外线枪灯MOD","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.1","fileSize":"3.5MB","author":{"@type":"Person","name":"韩老魔"},"description":"把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降到 3.5 MB，装法和外观都没变，旧的包删掉换新的就行。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"红外线枪灯MOD","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.1","fileSize":"3.5MB","author":{"@type":"Person","name":"韩老魔"},"description":"把简易枪灯改成红外激光，红色激光点加光束，指哪打哪。只玩家端装就生效，服务器不用装；别人看你还是普通手电筒，只有自己能看到红外。v1.0.1 重新打包压缩，包体从 4.5 MB 降到 3.5 MB，装法和外观都没变，旧的包删掉换新的就行。","image":["https://scumhan.github.io/scum-minimap/mods/img/ir-flashlight.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
 <style>
 :root{--bg:#0e0c0a;--bg2:#14110d;--panel:#1a1613;--panel2:#221d18;--line:rgba(254,159,2,.15);--line2:rgba(255,255,255,.07);--fg:#f7ead6;--fg2:#c3b096;--fg3:#8c7d68;--ac:#fe9f02;--ac-l:#ffb733;--ac-d:#cc851b;--ac2:#ff6a2c;--t1:#ffd166;--r:14px;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace}
 *{box-sizing:border-box}
@@ -85,6 +85,19 @@ h2{margin:0 0 8px;font-size:clamp(21px,3vw,27px);font-weight:780;letter-spacing:
 .card-cover .ico{font-size:52px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));position:relative;z-index:1}
 .card-cover .icoimg{height:104px;width:auto;max-width:74%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
 .card-cover .vtag{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--hue);background:rgba(0,0,0,.55);border:1px solid var(--hue-line);border-radius:6px;padding:2px 8px}
+.card-cover .icoimg.cover{position:absolute;inset:0;z-index:0;height:100%;width:100%;max-width:100%;object-fit:cover;object-position:center;filter:none}
+.card:hover .card-cover .icoimg.cover{transform:scale(1.03)}
+/* detail gallery (ATLAS screenshots) */
+.mod-gallery{margin:6px 0 28px;position:relative;z-index:1}
+.mg-stage{position:relative;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#0b0906;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mg-stage .mg-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0906}
+.mg-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 12px;font-size:12.5px;color:#f2e4cd;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));pointer-events:none}
+.mg-cap:empty{display:none}
+.mg-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.mg-th{flex:0 0 auto;width:154px;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#0b0906;cursor:pointer;opacity:.55;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.mg-th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.mg-th:hover{opacity:.85}
+.mg-th.on{opacity:1;border-color:var(--hue,#fe9f02);box-shadow:0 0 0 1px var(--hue,#fe9f02)}
 /* 详情页大图：只有配了 img 的 MOD 才出这块 */
 .mod-hero{position:relative;margin:6px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:radial-gradient(700px 300px at 50% 0%,var(--hue-soft,#fe9f0222),transparent 72%),linear-gradient(160deg,#1a1409,#0b0906);display:grid;place-items:center;padding:30px 16px}
 .mod-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(320px 200px at 50% 50%,#000,transparent);pointer-events:none}
@@ -213,7 +226,7 @@ footer p{margin:0}footer b{color:var(--fg2);font-weight:600}
 footer .fine{margin-top:14px;font-size:11.5px;max-width:780px;line-height:1.75}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:99;background:#2b1e0a;border:1px solid var(--line);color:var(--ac-l);font-size:13px;padding:9px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}}
+@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}.mod-gallery{margin-bottom:22px}.mg-th{width:116px}}
 @media(max-width:620px){header.hero{padding:38px 0 18px}section{padding:36px 0}.topbar .wrap{gap:10px}.tnav a{padding:6px 8px}.grid{grid-template-columns:1fr}.dlrow .btn{flex:1 1 100%}.cmdtable th:nth-child(3),.cmdtable td:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{body{background:#fff;color:#111}body::before,body::after,.topbar,.toast{display:none!important}.card,.info,.dlbox,.note-card,.faq details,.cmdtable{border:1px solid #ccc;background:#fff}.btn{border:1px solid #999;background:#fff!important;color:#111!important;box-shadow:none}a{color:#111;text-decoration:underline}}
@@ -343,7 +356,11 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
   <a href="../">MOD 专区</a><s>/</s><a href="../../">小地图下载</a><s>/</s><span>红外线枪灯MOD</span>
 </nav>
 <div class="wrap">
-  <figure class="mod-hero" style="--hue:#ff3b30;--hue-soft:#ff3b3022"><img src="../img/ir-flashlight.webp" alt="红外线枪灯MOD"></figure>
+  <figure class="mod-gallery" style="--hue:#ff3b30;--hue-soft:#ff3b3022">
+  <div class="mg-stage"><img class="mg-img" id="mgImg" src="../img/ir-flashlight.webp" alt="红外线枪灯MOD - "><span class="mg-cap" id="mgCap"></span></div>
+  
+</figure>
+
   
   <div class="detail">
     <div>
@@ -429,7 +446,7 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
 <a class="rel" href="../obsidian-gt/"><img class="relico" src="../img/obsidian-gt.webp" alt="" aria-hidden="true"><span><b>黑曜GT载具MOD</b><span>v1.0.0 · 49 MB</span></span></a>
 <a class="rel" href="../akm-neonpulse/"><img class="relico" src="../img/akm-neonpulse.webp" alt="" aria-hidden="true"><span><b>AKM 霓虹脉冲皮肤MOD</b><span>v1.0.2 · 3.1 MB</span></span></a>
 <a class="rel" href="../infinite-weight/"><span class="relico" aria-hidden="true">🏋️</span><span><b>无限负重MOD</b><span>v1.0.0 · 49.2 KB</span></span></a>
-<a class="rel" href="../minimap-dlw/"><span class="relico" aria-hidden="true">🗺️</span><span><b>「ATLAS」小地图 MOD</b><span>v1.0.3 · 9.2 MB</span></span></a>
+<a class="rel" href="../minimap-dlw/"><img class="relico cover" src="../img/minimap-dlw.webp" alt="" aria-hidden="true"><span><b>「ATLAS」小地图 MOD</b><span>v1.0.3 · 9.2 MB</span></span></a>
 <a class="rel" href="../horse-mount/"><span class="relico" aria-hidden="true">🐎</span><span><b>动物坐骑MOD</b><span>v1.0.0 · 62 MB</span></span></a>
 <a class="rel" href="../superbackpacks/"><span class="relico" aria-hidden="true">🎒</span><span><b>千格背包MOD</b><span>v1.0.0 · 226 KB</span></span></a>
 <a class="rel" href="../backpack-combo/"><span class="relico" aria-hidden="true">📦</span><span><b>背包嵌套+紧凑物品-MOD</b><span>v1.0.0 · 5.1 MB</span></span></a>

@@ -85,6 +85,19 @@ h2{margin:0 0 8px;font-size:clamp(21px,3vw,27px);font-weight:780;letter-spacing:
 .card-cover .ico{font-size:52px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));position:relative;z-index:1}
 .card-cover .icoimg{height:104px;width:auto;max-width:74%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
 .card-cover .vtag{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--hue);background:rgba(0,0,0,.55);border:1px solid var(--hue-line);border-radius:6px;padding:2px 8px}
+.card-cover .icoimg.cover{position:absolute;inset:0;z-index:0;height:100%;width:100%;max-width:100%;object-fit:cover;object-position:center;filter:none}
+.card:hover .card-cover .icoimg.cover{transform:scale(1.03)}
+/* detail gallery (ATLAS screenshots) */
+.mod-gallery{margin:6px 0 28px;position:relative;z-index:1}
+.mg-stage{position:relative;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#0b0906;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mg-stage .mg-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0906}
+.mg-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 12px;font-size:12.5px;color:#f2e4cd;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));pointer-events:none}
+.mg-cap:empty{display:none}
+.mg-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.mg-th{flex:0 0 auto;width:154px;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#0b0906;cursor:pointer;opacity:.55;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.mg-th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.mg-th:hover{opacity:.85}
+.mg-th.on{opacity:1;border-color:var(--hue,#fe9f02);box-shadow:0 0 0 1px var(--hue,#fe9f02)}
 /* 详情页大图：只有配了 img 的 MOD 才出这块 */
 .mod-hero{position:relative;margin:6px 0 28px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:radial-gradient(700px 300px at 50% 0%,var(--hue-soft,#fe9f0222),transparent 72%),linear-gradient(160deg,#1a1409,#0b0906);display:grid;place-items:center;padding:30px 16px}
 .mod-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(320px 200px at 50% 50%,#000,transparent);pointer-events:none}
@@ -213,7 +226,7 @@ footer p{margin:0}footer b{color:var(--fg2);font-weight:600}
 footer .fine{margin-top:14px;font-size:11.5px;max-width:780px;line-height:1.75}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:99;background:#2b1e0a;border:1px solid var(--line);color:var(--ac-l);font-size:13px;padding:9px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}}
+@media(max-width:860px){.detail{grid-template-columns:1fr;gap:26px}.card-cover{aspect-ratio:16/6}.mod-hero{padding:20px 12px;margin-bottom:22px}.mod-hero img{height:190px}.mod-gallery{margin-bottom:22px}.mg-th{width:116px}}
 @media(max-width:620px){header.hero{padding:38px 0 18px}section{padding:36px 0}.topbar .wrap{gap:10px}.tnav a{padding:6px 8px}.grid{grid-template-columns:1fr}.dlrow .btn{flex:1 1 100%}.cmdtable th:nth-child(3),.cmdtable td:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{body{background:#fff;color:#111}body::before,body::after,.topbar,.toast{display:none!important}.card,.info,.dlbox,.note-card,.faq details,.cmdtable{border:1px solid #ccc;background:#fff}.btn{border:1px solid #999;background:#fff!important;color:#111!important;box-shadow:none}a{color:#111;text-decoration:underline}}
@@ -429,7 +442,7 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
 <a class="rel" href="../akm-neonpulse/"><img class="relico" src="../img/akm-neonpulse.webp" alt="" aria-hidden="true"><span><b>AKM 霓虹脉冲皮肤MOD</b><span>v1.0.2 · 3.1 MB</span></span></a>
 <a class="rel" href="../ir-flashlight/"><img class="relico" src="../img/ir-flashlight.webp" alt="" aria-hidden="true"><span><b>红外线枪灯MOD</b><span>v1.0.1 · 3.5 MB</span></span></a>
 <a class="rel" href="../infinite-weight/"><span class="relico" aria-hidden="true">🏋️</span><span><b>无限负重MOD</b><span>v1.0.0 · 49.2 KB</span></span></a>
-<a class="rel" href="../minimap-dlw/"><span class="relico" aria-hidden="true">🗺️</span><span><b>「ATLAS」小地图 MOD</b><span>v1.0.3 · 9.2 MB</span></span></a>
+<a class="rel" href="../minimap-dlw/"><img class="relico cover" src="../img/minimap-dlw.webp" alt="" aria-hidden="true"><span><b>「ATLAS」小地图 MOD</b><span>v1.0.3 · 9.2 MB</span></span></a>
 <a class="rel" href="../horse-mount/"><span class="relico" aria-hidden="true">🐎</span><span><b>动物坐骑MOD</b><span>v1.0.0 · 62 MB</span></span></a>
 <a class="rel" href="../superbackpacks/"><span class="relico" aria-hidden="true">🎒</span><span><b>千格背包MOD</b><span>v1.0.0 · 226 KB</span></span></a>
 <a class="rel" href="../meyro-mall/"><img class="relico" src="../img/meyro-mall.webp" alt="" aria-hidden="true"><span><b>游戏内网页商城（Meyro Mall）</b><span>v2.0.0 · 1.2 MB</span></span></a>
