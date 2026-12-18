@@ -80,6 +80,9 @@ h2{margin:0 0 8px;font-size:clamp(21px,3vw,27px);font-weight:780;letter-spacing:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;transition:border-color .16s ease,transform .16s ease,background .16s ease}
 .card:hover{border-color:rgba(254,159,2,.35);background:var(--panel2);transform:translateY(-2px)}
+/* 2026-12-19：卡片/空态是 display:flex，作者样式会盖掉 UA 的 [hidden]{display:none}，
+   筛选和搜索设了 hidden 也不隐藏。这里补一条兜底，筛选才真的生效 */
+.card[hidden],.empty[hidden]{display:none!important}
 .card-cover{position:relative;aspect-ratio:16/7;display:grid;place-items:center;background:radial-gradient(420px 220px at 30% 20%,var(--hue-soft),transparent 70%),linear-gradient(150deg,#1a1409,#0d0a06);border-bottom:1px solid var(--line2);overflow:hidden}
 .card-cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(200px 120px at 50% 50%,#000,transparent)}
 .card-cover .ico{font-size:52px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));position:relative;z-index:1}
@@ -485,7 +488,9 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
       /* 2026-12-18：清单地址可能是 OSS 这类完整外链，也可能还是老的相对路径。
          完整外链直接用（代码托管站的完整地址仍可套镜像），相对路径沿用老的 HOST 拼接。
          站点自检不许页面出现明文托管站域名，所以域名走 base64 比对。 */
-      var abs=/^https?:///i.test(p);
+      /* 2026-12-19：这段在模板字符串里，反斜杠转义斜杠会被吞成单个斜杠，
+         正则变成 /^https?:/ 恒为真。改用 [/][/] 写法，生成到页面上也是完整正则 */
+      var abs=/^https?:[/][/]/.test(p);
       var gh=abs&&p.toLowerCase().indexOf(D('Z2l0aHViLmNvbQ=='))>=0;
       var url=abs?((gh&&mode!=='direct')?MIRRORS[mIdx%MIRRORS.length]+p:p):((mode==='direct')?HOST+p:MIRRORS[mIdx%MIRRORS.length]+HOST+p);
       window.location.href=url;
