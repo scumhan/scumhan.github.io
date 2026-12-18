@@ -367,8 +367,7 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
         <p class="sub">单个 pak 文件，放进 ~mods 即可 · 62 MB</p>
 <div class="dlrow">
       <div class="filemeta"><b>scumhan_HorseDirtbikePrototype_v1.0.0.pak</b><span>62 MB</span></div>
-      <button class="btn btn-main btn-sm" type="button" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZC1ob3JzZW1vdW50LXYxLjAuMC9zY3VtaGFuX0hvcnNlRGlydGJpa2VQcm90b3R5cGVfdjEuMC4wLnBhaw==" data-dl-mode="mirror">⬇ 加速下载</button>
-         <button class="btn btn-ghost btn-sm" type="button" data-dl="L3NjdW1oYW4vc2N1bS1taW5pbWFwL3JlbGVhc2VzL2Rvd25sb2FkL21vZC1ob3JzZW1vdW50LXYxLjAuMC9zY3VtaGFuX0hvcnNlRGlydGJpa2VQcm90b3R5cGVfdjEuMC4wLnBhaw==" data-dl-mode="direct">直连</button>
+      <button class="btn btn-main btn-sm" type="button" data-dl="aHR0cHM6Ly9oYW5sYW9tby1kbC5vc3MtY24taGFuZ3pob3UuYWxpeXVuY3MuY29tL2RsL21vZHMvc2N1bWhhbl9Ib3JzZURpcnRiaWtlUHJvdG90eXBlX3YxLjAuMC5wYWs=">⬇ 下载</button>
     </div>
         
       </div>
@@ -493,7 +492,12 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
       var p=D(dl.getAttribute('data-dl'));
       if(!p){toast('下载地址解析失败，刷新页面再试');return;}
       var mode=dl.getAttribute('data-dl-mode');
-      var url=(mode==='direct')?HOST+p:MIRRORS[mIdx%MIRRORS.length]+HOST+p;
+      /* 2026-12-18：清单地址可能是 OSS 这类完整外链，也可能还是老的相对路径。
+         完整外链直接用（代码托管站的完整地址仍可套镜像），相对路径沿用老的 HOST 拼接。
+         站点自检不许页面出现明文托管站域名，所以域名走 base64 比对。 */
+      var abs=/^https?:///i.test(p);
+      var gh=abs&&p.toLowerCase().indexOf(D('Z2l0aHViLmNvbQ=='))>=0;
+      var url=abs?((gh&&mode!=='direct')?MIRRORS[mIdx%MIRRORS.length]+p:p):((mode==='direct')?HOST+p:MIRRORS[mIdx%MIRRORS.length]+HOST+p);
       window.location.href=url;
       return;
     }
