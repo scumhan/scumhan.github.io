@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCUM MOD 管理器 · 更新日志</title>
-<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.2。日志跟小地图工具的更新分开记。">
+<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../modmgr256.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
 <meta property="og:title" content="SCUM MOD 管理器 · 更新日志">
-<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.2。日志跟小地图工具的更新分开记。">
+<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
 <meta property="og:image" content="../../og.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SCUM MOD 管理器 · 更新日志">
-<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.2。日志跟小地图工具的更新分开记。">
+<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
 <meta name="twitter:image" content="../../og.png">
 <link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/modmgr/">
 <meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/modmgr/">
@@ -366,12 +366,12 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
     <div class="box">
       <div class="ico" aria-hidden="true">🎛️</div>
       <div class="txt">
-        <h2>当前版本 <span class="v">v1.2.2</span></h2>
+        <h2>当前版本 <span class="v">v1.2.3</span></h2>
         <p>装 pak、装 UE4SS、看推荐库、回滚备份，小地图不再带 MOD 管理，装 mod 认准这个；以前装的不用重装。</p>
         <p>约 116 MB · Windows 10 / 11 · 装完自动删安装包</p>
       </div>
       <div class="act">
-        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby1kbC5vc3MtY24taGFuZ3pob3UuYWxpeXVuY3MuY29tL2RsL1NDVU0tTW9kTWFuYWdlci0xLjIuMi1zZXR1cC5leGU=">下载安装包</a>
+        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby1kbC5vc3MtY24taGFuZ3pob3UuYWxpeXVuY3MuY29tL2RsL1NDVU0tTW9kTWFuYWdlci0xLjIuMy1zZXR1cC5leGU=">下载安装包</a>
         <a class="btn btn-ghost btn-sm" href="../">全部 MOD</a>
       </div>
     </div>
@@ -381,7 +381,23 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
   <section id="log">
     <div class="wrap"><div class="clwrap">
     <article class="clog">
-      <div class="clog-h"><span class="v">v1.2.2</span><span class="new">最新</span><span class="d">2026-12-18</span></div>
+      <div class="clog-h"><span class="v">v1.2.3</span><span class="new">最新</span><span class="d">2026-12-23</span></div>
+      <p class="clog-t">卸载 / 一键关闭，关得干净</p>
+      <p class="clsec">修复</p>
+      <ul class="clul">
+        <li><b>🧹 卸载 pak 后 ~mods 里不再留孤儿</b>　以前点卸载是「先删清单条目、再对账」，条目一删它的文件就没人认领，~mods 里那个 pak 一个都不会删。现在统一先停用 + 对账撤文件，再删记录。</li>
+        <li><b>📦 整合包账本丢了也能卸干净</b>　targets 为空（旧版本装的、清单重写过、换过游戏目录）时，按 files[].dest 反推落点补回来，只认「盘上和库里大小一致」的文件，不瞎删。</li>
+        <li><b>🔒 找不到游戏目录时不再抹掉账本</b>　以前停用一次就把整合包的 targets 清空，之后再也撤不掉。现在没根就什么都不动，账本原样留着。</li>
+      </ul>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>🧰 一键关闭：清单外的 pak 收进隔离区</b>　~mods 和 LogicMods 里不归管理器管的 pak 不再原地不动。一键关闭时移到隔离区，底栏「隔离区」能列出来、一键放回原位，不硬删。</li>
+        <li><b>🔌 一键关闭：UE4SS 的 Lua mod 开关一起归零</b>　以前只把 dwmapi.dll 改名，Lua mod 的开关还开着，下次为某个 mod 重开 UE4SS 就全跟着回来。现在一并关掉，内置 Keybinds 保留。</li>
+        <li><b>🔢 关完告诉你真实数字</b>　「已关闭 N 个，撤掉 X 个文件，Y 个收进隔离区，还剩 K 个没动」，不再只说关了几条。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.2.2</span><span class="d">2026-12-18</span></div>
       <p class="clog-t">5789 服务器适配</p>
       <p class="clsec">新增</p>
       <ul class="clul">
