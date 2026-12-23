@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCUM MOD 管理器 · 更新日志</title>
-<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
+<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../modmgr256.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
 <meta property="og:title" content="SCUM MOD 管理器 · 更新日志">
-<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
+<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
 <meta property="og:image" content="../../og.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SCUM MOD 管理器 · 更新日志">
-<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.3。日志跟小地图工具的更新分开记。">
+<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
 <meta name="twitter:image" content="../../og.png">
 <link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/modmgr/">
 <meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/modmgr/">
@@ -366,12 +366,12 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
     <div class="box">
       <div class="ico" aria-hidden="true">🎛️</div>
       <div class="txt">
-        <h2>当前版本 <span class="v">v1.2.3</span></h2>
+        <h2>当前版本 <span class="v">v1.2.4</span></h2>
         <p>装 pak、装 UE4SS、看推荐库、回滚备份，小地图不再带 MOD 管理，装 mod 认准这个；以前装的不用重装。</p>
         <p>约 116 MB · Windows 10 / 11 · 装完自动删安装包</p>
       </div>
       <div class="act">
-        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby1kbC5vc3MtY24taGFuZ3pob3UuYWxpeXVuY3MuY29tL2RsL1NDVU0tTW9kTWFuYWdlci0xLjIuMy1zZXR1cC5leGU=">下载安装包</a>
+        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby1kbC5vc3MtY24taGFuZ3pob3UuYWxpeXVuY3MuY29tL2RsL1NDVU0tTW9kTWFuYWdlci0xLjIuNC1zZXR1cC5leGU=">下载安装包</a>
         <a class="btn btn-ghost btn-sm" href="../">全部 MOD</a>
       </div>
     </div>
@@ -381,7 +381,20 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
   <section id="log">
     <div class="wrap"><div class="clwrap">
     <article class="clog">
-      <div class="clog-h"><span class="v">v1.2.3</span><span class="new">最新</span><span class="d">2026-12-23</span></div>
+      <div class="clog-h"><span class="v">v1.2.4</span><span class="new">最新</span><span class="d">2026-12-23</span></div>
+      <p class="clog-t">服务端和玩家端分开装</p>
+      <p class="clsec">新增</p>
+      <ul class="clul">
+        <li><b>🧩 同一个 mod 可以单独配服务端文件</b>　有的 mod 服务端和玩家端装的不是同一个包（商城、玩法类常见）。「我的 mod」每行多了「服务端同包」角标，点开可以选文件或文件夹单独配一套；配好后角标变紫并显示文件数。玩家端照旧铺自己那套，服务端文件不进 ~mods。</li>
+        <li><b>📤 导出服务器清单用服务端那份</b>　配了两套的，导出 server-mods 时只拿服务端文件，README 里标「两端不同版本」，不会把服务端包混发给玩家。</li>
+      </ul>
+      <p class="clsec">改进</p>
+      <ul class="clul">
+        <li><b>🛡 没配的 mod 一点不变</b>　绝大多数 mod 两端同一套，不配服务端文件就还是老行为，导出照旧用玩家端那份；老清单不用动。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.2.3</span><span class="d">2026-12-23</span></div>
       <p class="clog-t">卸载 / 一键关闭，关得干净</p>
       <p class="clsec">修复</p>
       <ul class="clul">
