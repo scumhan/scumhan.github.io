@@ -1,5 +1,5 @@
 /* 小地图在线数据：/assets/presence.js
- * 主数据：ECS 常驻采样器每分钟写 OSS stats/presence.json（口径与客户端心跳完全一致）
+ * 主数据：杭州采集器每分钟签名，青岛验签后发布 stats/presence.json（口径与客户端心跳完全一致）
  * 兜底：GitHub Actions 快照 /data/presence.json，主源连续失败时自动切换
  * 实时：直连公共 MQTT 订阅心跳主题，40 秒后以实时数为准
  * 用法：页面上放 [data-live="now|peak|devices|updated|alive"]，曲线容器 id="liveSpark"
@@ -125,7 +125,7 @@
         .then(function (d) { if (timer) clearTimeout(timer); loadTries = 0; apply(d); })
         .catch(function () {
           if (timer) clearTimeout(timer);
-          /* 主源（OSS）连续失败就切到 GitHub 快照兜底，只切一次 */
+          /* 主源（青岛站点）连续失败就切到 GitHub 快照兜底，只切一次 */
           if (srcIdx === 0 && n >= 1) {
             srcIdx = 1;
             setTimeout(function () { load(0); }, 1200);
@@ -140,7 +140,7 @@
   }
 
   /* 同源快照兜底：只补曲线，不写数字。
-     数字一律等主源（OSS）或它的备份源给，免得 GitHub 快照的旧数字把页面带偏 */
+     数字一律等主源（青岛站点）或它的备份源给，免得 GitHub 快照的旧数字把页面带偏 */
   function loadLocalFallback() {
     try {
       fetch('data/presence.json', { cache: 'no-store' })
