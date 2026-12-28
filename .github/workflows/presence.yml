@@ -1,10 +1,10 @@
 name: presence
 
 on:
-  # 2026-12-17：在线数据已改由 ECS 常驻采样器每分钟直写 OSS（stats/presence.json），
-  # 网页主源读 OSS。这个工作流降级成「镜像 + 兜底」：
-  #   1. 每 30 分钟把 OSS 主源的最新快照拉到 data/presence.json（口径与主源完全一致）
-  #   2. 拉不到（ECS 挂了 / OSS 被墙）才自己采一份，保证网页永远有数可显示
+  # 2026-12-28 杭州采样器每分钟签名，青岛验签后发布（stats/presence.json），
+  # 网页主源读青岛站点。这个工作流降级成「镜像 + 兜底」：
+  #   1. 每 30 分钟把青岛主源的最新快照拉到 data/presence.json（口径与主源完全一致）
+  #   2. 拉不到（ECS 挂了 / 青岛站点不可用）才自己采一份，保证网页永远有数可显示
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -32,10 +32,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 从 ECS 主源镜像最新快照
+      - name: 从青岛站点镜像最新快照
         id: mirror
         run: |
-          if curl -sf --max-time 25 https://hanlaomo-dl.oss-cn-hangzhou.aliyuncs.com/stats/presence.json -o /tmp/p.json; then
+          if curl -sf --max-time 25 https://hanlaomo.cn/stats/presence.json -o /tmp/p.json; then
             if python3 -c "import json,sys;d=json.load(open('/tmp/p.json'));sys.exit(0 if d.get('days') and isinstance(d.get('now'),int) else 1)"; then
               cp /tmp/p.json data/presence.json
               python3 -c "import json;d=json.load(open('data/presence.json'));print('镜像成功',d['updated'],'now',d['now'],'devices',d['devices'])"
