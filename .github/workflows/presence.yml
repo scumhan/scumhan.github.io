@@ -76,6 +76,9 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      - name: 普通网页跳转到老魔工具库，保留配对与数据
+        run: python3 tools/redirect_pages.py
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
