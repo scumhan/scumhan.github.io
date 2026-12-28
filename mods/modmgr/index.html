@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCUM MOD 管理器 · 更新日志</title>
-<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
+<meta name="description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.5。日志跟小地图工具的更新分开记。">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="../../modmgr32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../modmgr256.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SCUM 小地图 · MOD 专区">
 <meta property="og:title" content="SCUM MOD 管理器 · 更新日志">
-<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
+<meta property="og:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.5。日志跟小地图工具的更新分开记。">
 <meta property="og:image" content="../../og.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SCUM MOD 管理器 · 更新日志">
-<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.4。日志跟小地图工具的更新分开记。">
+<meta name="twitter:description" content="SCUM MOD 管理器（只管装 mod 的独立小工具）每一版改了什么，当前 v1.2.5。日志跟小地图工具的更新分开记。">
 <meta name="twitter:image" content="../../og.png">
 <link rel="canonical" href="https://scumhan.github.io/scum-minimap/mods/modmgr/">
 <meta property="og:url" content="https://scumhan.github.io/scum-minimap/mods/modmgr/">
@@ -366,12 +366,12 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
     <div class="box">
       <div class="ico" aria-hidden="true">🎛️</div>
       <div class="txt">
-        <h2>当前版本 <span class="v">v1.2.4</span></h2>
-        <p>装 pak、装 UE4SS、看推荐库、回滚备份，小地图不再带 MOD 管理，装 mod 认准这个；以前装的不用重装。</p>
+        <h2>当前版本 <span class="v">v1.2.5</span></h2>
+        <p>独立版可直接管理 MOD，无需打开小地图。两个入口共用清单，已有 MOD 无需重装。</p>
         <p>约 116 MB · Windows 10 / 11 · 装完自动删安装包</p>
       </div>
       <div class="act">
-        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby5jbi9kb3dubG9hZHMvc2N1bS9TQ1VNLU1vZE1hbmFnZXItMS4yLjQtc2V0dXAuZXhl">下载安装包</a>
+        <a class="btn btn-main btn-sm" data-dl="aHR0cHM6Ly9oYW5sYW9tby5jbi9kb3dubG9hZHMvc2N1bS9TQ1VNLU1vZE1hbmFnZXItMS4yLjUtc2V0dXAuZXhl">下载安装包</a>
         <a class="btn btn-ghost btn-sm" href="../">全部 MOD</a>
       </div>
     </div>
@@ -381,7 +381,19 @@ h1 { overflow-wrap: anywhere; word-break: break-word }
   <section id="log">
     <div class="wrap"><div class="clwrap">
     <article class="clog">
-      <div class="clog-h"><span class="v">v1.2.4</span><span class="new">最新</span><span class="d">2026-12-23</span></div>
+      <div class="clog-h"><span class="v">v1.2.5</span><span class="new">最新</span><span class="d">2026-12-29</span></div>
+      <p class="clog-t">独立模块更新、搜索与批量启停、下载校验和服务端导出</p>
+      <p class="clsec">优化</p>
+      <ul class="clul">
+        <li><b>🔎 搜索与批量启停</b>　可按名称、文件名或作者搜索，筛选状态，再批量启停当前可见的选中项。</li>
+        <li><b>🖼️ 列表与小窗口</b>　只绘制当前需要的列表行，小窗口也能查看筛选和批量操作。</li>
+        <li><b>⬇️ 更新与换源</b>　下载补丁和安装包时逐个核对文件，下载中断或校验失败时尝试可用的备用来源。</li>
+        <li><b>📤 服务端导出</b>　重复导出时使用新目录，保留原目录。文件不齐时停止导出，避免新旧文件混在一起。</li>
+        <li><b>🔄 独立模块更新</b>　开启自动更新后会在后台下载已验签的兼容模块，完全退出管理器再启动即可使用，日常功能更新无需重装。</li>
+      </ul>
+    </article>
+    <article class="clog">
+      <div class="clog-h"><span class="v">v1.2.4</span><span class="d">2026-12-23</span></div>
       <p class="clog-t">服务端和玩家端分开装</p>
       <p class="clsec">新增</p>
       <ul class="clul">
