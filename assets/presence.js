@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var HOST = 'scumhan.github.io';
-  var DATA = 'https://hanlaomo-dl.oss-cn-hangzhou.aliyuncs.com/stats/presence.json';
+  var DATA = 'https://hanlaomo.cn/stats/presence.json';
   var DATA_BAK = location.hostname === HOST ? '/data/presence.json' : 'https://' + HOST + '/data/presence.json';
   var srcIdx = 0;
   function curSrc() { return srcIdx === 0 ? DATA : DATA_BAK; }
